@@ -294,6 +294,15 @@
               allowfullscreen></iframe>
           </div>
         `;
+      } else if (proj.thumbnail) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-thumb-poster">
+              <img src="${proj.thumbnail}" alt="${proj.title[window.currentLang]}" loading="lazy" />
+              <span class="poster-play-btn">▶</span>
+            </div>
+          </div>
+        `;
       } else {
         mediaHtml = `
           <div class="card-video-wrap">

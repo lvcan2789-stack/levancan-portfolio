@@ -368,6 +368,7 @@ const PROJECTS = [
     client: "Tokusatsu VFX Showcase",
     badge: "VFX REEL",
     accent: "teal",
+    thumbnail: "assets/ryuki-thumb.jpg",
     title: {
       vi: "Kamen Rider Ryuki — VFX Compositing",
       jp: "仮面ライダー龍騎 — VFXコンポジット",
