@@ -181,6 +181,8 @@ button {
   justify-content: center;
   width: 30px;
   height: 30px;
+  padding-bottom: 3px;
+  line-height: 1;
   border-radius: 50%;
   border: 1.5px solid var(--accent-kamon);
   background: rgba(217, 56, 41, 0.14);
