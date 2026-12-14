@@ -569,12 +569,28 @@ button {
   color: var(--ink-muted);
 }
 
+.hero-visual {
+  position: relative;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 48%, transparent 72%);
+  filter: blur(22px);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .portrait-frame {
   position: relative;
+  z-index: 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(200, 162, 100, 0.28);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 48px rgba(255, 255, 255, 0.12), 0 30px 70px rgba(0, 0, 0, 0.65);
   aspect-ratio: 3 / 4;
   background: #e9e4db;
 }
@@ -896,10 +912,11 @@ button {
   font-size: 0.94rem;
 }
 
-/* Stylized 80s Japanese Camera / Cinema Body around Kamon Lens */
+/* Stylized Compact 80s Japanese Camera / Cinema Body around Kamon Lens */
 .kamon-venn-wrap {
   position: relative;
-  margin-bottom: 34px;
+  max-width: 960px;
+  margin: 0 auto 34px;
   border-radius: 22px;
   background:
     radial-gradient(circle at 50% 54%, rgba(255, 255, 255, 0.04), transparent 55%),
@@ -965,10 +982,10 @@ button {
 
 .camera-body-grid {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 220px;
+  grid-template-columns: 205px minmax(0, 1fr) 205px;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
+  gap: 12px;
+  padding: 20px;
 }
 
 .camera-grip-panel {
@@ -1023,13 +1040,57 @@ button {
 .camera-control-panel {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 18px;
-  padding: 18px;
+  gap: 14px;
+  padding: 16px;
   border-radius: 12px;
   background: #0C0C0E;
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.camera-vf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.camera-dial-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+}
+
+.camera-dial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.camera-dial-btn {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #161618;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.camera-dial-btn:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.camera-dial-btn.active {
+  background: var(--accent-kamon);
+  border-color: var(--accent-kamon);
+  color: #FFFFFF;
 }
 
 .camera-vf-window {
@@ -1458,9 +1519,9 @@ button {
 
 .pipeline-layout {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 0.78fr 1.22fr;
   gap: 40px;
-  align-items: start;
+  align-items: center;
 }
 
 .pipeline-intro {
@@ -1478,9 +1539,8 @@ button {
 
 .pipeline-photo img {
   width: 100%;
-  aspect-ratio: 4 / 4.3;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  display: block;
 }
 
 .photo-caption {
@@ -1496,12 +1556,29 @@ button {
 }
 
 .step-card {
+  position: relative;
+  overflow: hidden;
   padding: 20px;
   border-radius: var(--radius-md);
   background: #FFFFFF;
   color: #0A0A0A;
   border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+/* Subtle fading halftone dots in card corner */
+.step-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 96px;
+  height: 72px;
+  background-image: radial-gradient(rgba(10, 10, 10, 0.16) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 72%);
+  pointer-events: none;
 }
 
 .step-head {
@@ -1811,18 +1888,39 @@ button {
 }
 
 .contact-card {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 32px;
+  gap: 36px;
   padding: 40px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 90% 20%, rgba(200, 162, 100, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(255, 255, 255, 0.08), transparent 45%),
     var(--bg-surface);
-  border: 1px solid rgba(200, 162, 100, 0.25);
+  border: 1px solid var(--border-dark);
   margin-bottom: 32px;
+}
+
+.contact-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+  margin-bottom: 14px;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-kamon);
 }
 
 .contact-title {
@@ -1833,29 +1931,117 @@ button {
 
 .contact-desc {
   margin: 0;
-  max-width: 520px;
+  max-width: 500px;
   color: var(--ink-muted);
 }
 
-.contact-email {
-  display: block;
+.contact-right {
+  border-left: 1px solid var(--border-dark);
+  padding-left: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-email-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.contact-email-box:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.email-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  background: #0A0A0A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.email-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-meta small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.email-meta strong {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
-  font-weight: 700;
-  color: var(--accent-gold);
-  margin-bottom: 12px;
+  font-size: 1.15rem;
+  color: #FAFAFA;
 }
 
 .contact-links {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-pill-link {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-muted);
+  transition: all 0.2s;
+}
+
+.contact-pill-link:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.contact-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   color: var(--ink-muted);
 }
 
-.contact-links a:hover {
-  color: var(--ink-light);
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+@media (max-width: 900px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-right {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border-dark);
+    padding-top: 24px;
+  }
 }
 
 .footer-bottom {

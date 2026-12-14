@@ -13,7 +13,7 @@
   function getPlaylist() {
     return typeof CITYPOP_PLAYLIST !== "undefined" && CITYPOP_PLAYLIST.length
       ? CITYPOP_PLAYLIST
-      : [{ id: "cwyA2bPocIQ", title: "80s City Jazz & Beach Mix", artist: "Tokyo Night Mix" }];
+      : [{ id: "Eqr1OzsH5cQ", title: "Tokyo FM — Track 01", artist: "City Pop Selection" }];
   }
 
   const holder = document.createElement("div");
@@ -123,7 +123,7 @@
     if (!dropdown) return;
     const list = getPlaylist();
     dropdown.innerHTML = `
-      <div class="bgm-dropdown-head">CITY POP PLAYLIST</div>
+      <div class="bgm-dropdown-head">TOKYO FM PLAYLIST</div>
       ${list
         .map(
           (track, idx) => `

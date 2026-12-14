@@ -101,6 +101,10 @@
     if (lcdCode) lcdCode.textContent = current.code;
     if (lcdTitle) lcdTitle.textContent = current.label[window.currentLang];
     if (lcdDesc) lcdDesc.textContent = current.desc[window.currentLang];
+
+    kamonWrapEl.querySelectorAll(".camera-dial-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.dialTrack === activeTrack);
+    });
   }
 
   function formatKamonLabel(label, x, y) {
@@ -202,15 +206,29 @@
         </div>
 
         <div class="camera-control-panel">
-          <div class="camera-vf-window" aria-hidden="true"></div>
-          <div class="camera-tategaki">制作領域・五つの専門</div>
+          <div class="camera-vf-row">
+            <div class="camera-vf-window" aria-hidden="true"></div>
+            <div class="camera-tategaki">制作領域</div>
+          </div>
+          <div class="camera-dial-label">MODE DIAL // SELECT</div>
+          <div class="camera-dial-grid">
+            <button type="button" class="camera-dial-btn ${activeTrack === "all" ? "active" : ""}" data-dial-track="all">ALL</button>
+            <button type="button" class="camera-dial-btn ${activeTrack === "animation" ? "active" : ""}" data-dial-track="animation">2D</button>
+            <button type="button" class="camera-dial-btn ${activeTrack === "vfx" ? "active" : ""}" data-dial-track="vfx">VFX</button>
+            <button type="button" class="camera-dial-btn ${activeTrack === "ai" ? "active" : ""}" data-dial-track="ai">AI</button>
+            <button type="button" class="camera-dial-btn ${activeTrack === "3d" ? "active" : ""}" data-dial-track="3d">3D</button>
+            <button type="button" class="camera-dial-btn ${activeTrack === "storyboard" ? "active" : ""}" data-dial-track="storyboard">BRAND</button>
+          </div>
           <div class="camera-specs-mini">
-            <div>OPTICS // 50MM</div>
-            <div>FOCUS // AUTO</div>
+            <div>OPTICS // 50MM F/1.8</div>
           </div>
         </div>
       </div>
     `;
+
+    kamonWrapEl.querySelectorAll(".camera-dial-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setTrack(btn.dataset.dialTrack));
+    });
 
     kamonWrapEl.querySelectorAll("[data-kamon-track]").forEach((el) => {
       const handler = () => setTrack(el.getAttribute("data-kamon-track"));

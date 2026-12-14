@@ -9,9 +9,9 @@ const SHOWREEL_CONFIG = {
 };
 
 const CITYPOP_PLAYLIST = [
-  { id: "cwyA2bPocIQ", title: "80s City Jazz & Beach Mix", artist: "Tokyo Night Mix" },
-  { id: "T_lC2O1oIew", title: "Plastic Love (City Pop Vibe)", artist: "80s Tokyo Classics" },
-  { id: "3bNITQR4Uso", title: "Stay With Me — Midnight Groove", artist: "Showa City Pop" }
+  { id: "Eqr1OzsH5cQ", title: "Tokyo FM — Track 01", artist: "City Pop Selection" },
+  { id: "Tj2gpS9xqiY", title: "Tokyo FM — Track 02", artist: "City Pop Selection" },
+  { id: "9uSRhU6BNqA", title: "Tokyo FM — Track 03", artist: "City Pop Selection" }
 ];
 
 const I18N = {
@@ -20,7 +20,7 @@ const I18N = {
     "nav.pipeline": "Quy trình",
     "nav.about": "Hồ sơ",
     "nav.contact": "Liên hệ",
-    "bgm.off": "CITY POP",
+    "bgm.off": "TOKYO FM",
     "bgm.on": "PLAYING ♫",
     "card.comingSoon": "SỚM CẬP NHẬT",
     "hero.nameBadge": "LÊ VĂN CAN",
@@ -60,7 +60,7 @@ const I18N = {
     "nav.pipeline": "制作フロー",
     "nav.about": "プロフィール",
     "nav.contact": "お問い合わせ",
-    "bgm.off": "CITY POP",
+    "bgm.off": "TOKYO FM",
     "bgm.on": "再生中 ♫",
     "card.comingSoon": "近日公開",
     "hero.nameBadge": "レ・ヴァン・カン (LÊ VĂN CAN)",
@@ -100,7 +100,7 @@ const I18N = {
     "nav.pipeline": "Pipeline",
     "nav.about": "Profile",
     "nav.contact": "Contact",
-    "bgm.off": "CITY POP",
+    "bgm.off": "TOKYO FM",
     "bgm.on": "PLAYING ♫",
     "card.comingSoon": "COMING SOON",
     "hero.nameBadge": "LÊ VĂN CAN",
