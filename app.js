@@ -404,20 +404,22 @@
 
   function renderEcosystem() {
     if (!ecosystemTreeEl || typeof TOOL_ECOSYSTEM === "undefined") return;
-    const drawersHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
-      const drawerNum = `DRAWER 0${bIdx + 1}`;
-      const cardsHtml = branch.items
+    const rollsHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
+      const rollNum = `ROLL 0${bIdx + 1}`;
+      const framesHtml = branch.items
         .map(
           (item, iIdx) => `
-          <div class="cabinet-card ${item.expert ? "expert" : ""}">
-            <span class="doc-sticky-tab" style="background:${item.color};">${item.badge}</span>
-            <div class="doc-sheet-body">
-              <div class="doc-sheet-top">
-                <span class="doc-code">ARC-${bIdx + 1}0${iIdx + 1}</span>
-                ${item.expert ? '<span class="doc-stamp">EXPERT</span>' : ""}
+          <div class="film-frame ${item.expert ? "expert" : ""}">
+            <div class="film-frame-meta">
+              <span class="film-frame-num">${bIdx + 1}0${iIdx + 1}A ▸</span>
+              ${item.expert ? '<span class="doc-stamp">EXPERT</span>' : '<span class="film-iso">ISO 400</span>'}
+            </div>
+            <div class="film-frame-main">
+              <span class="film-badge" style="color:${item.color}; border-color:${item.color};">${item.badge}</span>
+              <div class="film-frame-text">
+                <strong class="doc-name">${item.name}</strong>
+                <small class="doc-desc">${item.desc}</small>
               </div>
-              <strong class="doc-name">${item.name}</strong>
-              <small class="doc-desc">${item.desc}</small>
             </div>
           </div>
         `
@@ -425,17 +427,17 @@
         .join("");
 
       return `
-        <div class="cabinet-drawer">
-          <div class="drawer-face">
-            <div class="drawer-nameplate">
-              <span class="drawer-id">${drawerNum}</span>
+        <div class="film-roll">
+          <div class="film-canister">
+            <span class="canister-spool" aria-hidden="true"></span>
+            <div class="canister-label">
+              <span class="drawer-id">35MM // ${rollNum}</span>
               <strong>${branch.title[window.currentLang]}</strong>
               <small>${branch.sub}</small>
             </div>
-            <div class="drawer-handle" aria-hidden="true"><span></span></div>
           </div>
-          <div class="drawer-well">
-            <div class="drawer-cards">${cardsHtml}</div>
+          <div class="film-strip-body">
+            <div class="film-frames">${framesHtml}</div>
           </div>
         </div>
       `;
@@ -443,11 +445,11 @@
 
     ecosystemTreeEl.innerHTML = `
       <div class="eco-head">
-        <span class="mono-label">04 // TOOL ECOSYSTEM CABINET</span>
+        <span class="mono-label">04 // 35MM TOOL ECOSYSTEM</span>
         <h3>${t("about.toolsTitle")}</h3>
         <p>${t("about.toolsSub")}</p>
       </div>
-      <div class="folders-grid">${drawersHtml}</div>
+      <div class="folders-grid">${rollsHtml}</div>
     `;
   }
 
