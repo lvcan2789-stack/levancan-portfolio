@@ -435,7 +435,7 @@
 
     ecosystemTreeEl.innerHTML = `
       <div class="eco-head">
-        <span class="mono-label">05 // TOOL ECOSYSTEM TREE</span>
+        <span class="mono-label">04 // TOOL ECOSYSTEM TREE</span>
         <h3>${t("about.toolsTitle")}</h3>
         <p>${t("about.toolsSub")}</p>
       </div>

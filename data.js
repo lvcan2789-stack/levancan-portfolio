@@ -735,7 +735,9 @@ const TOOL_ECOSYSTEM = [
     sub: "Real-time & Generative AI",
     items: [
       { badge: "Un", color: "#E5E5E5", name: "Unity", desc: "Real-time 3D & Interactive" },
-      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: "AI Video & Generative Motion" }
+      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: "AI Video & Generative Motion" },
+      { badge: "Cl", color: "#E2A374", name: "Claude", desc: "Creative Scripting & AI Workflow" },
+      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", desc: "AI Agentic Coding & Web Production" }
     ]
   }
 ];
