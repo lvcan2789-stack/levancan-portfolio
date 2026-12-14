@@ -93,6 +93,14 @@
         ring.setAttribute("stroke-width", isActive ? "2.2" : "1.2");
       }
     });
+
+    const current = TRACKS.find((tr) => tr.id === activeTrack) || TRACKS[0];
+    const lcdCode = document.getElementById("cameraLcdCode");
+    const lcdTitle = document.getElementById("cameraLcdTitle");
+    const lcdDesc = document.getElementById("cameraLcdDesc");
+    if (lcdCode) lcdCode.textContent = current.code;
+    if (lcdTitle) lcdTitle.textContent = current.label[window.currentLang];
+    if (lcdDesc) lcdDesc.textContent = current.desc[window.currentLang];
   }
 
   function formatKamonLabel(label, x, y) {
@@ -143,31 +151,65 @@
       })
       .join("");
 
+    const current = TRACKS.find((tr) => tr.id === activeTrack) || TRACKS[0];
     kamonWrapEl.innerHTML = `
-      <svg class="kamon-svg" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Venn Diagram">
-        <g class="kamon-outer-dial-arc">
-          <circle cx="300" cy="195" r="204" fill="none" stroke="#A0A0A0" stroke-width="1" stroke-dasharray="48 16 14 16" stroke-opacity="0.45" />
-          <circle cx="300" cy="195" r="198" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="4 10" stroke-opacity="0.35" />
-        </g>
-        <g class="kamon-outer-dial-cw">
-          <circle cx="300" cy="195" r="190" fill="none" stroke="#E5E5E5" stroke-width="1.1" stroke-opacity="0.55" />
-          <circle cx="300" cy="195" r="181" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.8" />
-          ${ticksOuterSvg}
-        </g>
-        <g class="kamon-outer-dial-ccw">
-          <circle cx="300" cy="195" r="171" fill="none" stroke="#D4D4D4" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.55" />
-          ${ticksInnerSvg}
-        </g>
-        ${circlesSvg}
-        <g class="kamon-node kamon-seal-center ${activeTrack === "all" ? "active" : ""}" data-kamon-track="all" tabindex="0" role="button" aria-label="All Works">
-          <circle cx="300" cy="195" r="46" fill="#D93829" stroke="#F5F2EB" stroke-width="2" />
-          <circle cx="300" cy="195" r="40" fill="none" stroke="rgba(245,242,235,0.65)" stroke-width="1" />
-          <circle cx="300" cy="195" r="35" fill="none" stroke="rgba(245,242,235,0.45)" stroke-width="0.9" />
-          <circle cx="300" cy="195" r="29" fill="#D93829" stroke="rgba(245,242,235,0.75)" stroke-width="1.1" />
-          <text x="300" y="203" text-anchor="middle" fill="#F5F2EB" font-family="Noto Sans JP, sans-serif" font-size="22" font-weight="900">カン</text>
-        </g>
-      </svg>
-      <div class="kamon-caption">${t("kamon.hint")}</div>
+      <div class="camera-top-plate">
+        <div class="camera-plate-left">
+          <span class="shutter-btn" aria-hidden="true"></span>
+          <span>MODE // LENS_FILTER</span>
+        </div>
+        <div class="camera-prism">LVC-CAM 86</div>
+        <div class="camera-plate-right">
+          <span class="camera-tally"><i></i>REC</span>
+          <span>24FPS • F/1.8</span>
+        </div>
+      </div>
+
+      <div class="camera-body-grid">
+        <div class="camera-grip-panel">
+          <div class="camera-lcd">
+            <div class="camera-lcd-label" id="cameraLcdCode">${current.code}</div>
+            <div class="camera-lcd-title" id="cameraLcdTitle">${current.label[window.currentLang]}</div>
+            <p class="camera-lcd-desc" id="cameraLcdDesc">${current.desc[window.currentLang]}</p>
+          </div>
+        </div>
+
+        <div class="camera-lens-bay">
+          <svg class="kamon-svg" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Camera Lens Diagram">
+            <g class="kamon-outer-dial-arc">
+              <circle cx="300" cy="195" r="204" fill="none" stroke="#A0A0A0" stroke-width="1" stroke-dasharray="48 16 14 16" stroke-opacity="0.45" />
+              <circle cx="300" cy="195" r="198" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="4 10" stroke-opacity="0.35" />
+            </g>
+            <g class="kamon-outer-dial-cw">
+              <circle cx="300" cy="195" r="190" fill="none" stroke="#E5E5E5" stroke-width="1.1" stroke-opacity="0.55" />
+              <circle cx="300" cy="195" r="181" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.8" />
+              ${ticksOuterSvg}
+            </g>
+            <g class="kamon-outer-dial-ccw">
+              <circle cx="300" cy="195" r="171" fill="none" stroke="#D4D4D4" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.55" />
+              ${ticksInnerSvg}
+            </g>
+            ${circlesSvg}
+            <g class="kamon-node kamon-seal-center ${activeTrack === "all" ? "active" : ""}" data-kamon-track="all" tabindex="0" role="button" aria-label="All Works">
+              <circle cx="300" cy="195" r="46" fill="#D93829" stroke="#F5F2EB" stroke-width="2" />
+              <circle cx="300" cy="195" r="40" fill="none" stroke="rgba(245,242,235,0.65)" stroke-width="1" />
+              <circle cx="300" cy="195" r="35" fill="none" stroke="rgba(245,242,235,0.45)" stroke-width="0.9" />
+              <circle cx="300" cy="195" r="29" fill="#D93829" stroke="rgba(245,242,235,0.75)" stroke-width="1.1" />
+              <text x="300" y="203" text-anchor="middle" fill="#F5F2EB" font-family="Noto Sans JP, sans-serif" font-size="22" font-weight="900">カン</text>
+            </g>
+          </svg>
+          <div class="kamon-caption">${t("kamon.hint")}</div>
+        </div>
+
+        <div class="camera-control-panel">
+          <div class="camera-vf-window" aria-hidden="true"></div>
+          <div class="camera-tategaki">制作領域・五つの専門</div>
+          <div class="camera-specs-mini">
+            <div>OPTICS // 50MM</div>
+            <div>FOCUS // AUTO</div>
+          </div>
+        </div>
+      </div>
     `;
 
     kamonWrapEl.querySelectorAll("[data-kamon-track]").forEach((el) => {
