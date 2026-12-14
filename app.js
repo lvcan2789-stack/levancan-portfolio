@@ -418,7 +418,7 @@
               <span class="film-badge" style="color:${item.color}; border-color:${item.color};">${item.badge}</span>
               <div class="film-frame-text">
                 <strong class="doc-name">${item.name}</strong>
-                <small class="doc-desc">${item.desc}</small>
+                <small class="doc-desc">${typeof item.desc === "string" ? item.desc : item.desc[window.currentLang]}</small>
               </div>
             </div>
           </div>
@@ -433,7 +433,7 @@
             <div class="canister-label">
               <span class="drawer-id">35MM // ${rollNum}</span>
               <strong>${branch.title[window.currentLang]}</strong>
-              <small>${branch.sub}</small>
+              <small>${typeof branch.sub === "string" ? branch.sub : branch.sub[window.currentLang]}</small>
             </div>
           </div>
           <div class="film-strip-body">

@@ -703,41 +703,41 @@ const PIPELINE_STEPS = [
 const TOOL_ECOSYSTEM = [
   {
     title: { vi: "THIẾT KẾ & ĐỒ HỌA 2D", jp: "2Dデザイン・絵コンテ", en: "2D GRAPHICS & STORYBOARD" },
-    sub: "2D Design & Pre-Production",
+    sub: { vi: "Thiết kế 2D & Tiền kỳ", jp: "2Dデザイン・プリプロ", en: "2D Design & Pre-Production" },
     items: [
-      { badge: "Ps", color: "#31A8FF", name: "Photoshop", desc: "Image Editing & Matte Painting" },
-      { badge: "Ai", color: "#FF9A00", name: "Illustrator", desc: "Vector Illustration & Assets" },
-      { badge: "Fg", color: "#A259FF", name: "Figma", desc: "UI/UX & Visual Systems" },
-      { badge: "SB", color: "#68D391", name: "Toon Boom Storyboard Pro", desc: "Storyboarding & Animatics" }
+      { badge: "Ps", color: "#31A8FF", name: "Photoshop", desc: { vi: "Chỉnh sửa ảnh & Matte Painting", jp: "画像編集・マットペイント", en: "Image Editing & Matte Painting" } },
+      { badge: "Ai", color: "#FF9A00", name: "Illustrator", desc: { vi: "Đồ họa Vector & Tài nguyên 2D", jp: "ベクターイラスト・素材制作", en: "Vector Illustration & Assets" } },
+      { badge: "Fg", color: "#A259FF", name: "Figma", desc: { vi: "Thiết kế UI/UX & Hệ thống hình ảnh", jp: "UI/UX・ビジュアル設計", en: "UI/UX & Visual Systems" } },
+      { badge: "SB", color: "#68D391", name: "Toon Boom Storyboard Pro", desc: { vi: "Vẽ Storyboard & Animatics", jp: "絵コンテ・アニマティクス制作", en: "Storyboarding & Animatics" } }
     ]
   },
   {
     title: { vi: "HOẠT ẢNH, VFX & HẬU KỲ", jp: "アニメ・VFX・ポスプロ", en: "ANIMATION & POST-PRODUCTION" },
-    sub: "Animation, VFX & Editing",
+    sub: { vi: "Diễn hoạt, Kỹ xảo & Dựng phim", jp: "アニメーション・VFX・編集", en: "Animation, VFX & Editing" },
     items: [
-      { badge: "Ae", color: "#9999FF", name: "After Effects", desc: "Motion Graphics & VFX", expert: true },
-      { badge: "Pr", color: "#9999FF", name: "Premiere Pro", desc: "Video Editing & Audio Sync" },
-      { badge: "TB", color: "#7CC6FE", name: "Toon Boom Harmony", desc: "2D Rigging & Frame-by-Frame" },
-      { badge: "L2", color: "#38BDF8", name: "Live2D", desc: "2D Character Rigging & Motion" }
+      { badge: "Ae", color: "#9999FF", name: "After Effects", desc: { vi: "Motion Graphics & Kỹ xảo VFX", jp: "モーショングラフィックス・VFX", en: "Motion Graphics & VFX" }, expert: true },
+      { badge: "Pr", color: "#9999FF", name: "Premiere Pro", desc: { vi: "Dựng phim & Đồng bộ âm thanh", jp: "映像編集・音響同期", en: "Video Editing & Audio Sync" } },
+      { badge: "TB", color: "#7CC6FE", name: "Toon Boom Harmony", desc: { vi: "Rigging 2D & Vẽ từng khung hình", jp: "2Dリギング・手描き作画", en: "2D Rigging & Frame-by-Frame" } },
+      { badge: "L2", color: "#38BDF8", name: "Live2D", desc: { vi: "Rigging nhân vật 2D & Chuyển động", jp: "2Dキャラクターリギング", en: "2D Character Rigging & Motion" } }
     ]
   },
   {
     title: { vi: "MÔ HÌNH 3D & TEXTURE", jp: "3Dモデリング・質感制作", en: "3D & CGI PRODUCTION" },
-    sub: "3D Modeling & Materials",
+    sub: { vi: "Dựng hình 3D & Vật liệu", jp: "3Dモデリング・マテリアル", en: "3D Modeling & Materials" },
     items: [
-      { badge: "Bl", color: "#F5792A", name: "Blender", desc: "3D Modeling, Rigging & Animation" },
-      { badge: "ZB", color: "#E5E5E5", name: "ZBrush", desc: "Digital Sculpting" },
-      { badge: "Sp", color: "#95C93D", name: "Substance 3D Painter", desc: "3D Texturing & Materials" }
+      { badge: "Bl", color: "#F5792A", name: "Blender", desc: { vi: "Dựng hình 3D, Rigging & Animation", jp: "3D造形・リギング・アニメ", en: "3D Modeling, Rigging & Animation" } },
+      { badge: "ZB", color: "#E5E5E5", name: "ZBrush", desc: { vi: "Điêu khắc chi tiết 3D", jp: "デジタルスカルプト造形", en: "Digital Sculpting" } },
+      { badge: "Sp", color: "#95C93D", name: "Substance 3D Painter", desc: { vi: "Vẽ Texture 3D & Vật liệu PBR", jp: "3Dテクスチャ・PBR質感制作", en: "3D Texturing & Materials" } }
     ]
   },
   {
     title: { vi: "GAME ENGINE & CÔNG NGHỆ AI", jp: "ゲームエンジン・AI映像", en: "GAME & AI INNOVATION" },
-    sub: "Real-time & Generative AI",
+    sub: { vi: "Real-time & AI Sáng tạo", jp: "リアルタイム・生成AI", en: "Real-time & Generative AI" },
     items: [
-      { badge: "Un", color: "#E5E5E5", name: "Unity", desc: "Real-time 3D & Interactive" },
-      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: "AI Video & Generative Motion" },
-      { badge: "Cl", color: "#E2A374", name: "Claude", desc: "Creative Scripting & AI Workflow" },
-      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", desc: "AI Agentic Coding & Web Production" }
+      { badge: "Un", color: "#E5E5E5", name: "Unity", desc: { vi: "Dựng cảnh 3D Real-time & Tương tác", jp: "リアルタイム3D空間・開発", en: "Real-time 3D & Interactive" } },
+      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: { vi: "Video AI & Chuyển động tạo sinh", jp: "AI映像生成・モーション", en: "AI Video & Generative Motion" } },
+      { badge: "Cl", color: "#E2A374", name: "Claude", desc: { vi: "Kịch bản sáng tạo & Quy trình AI", jp: "脚本構成・AIワークフロー", en: "Creative Scripting & AI Workflow" } },
+      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", desc: { vi: "AI Agentic Coding & Sản xuất Web", jp: "AIエージェント開発・Web制作", en: "AI Agentic Coding & Web Production" } }
     ]
   }
 ];
