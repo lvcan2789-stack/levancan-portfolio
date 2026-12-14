@@ -41,7 +41,7 @@ const I18N = {
     "pipeline.title": "Quy trình 6 bước & Cầu nối Nhật – Việt",
     "pipeline.intro": "Không chỉ thực thi kỹ thuật, tôi trực tiếp tiếp nhận brief bằng tiếng Nhật, lên concept, vẽ storyboard và điều phối hậu kỳ để đảm bảo đúng tinh thần dự án.",
     "about.title": "Lê Văn Can",
-    "about.bio": "Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Từng giữ vai trò Team Leader tại B productions (05/2025 – 08/2026), hiện hoạt động với vai trò Freelance Creative Director, Animator, VFX & AI Video Producer.",
+    "about.bio": "Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Từng giữ vai trò Technical Leader tại B productions (05/2025 – 08/2026), hiện hoạt động với vai trò Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Hệ sinh thái công cụ",
     "about.driveBtn": "Mở Google Drive gốc ↗",
     "about.contactBtn": "Liên hệ hợp tác",
@@ -81,7 +81,7 @@ const I18N = {
     "pipeline.title": "6ステップ制作フロー & 日越ブリッジ",
     "pipeline.intro": "技術的な制作だけでなく、日本語でのヒアリング・コンセプト立案・絵コンテ作成・ポスプロ統括までワンストップで対応します。",
     "about.title": "レ・ヴァン・カン",
-    "about.bio": "東京デザイナー学院イラストレーション科卒業。日本での4年間の留学・実務経験を経て、B productions（2025年5月〜2026年8月）にてチームリーダーを務めた後、現在はフリーランスのクリエイティブディレクター・アニメーター・VFX/AI映像プロデューサーとして活動しています。",
+    "about.bio": "東京デザイナー学院イラストレーション科卒業。日本での4年間の留学・実務経験を経て、B productions（2025年5月〜2026年8月）にてテクニカルリーダーを務めた後、現在はフリーランスのクリエイティブディレクター・アニメーター・VFX/AI映像プロデューサーとして活動しています。",
     "about.toolsTitle": "使用ツール・スキルセット",
     "about.driveBtn": "Google Driveを開く ↗",
     "about.contactBtn": "お仕事のご相談",
@@ -121,7 +121,7 @@ const I18N = {
     "pipeline.title": "6-Step Workflow & Japan–Vietnam Bridge",
     "pipeline.intro": "Beyond technical execution, I handle direct Japanese client briefings, concept development, storyboarding, and post-production direction.",
     "about.title": "Lê Văn Can",
-    "about.bio": "Illustration graduate from Tokyo Designer Gakuin with 4 years of study and work in Japan. Previously Team Leader at B productions (05/2025 – 08/2026), currently working as a Freelance Creative Director, Animator, VFX & AI Video Producer.",
+    "about.bio": "Illustration graduate from Tokyo Designer Gakuin with 4 years of study and work in Japan. Previously Technical Leader at B productions (05/2025 – 08/2026), currently working as a Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Tool Ecosystem",
     "about.driveBtn": "Open Original Drive ↗",
     "about.contactBtn": "Get in Touch",
@@ -143,9 +143,9 @@ const TRACKS = [
     code: "ALL_TRACKS",
     label: { vi: "Tất cả", jp: "すべて", en: "All Works" },
     desc: {
-      vi: "Toàn bộ 14 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
-      jp: "Google DriveおよびPortfolio 2026から厳選した全14プロジェクト。",
-      en: "All 14 featured projects curated from Google Drive & Portfolio 2026."
+      vi: "Toàn bộ 15 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
+      jp: "Google DriveおよびPortfolio 2026から厳選した全15プロジェクト。",
+      en: "All 15 featured projects curated from Google Drive & Portfolio 2026."
     },
     tools: ["After Effects", "Blender", "Unity", "Higgsfield AI", "Figma"]
   },
@@ -408,6 +408,33 @@ const PROJECTS = [
     tools: ["After Effects", "Figma", "Illustrator"],
     driveUrl: "https://drive.google.com/drive/folders/1vzlFoFQyEgxenFJMw7ttEb_zKBi8Pjl3",
     files: ["Bitget Wallet Card - Upgrade Your Life.mp4", "Solana Chain Limit Order Video.mp4", "demo_final_0107.mp4"]
+  },
+  {
+    id: "accepted-korea",
+    track: "vfx",
+    year: "2025",
+    client: "Korean Client",
+    badge: "KOREA • MOTION",
+    accent: "teal",
+    title: {
+      vi: "Accepted (Motion Graphic)",
+      jp: "Accepted (モーショングラフィックス)",
+      en: "Accepted (Motion Graphic)"
+    },
+    summary: {
+      vi: "Dự án Motion Graphic hiện đại thực hiện cho khách hàng Hàn Quốc với nhịp dựng sắc nét và đồ họa động tinh tế.",
+      jp: "韓国クライアント向けに制作した、洗練されたモーショングラフィックス映像案件。",
+      en: "Sleek modern motion graphics project produced for a Korean client with crisp kinetic pacing."
+    },
+    jobDesc: {
+      vi: "Thiết kế keyframe đồ họa, diễn hoạt typography & UI motion trên After Effects, đồng bộ nhịp chuyển động theo âm thanh và xuất bản master chất lượng cao bàn giao khách hàng Hàn Quốc.",
+      jp: "After Effectsを用いたキーフレーム設計、タイポグラフィおよびUIモーショングラフィックス制作、音響同期から最終マスター納品まで担当しました。",
+      en: "Designed graphic keyframes, animated kinetic typography and UI motion in After Effects, synced to sound design, and delivered final master assets for the Korean client."
+    },
+    role: { vi: "Motion Graphic Designer", jp: "モーショングラフィックスデザイナー", en: "Motion Graphic Designer" },
+    tools: ["After Effects", "Illustrator", "Premiere Pro"],
+    driveUrl: "https://drive.google.com/drive/folders/1ixqvhwb9jLx2nlNbsv3numy46M0JeE_K",
+    files: ["Accepted — Motion Graphic (Coming Soon)"]
   },
   {
     id: "bds-ton-that-son",
@@ -685,9 +712,9 @@ const TIMELINE = [
   },
   {
     period: "05/2025 — 08/2026",
-    role: { vi: "Team Leader", jp: "チームリーダー", en: "Team Leader" },
+    role: { vi: "Technical Leader", jp: "テクニカルリーダー", en: "Technical Leader" },
     org: { vi: "B productions", jp: "B productions", en: "B productions" },
-    tags: ["Team Management", "Production Pipeline"],
+    tags: ["Technical Direction", "Production Pipeline"],
     details: {
       vi: "Quản lý tiến độ, phân công nhân sự và kiểm duyệt chất lượng (QC) cho team sản xuất Animation, Video Editing và VFX; tối ưu quy trình làm việc và trực tiếp xử lý các shot kỹ thuật phức tạp.",
       jp: "アニメーション・映像編集・VFX制作チームの進行管理、タスク配分、品質チェック（QC）を統括。制作ワークフローの改善と高難度VFXカットの実制作を担当。",

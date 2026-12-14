@@ -202,7 +202,7 @@
               <text x="300" y="203" text-anchor="middle" fill="#F5F2EB" font-family="Noto Sans JP, sans-serif" font-size="22" font-weight="900">カン</text>
             </g>
           </svg>
-          <div class="kamon-caption">${t("kamon.hint")}</div>
+          <div class="kamon-caption">${t("kamon.hint")} (${PROJECTS.length})</div>
         </div>
 
         <div class="camera-control-panel">
