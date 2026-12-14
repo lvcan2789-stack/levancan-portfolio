@@ -404,16 +404,16 @@
 
   function renderEcosystem() {
     if (!ecosystemTreeEl || typeof TOOL_ECOSYSTEM === "undefined") return;
-    const foldersHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
-      const fileNum = `FILE_0${bIdx + 1}`;
-      const sheetsHtml = branch.items
+    const drawersHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
+      const drawerNum = `DRAWER 0${bIdx + 1}`;
+      const cardsHtml = branch.items
         .map(
           (item, iIdx) => `
-          <div class="doc-sheet ${item.expert ? "expert" : ""}">
+          <div class="cabinet-card ${item.expert ? "expert" : ""}">
             <span class="doc-sticky-tab" style="background:${item.color};">${item.badge}</span>
             <div class="doc-sheet-body">
               <div class="doc-sheet-top">
-                <span class="doc-code">DOC-${bIdx + 1}0${iIdx + 1}</span>
+                <span class="doc-code">ARC-${bIdx + 1}0${iIdx + 1}</span>
                 ${item.expert ? '<span class="doc-stamp">EXPERT</span>' : ""}
               </div>
               <strong class="doc-name">${item.name}</strong>
@@ -425,14 +425,17 @@
         .join("");
 
       return `
-        <div class="doc-folder">
-          <div class="folder-tab">${fileNum}</div>
-          <div class="folder-body">
-            <div class="folder-head">
+        <div class="cabinet-drawer">
+          <div class="drawer-face">
+            <div class="drawer-nameplate">
+              <span class="drawer-id">${drawerNum}</span>
               <strong>${branch.title[window.currentLang]}</strong>
-              <span>${branch.sub}</span>
+              <small>${branch.sub}</small>
             </div>
-            <div class="folder-sheets">${sheetsHtml}</div>
+            <div class="drawer-handle" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="drawer-well">
+            <div class="drawer-cards">${cardsHtml}</div>
           </div>
         </div>
       `;
@@ -440,11 +443,11 @@
 
     ecosystemTreeEl.innerHTML = `
       <div class="eco-head">
-        <span class="mono-label">04 // TOOL ECOSYSTEM ARCHIVE</span>
+        <span class="mono-label">04 // TOOL ECOSYSTEM CABINET</span>
         <h3>${t("about.toolsTitle")}</h3>
         <p>${t("about.toolsSub")}</p>
       </div>
-      <div class="folders-grid">${foldersHtml}</div>
+      <div class="folders-grid">${drawersHtml}</div>
     `;
   }
 

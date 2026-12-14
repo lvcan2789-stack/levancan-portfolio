@@ -1915,7 +1915,7 @@ button {
 }
 
 /* ==========================================================================
-   TOOL ECOSYSTEM — OFFICE BINDER FOLDERS & DOCUMENT SHEETS
+   TOOL ECOSYSTEM — FILING CABINET DRAWERS (OPTION 2)
    ========================================================================== */
 .ecosystem-tree-section {
   margin-top: 64px;
@@ -1957,93 +1957,119 @@ button {
   align-items: start;
 }
 
-.doc-folder {
+.cabinet-drawer {
+  border-radius: 10px;
+  background: #131417;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.drawer-face {
+  padding: 14px 14px 12px;
+  background: linear-gradient(180deg, #212227 0%, #17181c 100%);
+  border-bottom: 2px solid #09090b;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
-.folder-tab {
-  align-self: flex-start;
-  padding: 5px 14px;
-  border-radius: 8px 8px 0 0;
-  background: #1C1D20;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-bottom: none;
+.drawer-nameplate {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #0c0c0e;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.drawer-id {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #FAFAFA;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-kamon);
+  font-weight: 800;
+  margin-bottom: 2px;
 }
 
-.folder-body {
-  padding: 16px 14px;
-  border-radius: 0 12px 12px 12px;
-  background: #141518;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-}
-
-.folder-head {
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
-}
-
-.folder-head strong {
+.drawer-nameplate strong {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #FFFFFF;
   letter-spacing: 0.04em;
 }
 
-.folder-head span {
-  font-size: 0.7rem;
+.drawer-nameplate small {
+  display: block;
+  font-size: 0.66rem;
   color: var(--ink-muted);
+  margin-top: 2px;
 }
 
-.folder-sheets {
+.drawer-handle {
+  width: 68px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d4d4d8 0%, #71717a 55%, #3f3f46 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-handle span {
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: #18181b;
+}
+
+.drawer-well {
+  padding: 14px 10px 12px;
+  background: linear-gradient(180deg, #0b0b0d 0%, #121316 100%);
+  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.7);
+}
+
+.drawer-cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.doc-sheet {
+.cabinet-card {
   position: relative;
   display: flex;
   align-items: stretch;
-  border-radius: 4px 10px 4px 4px;
-  background: #1B1C20;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px 6px 0 0;
+  background: #1b1c20;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s;
 }
 
-/* Dog-ear paper fold on top-right corner */
-.doc-sheet::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 12px 12px 0;
-  border-color: transparent #141518 transparent transparent;
-  box-shadow: -1px 1px 0 rgba(255, 255, 255, 0.18);
-  pointer-events: none;
+.cabinet-card + .cabinet-card {
+  margin-top: -6px;
 }
 
-.doc-sheet:hover {
-  transform: translateX(6px) translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.42);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+.cabinet-card:last-child {
+  border-radius: 6px;
 }
 
-.doc-sheet.expert {
+.cabinet-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  z-index: 4;
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+}
+
+.cabinet-card.expert {
   border-color: rgba(255, 255, 255, 0.55);
-  background: #202126;
+  background: #212228;
 }
 
 .doc-sticky-tab {
@@ -2062,7 +2088,7 @@ button {
 .doc-sheet-body {
   flex: 1;
   min-width: 0;
-  padding: 9px 14px 10px 12px;
+  padding: 10px 12px 12px;
 }
 
 .doc-sheet-top {
@@ -2080,7 +2106,6 @@ button {
   letter-spacing: 0.08em;
 }
 
-/* Red Hanko Stamp for Expert */
 .doc-stamp {
   font-family: var(--font-mono);
   font-size: 0.58rem;
