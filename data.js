@@ -149,9 +149,9 @@ const TRACKS = [
     code: "ALL_TRACKS",
     label: { vi: "Tất cả", jp: "すべて", en: "All Works" },
     desc: {
-      vi: "Toàn bộ 15 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
-      jp: "Google DriveおよびPortfolio 2026から厳選した全15プロジェクト。",
-      en: "All 15 featured projects curated from Google Drive & Portfolio 2026."
+      vi: "Toàn bộ 16 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
+      jp: "Google DriveおよびPortfolio 2026から厳選した全16プロジェクト。",
+      en: "All 16 featured projects curated from Google Drive & Portfolio 2026."
     },
     tools: ["After Effects", "Blender", "Unity", "Higgsfield AI", "Figma"]
   },
@@ -618,28 +618,57 @@ const PROJECTS = [
     id: "mihama-brand",
     track: "storyboard",
     year: "2024",
-    client: "Mihamakan (三浜館) & Do It Dad",
+    client: "Mihamakan (三浜館)",
     badge: "BRANDING",
     accent: "vermilion",
+    thumbnail: "assets/mihama-thumb.jpg",
     title: {
-      vi: "Mihama (三浜館) & Do It Dad Brand Identity",
-      jp: "三浜館 (Mihama) & Do It Dad ブランディング",
-      en: "Mihama (三浜館) & Do It Dad Brand Identity"
+      vi: "Mihama (三浜館) — Brand Identity",
+      jp: "三浜館 (Mihama) — ブランドアイデンティティ",
+      en: "Mihama (三浜館) — Brand Identity"
     },
     summary: {
-      vi: "Thiết kế bộ nhận diện thương hiệu chuẩn Nhật cho Mihamakan (Logo, Noto Serif JP & Cinzel, bảng hiệu) và mascot Do It Dad.",
-      jp: "三浜館のロゴ・タイポグラフィ（Noto Serif JP / Cinzel）・サイン計画、およびDo It Dadのマスコット制作。",
-      en: "Japanese hospitality brand identity for Mihamakan (logo, typography, signage) and mascot/merch system for Do It Dad."
+      vi: "Thiết kế bộ nhận diện thương hiệu chuẩn Nhật cho Mihamakan: Logo, hệ font Noto Serif JP & Cinzel, rèm noren và bảng hiệu.",
+      jp: "三浜館のロゴマーク・和欧タイポグラフィ（Noto Serif JP / Cinzel）・暖簾・看板サイン等のブランド統括デザイン。",
+      en: "Japanese hospitality brand identity for Mihamakan: logo mark, Noto Serif JP & Cinzel typography, noren & signage."
     },
     jobDesc: {
-      vi: "Thiết kế logo mark, lựa chọn hệ font Nhật–Latin (Noto Serif JP & Cinzel), bảng màu truyền thống và mockup ứng dụng thực tế trên bảng hiệu, bao bì, đồng phục cho Mihamakan; cùng mascot & merch cho Do It Dad.",
-      jp: "三浜館のロゴマーク設計、和欧フォント選定（Noto Serif JP・Cinzel）、伝統色のカラーパレット策定および看板・グッズモックアップを制作。Do It Dadではマスコットデザインを担当しました。",
-      en: "Designed logo marks, paired Noto Serif JP & Cinzel typography, built heritage color palettes, and produced signage/merch mockups for Mihamakan & Do It Dad."
+      vi: "Thiết kế logo mark, lựa chọn hệ font Nhật–Latin (Noto Serif JP & Cinzel), xây dựng bảng màu truyền thống Nhật Bản và mockup ứng dụng thực tế trên rèm noren, biển hiệu đèn gỗ và ấn phẩm cho Mihamakan.",
+      jp: "三浜館のロゴマーク設計、和欧フォント選定（Noto Serif JP・Cinzel）、日本の伝統色カラーパレット策定および暖簾・木製行灯看板・各種サインモックアップを制作しました。",
+      en: "Designed the logo mark, paired Noto Serif JP & Cinzel typography, established a traditional Japanese color palette, and produced noren, wooden lantern signage, and brand collateral mockups."
     },
     role: { vi: "Brand & Graphic Designer", jp: "ブランド・グラフィックデザイナー", en: "Brand & Graphic Designer" },
     tools: ["Illustrator", "Photoshop", "Figma"],
     driveUrl: "https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT",
-    files: ["LeVanCan_Portfolio_2026.pdf (Pages 10–11)"]
+    files: ["LeVanCan_Portfolio_2026.pdf (Page 11)"]
+  },
+  {
+    id: "do-it-dad",
+    track: "storyboard",
+    year: "2022",
+    client: "Do It Dad",
+    badge: "LOGO & MASCOT",
+    accent: "gold",
+    thumbnail: "assets/doitdad-thumb.jpg",
+    title: {
+      vi: "Do It Dad — Mascot & Brand Visual",
+      jp: "Do It Dad — マスコット & ロゴデザイン",
+      en: "Do It Dad — Mascot & Brand Visual"
+    },
+    summary: {
+      vi: "Thiết kế logo cá tính, nhân vật mascot, bảng phối màu tương phản cao và bộ ấn phẩm merch cho thương hiệu Do It Dad.",
+      jp: "Do It Dad向けの個性的なロゴ・マスコットキャラクター・ハイコントラスト配色・グッズ展開デザイン。",
+      en: "Bold hand-drawn logo, mascot artwork, high-contrast color variations, and merch mockups for Do It Dad."
+    },
+    jobDesc: {
+      vi: "Phát triển biểu trưng chữ viết tay phá cách, sáng tác nhân vật mascot đại diện, xây dựng các phiên bản phối màu (lime/purple/monochrome) và triển khai mockup lên áo thun, sticker & bao bì.",
+      jp: "勢いのある手書き風ロゴとオリジナルマスコットキャラクターを制作し、複数カラーバリエーションおよびアパレル・ステッカー等のグッズモックアップを展開しました。",
+      en: "Crafted expressive hand-lettered logo mark and mascot character, developed multi-color variations, and applied the identity across apparel, stickers, and merch mockups."
+    },
+    role: { vi: "Brand & Mascot Designer", jp: "ブランド・キャラクターデザイナー", en: "Brand & Mascot Designer" },
+    tools: ["Illustrator", "Photoshop"],
+    driveUrl: "https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT",
+    files: ["LeVanCan_Portfolio_2026.pdf (Page 10)"]
   }
 ];
 
