@@ -341,6 +341,7 @@ const PROJECTS = [
     client: "Japan Market (Confidential)",
     badge: "EXPERT VFX",
     accent: "vermilion",
+    thumbnail: "assets/pachinko-thumb.jpg",
     title: {
       vi: "Pachinko 3D Text & Explosion VFX",
       jp: "パチンコ 3Dテキスト・爆発VFX",
