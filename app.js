@@ -404,18 +404,20 @@
 
   function renderEcosystem() {
     if (!ecosystemTreeEl || typeof TOOL_ECOSYSTEM === "undefined") return;
-    const branchesHtml = TOOL_ECOSYSTEM.map((branch) => {
-      const nodesHtml = branch.items
+    const foldersHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
+      const fileNum = `FILE_0${bIdx + 1}`;
+      const sheetsHtml = branch.items
         .map(
-          (item) => `
-          <div class="eco-node ${item.expert ? "expert" : ""}">
-            <span class="eco-badge" style="color:${item.color}">${item.badge}</span>
-            <div class="eco-node-info">
-              <div class="eco-node-top">
-                <strong>[ ${item.name} ]</strong>
-                ${item.expert ? '<span class="eco-expert-tag">EXPERT</span>' : ""}
+          (item, iIdx) => `
+          <div class="doc-sheet ${item.expert ? "expert" : ""}">
+            <span class="doc-sticky-tab" style="background:${item.color};">${item.badge}</span>
+            <div class="doc-sheet-body">
+              <div class="doc-sheet-top">
+                <span class="doc-code">DOC-${bIdx + 1}0${iIdx + 1}</span>
+                ${item.expert ? '<span class="doc-stamp">EXPERT</span>' : ""}
               </div>
-              <small>${item.desc}</small>
+              <strong class="doc-name">${item.name}</strong>
+              <small class="doc-desc">${item.desc}</small>
             </div>
           </div>
         `
@@ -423,30 +425,26 @@
         .join("");
 
       return `
-        <div class="eco-branch">
-          <div class="eco-branch-head">
-            <strong>${branch.title[window.currentLang]}</strong>
-            <span>${branch.sub}</span>
+        <div class="doc-folder">
+          <div class="folder-tab">${fileNum}</div>
+          <div class="folder-body">
+            <div class="folder-head">
+              <strong>${branch.title[window.currentLang]}</strong>
+              <span>${branch.sub}</span>
+            </div>
+            <div class="folder-sheets">${sheetsHtml}</div>
           </div>
-          <div class="eco-nodes-list">${nodesHtml}</div>
         </div>
       `;
     }).join("");
 
     ecosystemTreeEl.innerHTML = `
       <div class="eco-head">
-        <span class="mono-label">04 // TOOL ECOSYSTEM TREE</span>
+        <span class="mono-label">04 // TOOL ECOSYSTEM ARCHIVE</span>
         <h3>${t("about.toolsTitle")}</h3>
         <p>${t("about.toolsSub")}</p>
       </div>
-      <div class="eco-root-wrap">
-        <div class="eco-root-node">
-          <strong>[ ✦ ${t("about.toolsTitle").toUpperCase()} ]</strong>
-          <small>Tool Ecosystem // Creative Pipeline</small>
-        </div>
-        <div class="eco-stem-down"></div>
-      </div>
-      <div class="eco-branches-grid">${branchesHtml}</div>
+      <div class="folders-grid">${foldersHtml}</div>
     `;
   }
 
