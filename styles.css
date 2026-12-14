@@ -179,14 +179,14 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   border: 1.5px solid var(--accent-kamon);
   background: rgba(217, 56, 41, 0.14);
   color: var(--accent-kamon);
   font-family: "Yuji Syuku", var(--font-jp-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 400;
 }
 
