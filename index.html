@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Văn Can — Communicator • Animator • Editor</title>
+  <meta name="description" content="Portfolio of Lê Văn Can — 2D Animation, VFX & Motion, AI Video Lab, 3D & Unity, Storyboard & Brand Identity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-text">OPEN_CASE</span>
+  </div>
+
+  <!-- Classic 80s Japanese Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <span class="hanko-seal" aria-hidden="true">カン</span>
+        <span class="brand-name">PORTFOLIO // 2026</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#works" data-i18n="nav.works">Dự án</a>
+        <a href="#pipeline" data-i18n="nav.pipeline">Quy trình</a>
+        <a href="#about" data-i18n="nav.about">Hồ sơ</a>
+        <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="Toggle FM 80s Background Music" title="FM 80s — City Jazz / Beach Music">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="bgm-label" data-i18n="bgm.off">FM 80s</span>
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-set-lang="jp">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#works" data-i18n="nav.works">Dự án</a>
+      <a href="#pipeline" data-i18n="nav.pipeline">Quy trình</a>
+      <a href="#about" data-i18n="nav.about">Hồ sơ</a>
+      <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Classic 80s Showa Editorial -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="timecode-bar">
+            <span class="mono-tag" data-i18n="hero.nameBadge">LÊ VĂN CAN</span>
+            <span class="mono-divider">—</span>
+            <span class="mono-tag" data-i18n="hero.location">ĐÀ NẴNG, VIỆT NAM</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line">Communicator</span>
+            <span class="title-line accent-italic">Animator</span>
+            <span class="title-line">Editor<span class="accent-dot">.</span></span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Từ Storyboard, 2D Animation triệu view đến VFX After Effects, 3D Unity &amp; AI Video — kết nối tư duy sáng tạo Việt Nam và tiêu chuẩn sản xuất Nhật Bản.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#works" class="btn btn-primary" data-i18n="hero.ctaWorks">Khám phá 5 mảng dự án</a>
+            <button type="button" class="btn btn-ghost" id="openShowreelBtn">
+              <span class="play-tri">▶</span>
+              <span data-i18n="hero.ctaReel">Xem Showreel 2026</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>3.65M+</strong>
+              <span data-i18n="hero.metric1">Lượt xem MV Animation</span>
+            </div>
+            <div class="metric-item">
+              <strong>4 YRS</strong>
+              <span data-i18n="hero.metric2">Học &amp; làm việc tại Tokyo</span>
+            </div>
+            <div class="metric-item">
+              <strong>5 TRACKS</strong>
+              <span data-i18n="hero.metric3">2D • VFX • AI • 3D • Brand</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-frame viewfinder-box">
+            <span class="vf-corner tl" aria-hidden="true"></span>
+            <span class="vf-corner tr" aria-hidden="true"></span>
+            <span class="vf-corner bl" aria-hidden="true"></span>
+            <span class="vf-corner br" aria-hidden="true"></span>
+            <div class="vf-hud-top">
+              <span class="vf-rec"><i class="vf-dot"></i> REC</span>
+              <span>SP • 24FPS</span>
+            </div>
+            <img src="assets/hero-avatar.jpg" alt="Lê Văn Can — Multitasking Creative Director Avatar" />
+            <div class="frame-hud bottom-right">HI-FI STEREO // 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>2D ANIMATION</span><span>❖</span>
+            <span>AFTER EFFECTS VFX</span><span>❖</span>
+            <span>AI VIDEO LAB</span><span>❖</span>
+            <span>BLENDER &amp; UNITY 3D</span><span>❖</span>
+            <span>STORYBOARD &amp; BRANDING</span><span>❖</span>
+            <span>CREATIVE DIRECTION</span><span>❖</span>
+          </div>
+          <div class="marquee-group">
+            <span>2D ANIMATION</span><span>❖</span>
+            <span>AFTER EFFECTS VFX</span><span>❖</span>
+            <span>AI VIDEO LAB</span><span>❖</span>
+            <span>BLENDER &amp; UNITY 3D</span><span>❖</span>
+            <span>STORYBOARD &amp; BRANDING</span><span>❖</span>
+            <span>CREATIVE DIRECTION</span><span>❖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC RUNNER BAND: Warm Showa Paper Contrast -->
+    <section class="kinetic-band">
+      <div class="kinetic-inner">
+        <div class="kinetic-text">
+          <span class="eyebrow-dark" data-i18n="kinetic.eyebrow">TỐC ĐỘ &amp; ĐA NHIỆM</span>
+          <h2 data-i18n="kinetic.title">Chuyển hóa ý tưởng thành chuyển động — không rào cản ngôn ngữ.</h2>
+          <p data-i18n="kinetic.desc">
+            Kinh nghiệm dẫn dắt team sản xuất, giao tiếp trực tiếp khách hàng Nhật và làm chủ pipeline từ nét phác thảo đầu tiên đến hậu kỳ hoàn chỉnh.
+          </p>
+        </div>
+        <div class="kinetic-runner-wrap" id="runnerWrap">
+          <div class="speedlines" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <img src="assets/running-cutout.png" alt="" aria-hidden="true" class="runner-blur" />
+          <img src="assets/running-cutout.png" alt="Lê Văn Can Running Dynamic Pose" class="runner-img" id="runnerImg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS SECTION: Kamon Venn Diagram + 5 Dedicated Tracks -->
+    <section class="works-section" id="works">
+      <div class="section-container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">01 // SELECTED WORKS</span>
+            <h2 class="section-title" data-i18n="works.title">Dự án theo từng mảng chuyên môn</h2>
+          </div>
+          <p class="section-sub" data-i18n="works.subtitle">
+            Sơ đồ Kamon bên dưới tổng hợp 5 mảng năng lực cốt lõi. Nhấn vào từng vòng tròn hoặc tab để lọc dự án và xem chi tiết job.
+          </p>
+        </div>
+
+        <!-- KAMON-STYLE 5-CIRCLE VENN DIAGRAM -->
+        <div class="kamon-venn-wrap" id="kamonVennWrap">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- 5 Track Filter Tabs -->
+        <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Project Tracks"></div>
+
+        <!-- Active Track Banner -->
+        <div class="track-banner" id="trackBanner">
+          <div class="track-banner-info">
+            <span class="track-code" id="trackCode">ALL_TRACKS</span>
+            <p id="trackDesc"></p>
+          </div>
+          <div class="track-tools" id="trackTools"></div>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- PIPELINE & JAPANESE BRIDGE SECTION (with Binders Kick Photo) -->
+    <section class="pipeline-section" id="pipeline">
+      <div class="section-container">
+        <div class="pipeline-layout">
+          <div class="pipeline-left">
+            <span class="mono-label">02 // WORKFLOW &amp; BRIDGE</span>
+            <h2 class="section-title" data-i18n="pipeline.title">Quy trình 6 bước &amp; Cầu nối Nhật – Việt</h2>
+            <p class="pipeline-intro" data-i18n="pipeline.intro">
+              Không chỉ thực thi kỹ thuật, tôi trực tiếp tiếp nhận brief bằng tiếng Nhật, lên concept, vẽ storyboard và điều phối hậu kỳ để đảm bảo đúng tinh thần dự án.
+            </p>
+            <div class="pipeline-photo">
+              <img src="assets/binders-stack.jpg" alt="Lê Văn Can managing multi-project production" />
+              <div class="photo-caption">
+                <span class="mono-tag">TOKYO DESIGNER GAKUIN • FULL-PIPELINE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-steps" id="pipelineSteps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / EXPERIENCE SECTION (Warm Cream Paper Editorial) -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-photo-col">
+            <div class="studio-photo-card">
+              <img src="assets/studio-chair.jpg" alt="Lê Văn Can Studio Portrait" />
+              <div class="studio-badge">
+                <span>BASED IN DA NANG</span>
+                <strong>AVAILABLE WORLDWIDE</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-info-col">
+            <span class="eyebrow-dark">03 // PROFILE &amp; TIMELINE</span>
+            <h2 class="about-title" data-i18n="about.title">Lê Văn Can</h2>
+            <p class="about-bio" data-i18n="about.bio">
+              Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Hiện là Team Leader tại B productions và Freelance Creative đa mảng từ Animation, VFX đến AI Video.
+            </p>
+
+            <div class="timeline-list" id="timelineList"></div>
+
+            <div class="skills-cluster">
+              <h3 class="cluster-label" data-i18n="about.toolsTitle">Hệ sinh thái công cụ</h3>
+              <div class="tool-pills">
+                <span class="tool-pill hot">After Effects (Expert)</span>
+                <span class="tool-pill">Premiere Pro</span>
+                <span class="tool-pill">Photoshop</span>
+                <span class="tool-pill">Illustrator</span>
+                <span class="tool-pill">Figma</span>
+                <span class="tool-pill">Blender</span>
+                <span class="tool-pill">ZBrush</span>
+                <span class="tool-pill">Substance 3D Painter</span>
+                <span class="tool-pill">Unity</span>
+                <span class="tool-pill">Live2D</span>
+                <span class="tool-pill hot">Higgsfield AI</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT" target="_blank" rel="noopener" class="btn btn-dark" data-i18n="about.driveBtn">
+                Mở Google Drive gốc ↗
+              </a>
+              <a href="#contact" class="btn btn-outline-dark" data-i18n="about.contactBtn">
+                Liên hệ hợp tác
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FOOTER -->
+    <footer class="contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card">
+          <div class="contact-left">
+            <span class="mono-label">04 // LET'S CREATE</span>
+            <h2 class="contact-title" data-i18n="contact.title">Sẵn sàng cho dự án tiếp theo?</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Nhận booking cho 2D Animation, MV/TVC VFX, AI Commercial Video, Storyboard &amp; cầu nối sản xuất với khách hàng Nhật Bản.
+            </p>
+          </div>
+          <div class="contact-right">
+            <a href="mailto:lvcan2789@gmail.com" class="contact-email">lvcan2789@gmail.com</a>
+            <div class="contact-links">
+              <a href="https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT" target="_blank" rel="noopener">Google Drive Portfolio ↗</a>
+              <a href="https://byvn.net/k40" target="_blank" rel="noopener">Portfolio Link (byvn.net/k40) ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 LÊ VĂN CAN — COMMUNICATOR • ANIMATOR • EDITOR</span>
+          <span class="mono-tag">DA NANG, VIET NAM // CREATIVE STUDIO</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- PROJECT DETAIL & VIDEO EMBED MODAL -->
+  <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="citypop-audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

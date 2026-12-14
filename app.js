@@ -1,0 +1,533 @@
+/**
+ * Interactive Portfolio Logic:
+ * - 3-Language Switcher (VI / JP / EN)
+ * - Kamon-style 5-Discipline Venn Diagram
+ * - 5-Track Project Filter & Case Study Modal (with YouTube & Drive Embeds)
+ * - 80s City Jazz BGM Integration
+ */
+(function () {
+  window.I18N_REF = I18N;
+  window.currentLang = localStorage.getItem("lvc_lang") || "vi";
+  let activeTrack = "all";
+
+  const kamonWrapEl = document.getElementById("kamonVennWrap");
+  const trackTabsEl = document.getElementById("trackTabs");
+  const trackCodeEl = document.getElementById("trackCode");
+  const trackDescEl = document.getElementById("trackDesc");
+  const trackToolsEl = document.getElementById("trackTools");
+  const projectsGridEl = document.getElementById("projectsGrid");
+  const pipelineStepsEl = document.getElementById("pipelineSteps");
+  const timelineListEl = document.getElementById("timelineList");
+
+  const modalOverlay = document.getElementById("projectModal");
+  const modalBody = document.getElementById("modalBody");
+  const modalClose = document.getElementById("modalClose");
+  const bgmToggle = document.getElementById("bgmToggle");
+
+  function t(key) {
+    return (I18N[window.currentLang] && I18N[window.currentLang][key]) || key;
+  }
+
+  function applyLanguage(lang) {
+    window.currentLang = lang;
+    localStorage.setItem("lvc_lang", lang);
+    document.documentElement.lang = lang === "jp" ? "ja" : lang;
+    document.documentElement.dataset.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key === "bgm.off" || key === "bgm.on") return;
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.setLang === lang);
+    });
+
+    if (window.CityPopBGM) window.CityPopBGM.updateUI();
+    renderKamonVenn();
+    renderTracks();
+    renderProjects();
+    renderPipeline();
+    renderTimeline();
+  }
+
+  function setTrack(trackId) {
+    activeTrack = trackId;
+    triggerKamonEcho(trackId);
+    updateKamonActiveState();
+    renderTracks();
+    renderProjects();
+    observeReveals();
+  }
+
+  function triggerKamonEcho(trackId) {
+    if (!kamonWrapEl) return;
+    const svg = kamonWrapEl.querySelector(".kamon-svg");
+    const node = kamonWrapEl.querySelector(`[data-kamon-track="${trackId}"]`);
+    if (!svg || !node) return;
+    const baseCircle = node.querySelector("circle.kamon-ring") || node.querySelector("circle");
+    if (!baseCircle) return;
+
+    const echo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    echo.setAttribute("cx", baseCircle.getAttribute("cx"));
+    echo.setAttribute("cy", baseCircle.getAttribute("cy"));
+    echo.setAttribute("r", baseCircle.getAttribute("r"));
+    echo.setAttribute("fill", "none");
+    echo.setAttribute("stroke", trackId === "all" ? "#D93829" : "#FFFFFF");
+    echo.setAttribute("class", "kamon-echo-ring");
+    svg.appendChild(echo);
+    setTimeout(() => echo.remove(), 750);
+  }
+
+  function updateKamonActiveState() {
+    if (!kamonWrapEl) return;
+    kamonWrapEl.querySelectorAll("[data-kamon-track]").forEach((el) => {
+      const id = el.getAttribute("data-kamon-track");
+      const isActive = activeTrack === id;
+      el.classList.toggle("active", isActive);
+      const ring = el.querySelector("circle.kamon-ring");
+      if (ring) {
+        ring.setAttribute("fill", isActive ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.03)");
+        ring.setAttribute("stroke", isActive ? "#FFFFFF" : "#D4D4D4");
+        ring.setAttribute("stroke-width", isActive ? "2.2" : "1.2");
+      }
+    });
+  }
+
+  function formatKamonLabel(label, x, y) {
+    if (label.includes(" & ")) {
+      const parts = label.split(" & ");
+      return `<text x="${x}" y="${y}" text-anchor="middle" fill="#F5F2EB" font-family="Space Grotesk, Noto Sans JP, sans-serif" font-size="11.5" font-weight="600"><tspan x="${x}" dy="-0.35em">${parts[0]}</tspan><tspan x="${x}" dy="1.25em">&amp; ${parts[1]}</tspan></text>`;
+    }
+    return `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="#F5F2EB" font-family="Space Grotesk, Noto Sans JP, sans-serif" font-size="11.5" font-weight="600">${label}</text>`;
+  }
+
+  function renderKamonVenn() {
+    if (!kamonWrapEl) return;
+    const nodes = [
+      { id: "animation", cx: 300, cy: 105, lx: 300, ly: 82 },
+      { id: "vfx", cx: 388, cy: 168, lx: 408, ly: 162 },
+      { id: "ai", cx: 354, cy: 270, lx: 368, ly: 288 },
+      { id: "3d", cx: 246, cy: 270, lx: 232, ly: 288 },
+      { id: "storyboard", cx: 212, cy: 168, lx: 192, ly: 162 }
+    ];
+
+    const ticksOuterSvg = Array.from({ length: 12 }, (_, i) => {
+      const deg = i * 30;
+      const isCardinal = i % 3 === 0;
+      const r1 = isCardinal ? 174 : 178;
+      const r2 = isCardinal ? 202 : 196;
+      return `<line x1="300" y1="${195 - r1}" x2="300" y2="${195 - r2}" stroke="#FFFFFF" stroke-width="${isCardinal ? "1.4" : "1"}" stroke-opacity="0.75" transform="rotate(${deg} 300 195)" />`;
+    }).join("");
+
+    const ticksInnerSvg = Array.from({ length: 24 }, (_, i) => {
+      const deg = i * 15;
+      return `<line x1="300" y1="${195 - 164}" x2="300" y2="${195 - 171}" stroke="#A0A0A0" stroke-width="0.9" stroke-opacity="0.65" transform="rotate(${deg} 300 195)" />`;
+    }).join("");
+
+    const circlesSvg = nodes
+      .map((n) => {
+        const track = TRACKS.find((tr) => tr.id === n.id);
+        const label = track.shortLabel[window.currentLang];
+        const isActive = activeTrack === n.id;
+        return `
+          <g class="kamon-node ${isActive ? "active" : ""}" data-kamon-track="${n.id}" tabindex="0" role="button" aria-label="${label}">
+            <circle class="kamon-ring" cx="${n.cx}" cy="${n.cy}" r="82"
+              fill="${isActive ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.03)"}"
+              stroke="${isActive ? "#FFFFFF" : "#D4D4D4"}"
+              stroke-width="${isActive ? "2.2" : "1.2"}" />
+            ${formatKamonLabel(label, n.lx, n.ly)}
+          </g>
+        `;
+      })
+      .join("");
+
+    kamonWrapEl.innerHTML = `
+      <svg class="kamon-svg" viewBox="0 0 600 390" aria-label="Kamon 5-Discipline Venn Diagram">
+        <g class="kamon-outer-dial-cw">
+          <circle cx="300" cy="195" r="190" fill="none" stroke="#E5E5E5" stroke-width="1.1" stroke-opacity="0.55" />
+          <circle cx="300" cy="195" r="181" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.8" />
+          ${ticksOuterSvg}
+        </g>
+        <g class="kamon-outer-dial-ccw">
+          <circle cx="300" cy="195" r="171" fill="none" stroke="#D4D4D4" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.55" />
+          ${ticksInnerSvg}
+        </g>
+        ${circlesSvg}
+        <g class="kamon-node kamon-seal-center ${activeTrack === "all" ? "active" : ""}" data-kamon-track="all" tabindex="0" role="button" aria-label="All Works">
+          <circle cx="300" cy="195" r="46" fill="#D93829" stroke="#F5F2EB" stroke-width="2" />
+          <circle cx="300" cy="195" r="40" fill="none" stroke="rgba(245,242,235,0.65)" stroke-width="1" />
+          <circle cx="300" cy="195" r="35" fill="none" stroke="rgba(245,242,235,0.45)" stroke-width="0.9" />
+          <circle cx="300" cy="195" r="29" fill="#D93829" stroke="rgba(245,242,235,0.75)" stroke-width="1.1" />
+          <text x="300" y="203" text-anchor="middle" fill="#F5F2EB" font-family="Noto Sans JP, sans-serif" font-size="22" font-weight="900">カン</text>
+        </g>
+      </svg>
+      <div class="kamon-caption">${t("kamon.hint")}</div>
+    `;
+
+    kamonWrapEl.querySelectorAll("[data-kamon-track]").forEach((el) => {
+      const handler = () => setTrack(el.getAttribute("data-kamon-track"));
+      el.addEventListener("click", handler);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handler();
+        }
+      });
+    });
+  }
+
+  function renderTracks() {
+    trackTabsEl.innerHTML = "";
+    TRACKS.forEach((track) => {
+      const count =
+        track.id === "all"
+          ? PROJECTS.length
+          : PROJECTS.filter((p) => p.track === track.id).length;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `track-tab ${activeTrack === track.id ? "active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", activeTrack === track.id ? "true" : "false");
+      btn.innerHTML = `<span>${track.label[window.currentLang]}</span><span class="track-count">${count}</span>`;
+      btn.addEventListener("click", () => setTrack(track.id));
+      trackTabsEl.appendChild(btn);
+    });
+
+    const current = TRACKS.find((tr) => tr.id === activeTrack) || TRACKS[0];
+    trackCodeEl.textContent = current.code;
+    trackDescEl.textContent = current.desc[window.currentLang];
+    trackToolsEl.innerHTML = current.tools
+      .map((tool) => `<span class="mini-pill">${tool}</span>`)
+      .join("");
+  }
+
+  function renderProjects() {
+    const list =
+      activeTrack === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.track === activeTrack);
+
+    projectsGridEl.innerHTML = "";
+    list.forEach((proj) => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+      card.setAttribute("tabindex", "0");
+      const isVideoTrack = proj.track === "animation" || proj.track === "vfx" || proj.track === "ai";
+      let mediaHtml = "";
+
+      if (proj.youtubeId) {
+        mediaHtml = `
+          <div class="card-video-wrap" data-stop-card-click="true">
+            <iframe src="https://www.youtube.com/embed/${proj.youtubeId}?rel=0"
+              title="${proj.title[window.currentLang]}"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        `;
+      } else if (isVideoTrack) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-video-poster">
+              <span class="poster-play-btn">▶</span>
+              <span class="poster-caption">${proj.files.length} VIDEO${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const ytTag = proj.youtubeId ? "▶ YOUTUBE" : "CASE STUDY ↗";
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="card-year">${proj.year}</span>
+            <span class="card-badge ${proj.accent}">${proj.badge}</span>
+          </div>
+          ${mediaHtml}
+          <div class="card-client">${proj.client}</div>
+          <h3 class="card-title">${proj.title[window.currentLang]}</h3>
+          <p class="card-summary">${proj.summary[window.currentLang]}</p>
+          <p class="card-job-snippet">${proj.jobDesc[window.currentLang]}</p>
+        </div>
+        <div class="card-footer">
+          <span>${proj.tools.slice(0, 2).join(" • ")}</span>
+          <span class="card-arrow">${ytTag}</span>
+        </div>
+      `;
+
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-stop-card-click]")) return;
+        openProjectModal(proj);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(proj);
+        }
+      });
+      projectsGridEl.appendChild(card);
+    });
+  }
+
+  function renderPipeline() {
+    pipelineStepsEl.innerHTML = PIPELINE_STEPS.map(
+      (step) => `
+      <div class="step-card">
+        <div class="step-head">
+          <span class="step-num">${step.num}</span>
+          <span class="step-level">${step.level}</span>
+        </div>
+        <h3>${step.title[window.currentLang]}</h3>
+        <p>${step.desc[window.currentLang]}</p>
+      </div>
+    `
+    ).join("");
+  }
+
+  function renderTimeline() {
+    timelineListEl.innerHTML = TIMELINE.map((item, idx) => {
+      const orgText = typeof item.org === "string" ? item.org : item.org[window.currentLang];
+      const tagsHtml = (item.tags || [])
+        .map((tag) => `<span class="timeline-tag">${tag}</span>`)
+        .join("");
+      const detailText = item.details ? item.details[window.currentLang] : "";
+      return `
+        <div class="timeline-item ${item.active ? "active expanded" : ""}" data-timeline-idx="${idx}" tabindex="0" role="button" aria-expanded="${item.active ? "true" : "false"}">
+          <div class="timeline-top">
+            <span class="timeline-period">${item.period}</span>
+            <span class="timeline-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="timeline-role">${item.role[window.currentLang]}</div>
+          <div class="timeline-org-row">
+            <span class="timeline-org">${orgText}</span>
+            ${tagsHtml}
+          </div>
+          <div class="timeline-detail">
+            <p>${detailText}</p>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const allItems = timelineListEl.querySelectorAll(".timeline-item");
+    allItems.forEach((el) => {
+      const toggle = () => {
+        const wasOpen = el.classList.contains("expanded");
+        allItems.forEach((other) => {
+          other.classList.remove("expanded", "active");
+          other.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          el.classList.add("expanded", "active");
+          el.setAttribute("aria-expanded", "true");
+        }
+      };
+      el.addEventListener("click", toggle);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
+  function openProjectModal(proj) {
+    let embedHtml = "";
+    if (proj.youtubeId) {
+      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      embedHtml = `
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/${proj.youtubeId}?rel=0"
+            title="${proj.title[window.currentLang]}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      `;
+    } else if (proj.drivePreviewUrl) {
+      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      embedHtml = `
+        <div class="embed-wrap">
+          <iframe src="${proj.drivePreviewUrl}" title="Showreel 2026" allow="autoplay" allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
+    modalBody.innerHTML = `
+      <span class="card-badge ${proj.accent}">${proj.badge} • ${proj.year}</span>
+      <h2 style="font-family:var(--font-display); margin:12px 0 8px;">${proj.title[window.currentLang]}</h2>
+      <p style="color:var(--ink-muted); margin:0 0 12px;">${proj.summary[window.currentLang]}</p>
+
+      ${embedHtml}
+
+      <div class="job-box">
+        <h4>${t("modal.jobTitle")}</h4>
+        <p>${proj.jobDesc[window.currentLang]}</p>
+      </div>
+
+      <div class="modal-meta-grid">
+        <div>
+          <span>${t("modal.client")}</span>
+          <strong>${proj.client}</strong>
+        </div>
+        <div>
+          <span>${t("modal.role")}</span>
+          <strong>${proj.role[window.currentLang]}</strong>
+        </div>
+        <div>
+          <span>${t("modal.tools")}</span>
+          <strong>${proj.tools.join(", ")}</strong>
+        </div>
+      </div>
+
+      <h4 style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent-gold); margin:0 0 8px;">
+        ${t("modal.files")}
+      </h4>
+      <ul class="modal-files">
+        ${proj.files.map((f) => `<li>🎬 ${f}</li>`).join("")}
+      </ul>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="${proj.driveUrl}" target="_blank" rel="noopener" class="btn btn-primary">${t("modal.openFolder")}</a>
+        <button type="button" class="btn btn-ghost" id="innerCloseBtn">${t("modal.close")}</button>
+      </div>
+    `;
+
+    document.getElementById("innerCloseBtn").addEventListener("click", closeModal);
+    modalOverlay.classList.add("open");
+    modalOverlay.setAttribute("aria-hidden", "false");
+  }
+
+  function openShowreelModal() {
+    openProjectModal({
+      year: "2026",
+      client: "Lê Văn Can — Master Showreel",
+      badge: "SHOWREEL 2026",
+      accent: "vermilion",
+      drivePreviewUrl: SHOWREEL_CONFIG.drivePreviewUrl,
+      title: {
+        vi: "Le Van Can — Portfolio Showreel 2026",
+        jp: "Lê Văn Can — ポートフォリオ ショーリール 2026",
+        en: "Le Van Can — Portfolio Showreel 2026"
+      },
+      summary: {
+        vi: "Tổng hợp những phân cảnh xuất sắc nhất từ 2D Animation, After Effects VFX, AI Commercial Video và 3D Environment.",
+        jp: "2Dアニメ、After Effects VFX、AI映像、3D空間制作のベストシーンを凝縮した2026年ショーリール。",
+        en: "Highlights across 2D Animation, After Effects VFX, AI Commercial Videos, and 3D Environments."
+      },
+      jobDesc: {
+        vi: "Biên tập, tổng hợp toàn bộ dự án tiêu biểu giai đoạn 2022–2026: từ clean-up MV triệu view, kỹ xảo VFX thị trường Nhật, TVC AI đến dựng cảnh 3D Unity.",
+        jp: "2022〜2026年の代表作（数百万回再生MVの作画、日本向けVFX、AI商業映像、Unity 3D空間）を一本に凝縮して編集しました。",
+        en: "Edited and curated signature highlights from 2022–2026 spanning multi-million-view 2D MVs, Japanese VFX, AI commercials, and Unity 3D environments."
+      },
+      role: {
+        vi: "Director • Animator • VFX • Editor",
+        jp: "ディレクター・アニメーター・VFX・編集",
+        en: "Director • Animator • VFX • Editor"
+      },
+      tools: ["After Effects", "Premiere Pro", "Blender", "Higgsfield AI"],
+      driveUrl: SHOWREEL_CONFIG.driveViewUrl,
+      files: ["Le Van Can - Portfolio Showreel 2026.mp4"]
+    });
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove("open");
+    modalOverlay.setAttribute("aria-hidden", "true");
+    modalBody.innerHTML = "";
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.setLang));
+  });
+
+  if (bgmToggle) {
+    bgmToggle.addEventListener("click", () => {
+      if (window.CityPopBGM) window.CityPopBGM.toggle();
+    });
+  }
+
+  document.getElementById("openShowreelBtn").addEventListener("click", openShowreelModal);
+  modalClose.addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal();
+  });
+
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileNav = document.getElementById("mobileNav");
+  menuToggle.addEventListener("click", () => {
+    mobileNav.classList.toggle("open");
+  });
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => mobileNav.classList.remove("open"));
+  });
+
+  const runnerWrap = document.getElementById("runnerWrap");
+  const runnerImg = document.getElementById("runnerImg");
+  let runnerBlurTimeout = null;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!runnerImg || !runnerWrap) return;
+      const rect = runnerImg.getBoundingClientRect();
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      if (progress >= 0 && progress <= 1) {
+        const shiftX = (progress - 0.5) * 48;
+        runnerImg.style.transform = `translateX(${shiftX.toFixed(1)}px)`;
+        runnerWrap.classList.add("is-moving");
+        clearTimeout(runnerBlurTimeout);
+        runnerBlurTimeout = setTimeout(() => {
+          runnerWrap.classList.remove("is-moving");
+        }, 200);
+      }
+    },
+    { passive: true }
+  );
+
+  // Motion Reveal on Scroll
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  function observeReveals() {
+    document
+      .querySelectorAll(".section-head, .kamon-venn-wrap, .project-card, .step-card, .timeline-item, .pipeline-photo, .studio-photo-card, .contact-card")
+      .forEach((el) => {
+        if (!el.classList.contains("is-visible")) {
+          el.classList.add("reveal-el");
+          revealObserver.observe(el);
+        }
+      });
+  }
+
+  const cursor = document.getElementById("customCursor");
+  if (cursor && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      const overCard =
+        !modalOverlay.classList.contains("open") &&
+        e.target.closest(".project-card") &&
+        !e.target.closest(".card-video-wrap");
+      cursor.classList.toggle("visible", Boolean(overCard));
+    });
+    window.addEventListener("scroll", () => cursor.classList.remove("visible"), { passive: true });
+  }
+
+  applyLanguage(window.currentLang);
+  observeReveals();
+})();
