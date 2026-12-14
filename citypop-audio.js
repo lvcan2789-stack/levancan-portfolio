@@ -8,7 +8,7 @@
   let isPlaying = false;
   let wantPlay = true;
   let userPaused = false;
-  let currentIndex = 0;
+  let currentIndex = Math.floor(Math.random() * getPlaylist().length);
 
   function getPlaylist() {
     return typeof CITYPOP_PLAYLIST !== "undefined" && CITYPOP_PLAYLIST.length
@@ -32,11 +32,11 @@
     ytPlayer = new window.YT.Player("bgm-yt-player", {
       height: "1",
       width: "1",
-      videoId: list[0].id,
+      videoId: list[currentIndex].id,
       playerVars: {
         autoplay: 1,
         loop: 1,
-        playlist: list[0].id,
+        playlist: list[currentIndex].id,
         controls: 0
       },
       events: {
