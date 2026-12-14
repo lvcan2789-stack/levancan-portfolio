@@ -201,7 +201,7 @@
               <circle cx="300" cy="195" r="40" fill="none" stroke="rgba(245,242,235,0.65)" stroke-width="1" />
               <circle cx="300" cy="195" r="35" fill="none" stroke="rgba(245,242,235,0.45)" stroke-width="0.9" />
               <circle cx="300" cy="195" r="29" fill="#D93829" stroke="rgba(245,242,235,0.75)" stroke-width="1.1" />
-              <text x="300" y="205" text-anchor="middle" fill="#F5F2EB" font-family="Shippori Mincho, serif" font-size="28" font-weight="800">干</text>
+              <text x="300" y="206" text-anchor="middle" fill="#F5F2EB" font-family="Yuji Syuku, Shippori Mincho, serif" font-size="31" font-weight="400">完</text>
             </g>
           </svg>
           <div class="kamon-caption">${t("kamon.hint")} (${PROJECTS.length})</div>

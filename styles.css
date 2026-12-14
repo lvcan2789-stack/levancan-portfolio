@@ -185,9 +185,9 @@ button {
   border: 1.5px solid var(--accent-kamon);
   background: rgba(217, 56, 41, 0.14);
   color: var(--accent-kamon);
-  font-family: var(--font-jp-serif);
-  font-size: 0.96rem;
-  font-weight: 800;
+  font-family: "Yuji Syuku", var(--font-jp-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
 }
 
 .brand-name {
