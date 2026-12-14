@@ -1915,6 +1915,256 @@ button {
 }
 
 /* ==========================================================================
+   TOOL ECOSYSTEM TREE (NODE GRAPH)
+   ========================================================================== */
+.ecosystem-tree-section {
+  margin-top: 64px;
+  padding: 44px 28px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #0C0C0E;
+  background-size: 32px 32px;
+  border: 1px solid var(--border-dark);
+}
+
+.eco-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.eco-head h3 {
+  margin: 6px 0;
+  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.eco-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.eco-root-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.eco-root-node {
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.eco-root-node strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+}
+
+.eco-root-node small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.eco-stem-down {
+  width: 1.5px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.eco-branches-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding-top: 22px;
+}
+
+.eco-branches-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.eco-branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.eco-branch::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 1.5px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.eco-branch-head {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #151518;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.eco-branch-head strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+
+.eco-branch-head span {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.eco-nodes-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 18px;
+}
+
+.eco-nodes-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -14px;
+  bottom: 24px;
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.eco-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #141416;
+  border: 1px solid var(--border-dark);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.eco-node::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.eco-node:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateX(2px);
+}
+
+.eco-node.expert {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+}
+
+.eco-badge {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid currentColor;
+}
+
+.eco-node-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.eco-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.eco-node-top strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #FAFAFA;
+}
+
+.eco-expert-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #0A0A0A;
+}
+
+.eco-node-info small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 1024px) {
+  .eco-branches-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 18px;
+  }
+
+  .eco-branches-grid::before,
+  .eco-branch::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ecosystem-tree-section {
+    padding: 28px 14px;
+  }
+
+  .eco-branches-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    CONTACT & FOOTER
    ========================================================================== */
 .contact-section {

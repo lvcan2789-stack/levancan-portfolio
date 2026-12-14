@@ -18,6 +18,7 @@
   const projectsGridEl = document.getElementById("projectsGrid");
   const pipelineStepsEl = document.getElementById("pipelineSteps");
   const timelineListEl = document.getElementById("timelineList");
+  const ecosystemTreeEl = document.getElementById("ecosystemTree");
 
   const modalOverlay = document.getElementById("projectModal");
   const modalBody = document.getElementById("modalBody");
@@ -50,6 +51,7 @@
     renderProjects();
     renderPipeline();
     renderTimeline();
+    renderEcosystem();
   }
 
   function setTrack(trackId) {
@@ -398,6 +400,54 @@
         }
       });
     });
+  }
+
+  function renderEcosystem() {
+    if (!ecosystemTreeEl || typeof TOOL_ECOSYSTEM === "undefined") return;
+    const branchesHtml = TOOL_ECOSYSTEM.map((branch) => {
+      const nodesHtml = branch.items
+        .map(
+          (item) => `
+          <div class="eco-node ${item.expert ? "expert" : ""}">
+            <span class="eco-badge" style="color:${item.color}">${item.badge}</span>
+            <div class="eco-node-info">
+              <div class="eco-node-top">
+                <strong>[ ${item.name} ]</strong>
+                ${item.expert ? '<span class="eco-expert-tag">EXPERT</span>' : ""}
+              </div>
+              <small>${item.desc}</small>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="eco-branch">
+          <div class="eco-branch-head">
+            <strong>${branch.title[window.currentLang]}</strong>
+            <span>${branch.sub}</span>
+          </div>
+          <div class="eco-nodes-list">${nodesHtml}</div>
+        </div>
+      `;
+    }).join("");
+
+    ecosystemTreeEl.innerHTML = `
+      <div class="eco-head">
+        <span class="mono-label">05 // TOOL ECOSYSTEM TREE</span>
+        <h3>${t("about.toolsTitle")}</h3>
+        <p>${t("about.toolsSub")}</p>
+      </div>
+      <div class="eco-root-wrap">
+        <div class="eco-root-node">
+          <strong>[ ✦ ${t("about.toolsTitle").toUpperCase()} ]</strong>
+          <small>Tool Ecosystem // Creative Pipeline</small>
+        </div>
+        <div class="eco-stem-down"></div>
+      </div>
+      <div class="eco-branches-grid">${branchesHtml}</div>
+    `;
   }
 
   function openProjectModal(proj) {

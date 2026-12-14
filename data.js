@@ -43,6 +43,7 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Từng giữ vai trò Technical Leader tại B productions (05/2025 – 08/2026), hiện hoạt động với vai trò Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Hệ sinh thái công cụ",
+    "about.toolsSub": "Cây phân nhánh hệ sinh thái công cụ theo chuyên môn & quy trình sản xuất",
     "about.driveBtn": "Mở Google Drive gốc ↗",
     "about.contactBtn": "Liên hệ hợp tác",
     "contact.title": "Sẵn sàng cho dự án tiếp theo?",
@@ -82,7 +83,8 @@ const I18N = {
     "pipeline.intro": "技術的な制作だけでなく、日本語でのヒアリング・コンセプト立案・絵コンテ作成・ポスプロ統括までワンストップで対応します。",
     "about.title": "レ・ヴァン・カン",
     "about.bio": "東京デザイナー学院イラストレーション科卒業。日本での4年間の留学・実務経験を経て、B productions（2025年5月〜2026年8月）にてテクニカルリーダーを務めた後、現在はフリーランスのクリエイティブディレクター・アニメーター・VFX/AI映像プロデューサーとして活動しています。",
-    "about.toolsTitle": "使用ツール・スキルセット",
+    "about.toolsTitle": "ツール・エコシステム",
+    "about.toolsSub": "専門領域と制作パイプライン別の使用ツール構成図",
     "about.driveBtn": "Google Driveを開く ↗",
     "about.contactBtn": "お仕事のご相談",
     "contact.title": "次のプロジェクトをご一緒しませんか？",
@@ -123,6 +125,7 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Illustration graduate from Tokyo Designer Gakuin with 4 years of study and work in Japan. Previously Technical Leader at B productions (05/2025 – 08/2026), currently working as a Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Tool Ecosystem",
+    "about.toolsSub": "Branching tool ecosystem organized by discipline & production pipeline",
     "about.driveBtn": "Open Original Drive ↗",
     "about.contactBtn": "Get in Touch",
     "contact.title": "Ready for your next visual project?",
@@ -694,6 +697,46 @@ const PIPELINE_STEPS = [
       jp: "2D作画・Live2Dと生成AI（Higgsfield）を融合し、高品質かつスピーディに制作します。",
       en: "2D animation & Live2D paired with AI Video (Higgsfield) for rapid, distinctive delivery."
     }
+  }
+];
+
+const TOOL_ECOSYSTEM = [
+  {
+    title: { vi: "THIẾT KẾ & ĐỒ HỌA 2D", jp: "2Dデザイン・絵コンテ", en: "2D GRAPHICS & STORYBOARD" },
+    sub: "2D Design & Pre-Production",
+    items: [
+      { badge: "Ps", color: "#31A8FF", name: "Photoshop", desc: "Image Editing & Matte Painting" },
+      { badge: "Ai", color: "#FF9A00", name: "Illustrator", desc: "Vector Illustration & Assets" },
+      { badge: "Fg", color: "#A259FF", name: "Figma", desc: "UI/UX & Visual Systems" },
+      { badge: "SB", color: "#68D391", name: "Toon Boom Storyboard Pro", desc: "Storyboarding & Animatics" }
+    ]
+  },
+  {
+    title: { vi: "HOẠT ẢNH, VFX & HẬU KỲ", jp: "アニメ・VFX・ポスプロ", en: "ANIMATION & POST-PRODUCTION" },
+    sub: "Animation, VFX & Editing",
+    items: [
+      { badge: "Ae", color: "#9999FF", name: "After Effects", desc: "Motion Graphics & VFX", expert: true },
+      { badge: "Pr", color: "#9999FF", name: "Premiere Pro", desc: "Video Editing & Audio Sync" },
+      { badge: "TB", color: "#7CC6FE", name: "Toon Boom Harmony", desc: "2D Rigging & Frame-by-Frame" },
+      { badge: "L2", color: "#38BDF8", name: "Live2D", desc: "2D Character Rigging & Motion" }
+    ]
+  },
+  {
+    title: { vi: "MÔ HÌNH 3D & TEXTURE", jp: "3Dモデリング・質感制作", en: "3D & CGI PRODUCTION" },
+    sub: "3D Modeling & Materials",
+    items: [
+      { badge: "Bl", color: "#F5792A", name: "Blender", desc: "3D Modeling, Rigging & Animation" },
+      { badge: "ZB", color: "#E5E5E5", name: "ZBrush", desc: "Digital Sculpting" },
+      { badge: "Sp", color: "#95C93D", name: "Substance 3D Painter", desc: "3D Texturing & Materials" }
+    ]
+  },
+  {
+    title: { vi: "GAME ENGINE & CÔNG NGHỆ AI", jp: "ゲームエンジン・AI映像", en: "GAME & AI INNOVATION" },
+    sub: "Real-time & Generative AI",
+    items: [
+      { badge: "Un", color: "#E5E5E5", name: "Unity", desc: "Real-time 3D & Interactive" },
+      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: "AI Video & Generative Motion" }
+    ]
   }
 ];
 
