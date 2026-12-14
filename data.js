@@ -43,7 +43,8 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Từng giữ vai trò Technical Leader tại B productions (05/2025 – 08/2026), hiện hoạt động với vai trò Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Hệ sinh thái công cụ",
-    "about.toolsSub": "Cây phân nhánh hệ sinh thái công cụ theo chuyên môn & quy trình sản xuất",
+    "about.toolsSub": "Cuộn phim lưu trữ hệ sinh thái phần mềm theo chuyên môn — rê chuột vào từng khung phim để xem mức độ thành thạo",
+    "about.proficiency": "THÀNH THẠO",
     "about.driveBtn": "Mở Google Drive gốc ↗",
     "about.contactBtn": "Liên hệ hợp tác",
     "contact.title": "Sẵn sàng cho dự án tiếp theo?",
@@ -84,7 +85,8 @@ const I18N = {
     "about.title": "レ・ヴァン・カン",
     "about.bio": "東京デザイナー学院イラストレーション科卒業。日本での4年間の留学・実務経験を経て、B productions（2025年5月〜2026年8月）にてテクニカルリーダーを務めた後、現在はフリーランスのクリエイティブディレクター・アニメーター・VFX/AI映像プロデューサーとして活動しています。",
     "about.toolsTitle": "ツール・エコシステム",
-    "about.toolsSub": "専門領域と制作パイプライン別の使用ツール構成図",
+    "about.toolsSub": "専門領域別の使用ツールを35mmフィルムロールでアーカイブ。各コマにカーソルを合わせると習熟度が表示されます",
+    "about.proficiency": "習熟度",
     "about.driveBtn": "Google Driveを開く ↗",
     "about.contactBtn": "お仕事のご相談",
     "contact.title": "次のプロジェクトをご一緒しませんか？",
@@ -125,7 +127,8 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Illustration graduate from Tokyo Designer Gakuin with 4 years of study and work in Japan. Previously Technical Leader at B productions (05/2025 – 08/2026), currently working as a Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Tool Ecosystem",
-    "about.toolsSub": "Branching tool ecosystem organized by discipline & production pipeline",
+    "about.toolsSub": "35mm film archive of tools organized by discipline — hover any frame to inspect proficiency level",
+    "about.proficiency": "PROFICIENCY",
     "about.driveBtn": "Open Original Drive ↗",
     "about.contactBtn": "Get in Touch",
     "contact.title": "Ready for your next visual project?",
@@ -705,39 +708,39 @@ const TOOL_ECOSYSTEM = [
     title: { vi: "THIẾT KẾ & ĐỒ HỌA 2D", jp: "2Dデザイン・絵コンテ", en: "2D GRAPHICS & STORYBOARD" },
     sub: { vi: "Thiết kế 2D & Tiền kỳ", jp: "2Dデザイン・プリプロ", en: "2D Design & Pre-Production" },
     items: [
-      { badge: "Ps", color: "#31A8FF", name: "Photoshop", desc: { vi: "Chỉnh sửa ảnh & Matte Painting", jp: "画像編集・マットペイント", en: "Image Editing & Matte Painting" } },
-      { badge: "Ai", color: "#FF9A00", name: "Illustrator", desc: { vi: "Đồ họa Vector & Tài nguyên 2D", jp: "ベクターイラスト・素材制作", en: "Vector Illustration & Assets" } },
-      { badge: "Fg", color: "#A259FF", name: "Figma", desc: { vi: "Thiết kế UI/UX & Hệ thống hình ảnh", jp: "UI/UX・ビジュアル設計", en: "UI/UX & Visual Systems" } },
-      { badge: "SB", color: "#68D391", name: "Toon Boom Storyboard Pro", desc: { vi: "Vẽ Storyboard & Animatics", jp: "絵コンテ・アニマティクス制作", en: "Storyboarding & Animatics" } }
+      { badge: "Ps", color: "#31A8FF", name: "Photoshop", level: 4.5, desc: { vi: "Chỉnh sửa ảnh & Matte Painting", jp: "画像編集・マットペイント", en: "Image Editing & Matte Painting" } },
+      { badge: "Ai", color: "#FF9A00", name: "Illustrator", level: 4.5, desc: { vi: "Đồ họa Vector & Tài nguyên 2D", jp: "ベクターイラスト・素材制作", en: "Vector Illustration & Assets" } },
+      { badge: "Fg", color: "#A259FF", name: "Figma", level: 4.5, desc: { vi: "Thiết kế UI/UX & Hệ thống hình ảnh", jp: "UI/UX・ビジュアル設計", en: "UI/UX & Visual Systems" } },
+      { badge: "SB", color: "#68D391", name: "Toon Boom Storyboard Pro", level: 4.5, desc: { vi: "Vẽ Storyboard & Animatics", jp: "絵コンテ・アニマティクス制作", en: "Storyboarding & Animatics" } }
     ]
   },
   {
     title: { vi: "HOẠT ẢNH, VFX & HẬU KỲ", jp: "アニメ・VFX・ポスプロ", en: "ANIMATION & POST-PRODUCTION" },
     sub: { vi: "Diễn hoạt, Kỹ xảo & Dựng phim", jp: "アニメーション・VFX・編集", en: "Animation, VFX & Editing" },
     items: [
-      { badge: "Ae", color: "#9999FF", name: "After Effects", desc: { vi: "Motion Graphics & Kỹ xảo VFX", jp: "モーショングラフィックス・VFX", en: "Motion Graphics & VFX" }, expert: true },
-      { badge: "Pr", color: "#9999FF", name: "Premiere Pro", desc: { vi: "Dựng phim & Đồng bộ âm thanh", jp: "映像編集・音響同期", en: "Video Editing & Audio Sync" } },
-      { badge: "TB", color: "#7CC6FE", name: "Toon Boom Harmony", desc: { vi: "Rigging 2D & Vẽ từng khung hình", jp: "2Dリギング・手描き作画", en: "2D Rigging & Frame-by-Frame" } },
-      { badge: "L2", color: "#38BDF8", name: "Live2D", desc: { vi: "Rigging nhân vật 2D & Chuyển động", jp: "2Dキャラクターリギング", en: "2D Character Rigging & Motion" } }
+      { badge: "Ae", color: "#9999FF", name: "After Effects", level: 5.0, desc: { vi: "Motion Graphics & Kỹ xảo VFX", jp: "モーショングラフィックス・VFX", en: "Motion Graphics & VFX" }, expert: true },
+      { badge: "Pr", color: "#9999FF", name: "Premiere Pro", level: 4.5, desc: { vi: "Dựng phim & Đồng bộ âm thanh", jp: "映像編集・音響同期", en: "Video Editing & Audio Sync" } },
+      { badge: "TB", color: "#7CC6FE", name: "Toon Boom Harmony", level: 3.0, desc: { vi: "Rigging 2D & Vẽ từng khung hình", jp: "2Dリギング・手描き作画", en: "2D Rigging & Frame-by-Frame" } },
+      { badge: "L2", color: "#38BDF8", name: "Live2D", level: 3.0, desc: { vi: "Rigging nhân vật 2D & Chuyển động", jp: "2Dキャラクターリギング", en: "2D Character Rigging & Motion" } }
     ]
   },
   {
     title: { vi: "MÔ HÌNH 3D & TEXTURE", jp: "3Dモデリング・質感制作", en: "3D & CGI PRODUCTION" },
     sub: { vi: "Dựng hình 3D & Vật liệu", jp: "3Dモデリング・マテリアル", en: "3D Modeling & Materials" },
     items: [
-      { badge: "Bl", color: "#F5792A", name: "Blender", desc: { vi: "Dựng hình 3D, Rigging & Animation", jp: "3D造形・リギング・アニメ", en: "3D Modeling, Rigging & Animation" } },
-      { badge: "ZB", color: "#E5E5E5", name: "ZBrush", desc: { vi: "Điêu khắc chi tiết 3D", jp: "デジタルスカルプト造形", en: "Digital Sculpting" } },
-      { badge: "Sp", color: "#95C93D", name: "Substance 3D Painter", desc: { vi: "Vẽ Texture 3D & Vật liệu PBR", jp: "3Dテクスチャ・PBR質感制作", en: "3D Texturing & Materials" } }
+      { badge: "Bl", color: "#F5792A", name: "Blender", level: 3.0, desc: { vi: "Dựng hình 3D, Rigging & Animation", jp: "3D造形・リギング・アニメ", en: "3D Modeling, Rigging & Animation" } },
+      { badge: "ZB", color: "#E5E5E5", name: "ZBrush", level: 3.0, desc: { vi: "Điêu khắc chi tiết 3D", jp: "デジタルスカルプト造形", en: "Digital Sculpting" } },
+      { badge: "Sp", color: "#95C93D", name: "Substance 3D Painter", level: 4.0, desc: { vi: "Vẽ Texture 3D & Vật liệu PBR", jp: "3Dテクスチャ・PBR質感制作", en: "3D Texturing & Materials" } }
     ]
   },
   {
     title: { vi: "GAME ENGINE & CÔNG NGHỆ AI", jp: "ゲームエンジン・AI映像", en: "GAME & AI INNOVATION" },
     sub: { vi: "Real-time & AI Sáng tạo", jp: "リアルタイム・生成AI", en: "Real-time & Generative AI" },
     items: [
-      { badge: "Un", color: "#E5E5E5", name: "Unity", desc: { vi: "Dựng cảnh 3D Real-time & Tương tác", jp: "リアルタイム3D空間・開発", en: "Real-time 3D & Interactive" } },
-      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", desc: { vi: "Video AI & Chuyển động tạo sinh", jp: "AI映像生成・モーション", en: "AI Video & Generative Motion" } },
-      { badge: "Cl", color: "#E2A374", name: "Claude", desc: { vi: "Kịch bản sáng tạo & Quy trình AI", jp: "脚本構成・AIワークフロー", en: "Creative Scripting & AI Workflow" } },
-      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", desc: { vi: "AI Agentic Coding & Sản xuất Web", jp: "AIエージェント開発・Web制作", en: "AI Agentic Coding & Web Production" } }
+      { badge: "Un", color: "#E5E5E5", name: "Unity", level: 3.0, desc: { vi: "Dựng cảnh 3D Real-time & Tương tác", jp: "リアルタイム3D空間・開発", en: "Real-time 3D & Interactive" } },
+      { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", level: 3.0, desc: { vi: "Video AI & Chuyển động tạo sinh", jp: "AI映像生成・モーション", en: "AI Video & Generative Motion" } },
+      { badge: "Cl", color: "#E2A374", name: "Claude", level: 2.5, desc: { vi: "Kịch bản sáng tạo & Quy trình AI", jp: "脚本構成・AIワークフロー", en: "Creative Scripting & AI Workflow" } },
+      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", level: 2.5, desc: { vi: "AI Agentic Coding & Sản xuất Web", jp: "AIエージェント開発・Web制作", en: "AI Agentic Coding & Web Production" } }
     ]
   }
 ];

@@ -2152,6 +2152,52 @@ button {
   line-height: 1.35;
 }
 
+/* Hover Proficiency Meter inside 35mm Film Frame */
+.film-proficiency {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.22s ease, margin-top 0.22s ease;
+}
+
+.film-frame:hover .film-proficiency,
+.film-frame:focus-within .film-proficiency {
+  max-height: 44px;
+  opacity: 1;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.prof-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.prof-head strong {
+  color: #FAFAFA;
+}
+
+.prof-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.prof-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
 @media (max-width: 1080px) {
   .folders-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -407,9 +407,11 @@
     const rollsHtml = TOOL_ECOSYSTEM.map((branch, bIdx) => {
       const rollNum = `ROLL 0${bIdx + 1}`;
       const framesHtml = branch.items
-        .map(
-          (item, iIdx) => `
-          <div class="film-frame ${item.expert ? "expert" : ""}">
+        .map((item, iIdx) => {
+          const score = typeof item.level === "number" ? item.level : 3;
+          const pct = Math.min(100, Math.round((score / 5) * 100));
+          return `
+          <div class="film-frame ${item.expert ? "expert" : ""}" tabindex="0">
             <div class="film-frame-meta">
               <span class="film-frame-num">${bIdx + 1}0${iIdx + 1}A ▸</span>
               ${item.expert ? '<span class="doc-stamp">EXPERT</span>' : '<span class="film-iso">ISO 400</span>'}
@@ -421,9 +423,18 @@
                 <small class="doc-desc">${typeof item.desc === "string" ? item.desc : item.desc[window.currentLang]}</small>
               </div>
             </div>
+            <div class="film-proficiency">
+              <div class="prof-head">
+                <span>${t("about.proficiency")}</span>
+                <strong>${score.toFixed(1)} / 5.0</strong>
+              </div>
+              <div class="prof-track">
+                <div class="prof-fill" style="width:${pct}%; background:${item.color};"></div>
+              </div>
+            </div>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
 
       return `
