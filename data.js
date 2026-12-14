@@ -281,6 +281,7 @@ const PROJECTS = [
     client: "Wabi & Sabi Series",
     badge: "5 SHORTS",
     accent: "gold",
+    thumbnail: "assets/wabi-sabi-thumb.jpg",
     title: {
       vi: "Wabi & Sabi — Animated Shorts",
       jp: "Wabi & Sabi — ショートアニメ",
