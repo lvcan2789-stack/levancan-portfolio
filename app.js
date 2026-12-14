@@ -541,14 +541,14 @@
   function openShowreelModal() {
     openProjectModal({
       year: "2026",
-      client: "Lê Văn Can — Master Showreel",
+      client: "Lê Văn Can - Master Showreel",
       badge: "SHOWREEL 2026",
       accent: "vermilion",
       drivePreviewUrl: SHOWREEL_CONFIG.drivePreviewUrl,
       title: {
-        vi: "Le Van Can — Portfolio Showreel 2026",
-        jp: "Lê Văn Can — ポートフォリオ ショーリール 2026",
-        en: "Le Van Can — Portfolio Showreel 2026"
+        vi: "Le Van Can - Portfolio Showreel 2026",
+        jp: "Lê Văn Can - ポートフォリオ ショーリール 2026",
+        en: "Le Van Can - Portfolio Showreel 2026"
       },
       summary: {
         vi: "Tổng hợp những phân cảnh xuất sắc nhất từ 2D Animation, After Effects VFX, AI Commercial Video và 3D Environment.",

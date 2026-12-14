@@ -1,6 +1,6 @@
 /**
  * Portfolio Data & 3-Language Dictionary (VI / JP / EN)
- * Classic 80s Japanese Editorial — Detailed Job Scopes + YouTube/Drive Embeds
+ * Classic 80s Japanese Editorial - Detailed Job Scopes + YouTube/Drive Embeds
  */
 
 const SHOWREEL_CONFIG = {
@@ -9,11 +9,11 @@ const SHOWREEL_CONFIG = {
 };
 
 const CITYPOP_PLAYLIST = [
-  { id: "Eqr1OzsH5cQ", title: "Tokyo FM — Track 01", artist: "City Pop Selection" },
-  { id: "Tj2gpS9xqiY", title: "Tokyo FM — Track 02", artist: "City Pop Selection" },
-  { id: "9uSRhU6BNqA", title: "Tokyo FM — Track 03", artist: "City Pop Selection" },
-  { id: "DUmG1SlR8fs", title: "Tokyo FM — Track 04", artist: "City Pop Selection" },
-  { id: "3InXHzrIx3Q", title: "Tokyo FM — Track 05", artist: "City Pop Selection" }
+  { id: "Eqr1OzsH5cQ", title: "Tokyo FM - Track 01", artist: "City Pop Selection" },
+  { id: "Tj2gpS9xqiY", title: "Tokyo FM - Track 02", artist: "City Pop Selection" },
+  { id: "9uSRhU6BNqA", title: "Tokyo FM - Track 03", artist: "City Pop Selection" },
+  { id: "DUmG1SlR8fs", title: "Tokyo FM - Track 04", artist: "City Pop Selection" },
+  { id: "3InXHzrIx3Q", title: "Tokyo FM - Track 05", artist: "City Pop Selection" }
 ];
 
 const I18N = {
@@ -34,7 +34,7 @@ const I18N = {
     "hero.metric2": "Học & làm việc tại Tokyo",
     "hero.metric3": "2D • VFX • AI • 3D • Brand",
     "kinetic.eyebrow": "TỐC ĐỘ & ĐA NHIỆM",
-    "kinetic.title": "Chuyển hóa ý tưởng thành chuyển động — không rào cản ngôn ngữ.",
+    "kinetic.title": "Chuyển hóa ý tưởng thành chuyển động - không rào cản ngôn ngữ.",
     "kinetic.desc": "Kinh nghiệm dẫn dắt team sản xuất, giao tiếp trực tiếp khách hàng Nhật và làm chủ pipeline từ nét phác thảo đầu tiên đến hậu kỳ hoàn chỉnh.",
     "works.title": "Dự án theo từng mảng chuyên môn",
     "works.subtitle": "Sơ đồ Kamon bên dưới tổng hợp 5 mảng năng lực cốt lõi. Nhấn vào từng vòng tròn hoặc tab để lọc dự án và xem chi tiết job.",
@@ -45,7 +45,7 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Tốt nghiệp khóa Illustration tại Tokyo Designer Gakuin, có 4 năm học tập và làm việc tại Nhật Bản. Từng giữ vai trò Technical Leader tại B productions (05/2025 – 08/2026), hiện hoạt động với vai trò Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Hệ sinh thái công cụ",
-    "about.toolsSub": "Cuộn phim lưu trữ hệ sinh thái phần mềm theo chuyên môn — rê chuột vào từng khung phim để xem mức độ thành thạo",
+    "about.toolsSub": "Cuộn phim lưu trữ hệ sinh thái phần mềm theo chuyên môn - rê chuột vào từng khung phim để xem mức độ thành thạo",
     "about.proficiency": "THÀNH THẠO",
     "about.driveBtn": "Mở Google Drive gốc ↗",
     "about.contactBtn": "Liên hệ hợp tác",
@@ -111,14 +111,14 @@ const I18N = {
     "card.comingSoon": "COMING SOON",
     "hero.nameBadge": "Lê Văn Can",
     "hero.location": "DA NANG, VIET NAM",
-    "hero.lead": "Owning the full visual pipeline—from Storyboarding and 2D/3D to VFX & AI. Communicating directly in Japanese (N2) to preserve creative intent in every frame.",
+    "hero.lead": "Owning the full visual pipeline-from Storyboarding and 2D/3D to VFX & AI. Communicating directly in Japanese (N2) to preserve creative intent in every frame.",
     "hero.ctaWorks": "Explore 5 Tracks",
     "hero.ctaReel": "Watch Showreel 2026",
     "hero.metric1": "MV Animation Views",
     "hero.metric2": "Study & Work in Tokyo",
     "hero.metric3": "2D • VFX • AI • 3D • Brand",
     "kinetic.eyebrow": "AGILE & FULL-PIPELINE",
-    "kinetic.title": "Turning concepts into motion — without language barriers.",
+    "kinetic.title": "Turning concepts into motion - without language barriers.",
     "kinetic.desc": "Experienced production team leader fluent in Japanese client communication, owning the pipeline from initial rough sketches to final post-production.",
     "works.title": "Projects by Discipline",
     "works.subtitle": "The Kamon-inspired Venn diagram below maps 5 core disciplines. Click any ring or tab to filter projects and inspect full job scopes.",
@@ -129,7 +129,7 @@ const I18N = {
     "about.title": "Lê Văn Can",
     "about.bio": "Illustration graduate from Tokyo Designer Gakuin with 4 years of study and work in Japan. Previously Technical Leader at B productions (05/2025 – 08/2026), currently working as a Freelance Creative Director, Animator, VFX & AI Video Producer.",
     "about.toolsTitle": "Tool Ecosystem",
-    "about.toolsSub": "35mm film archive of tools organized by discipline — hover any frame to inspect proficiency level",
+    "about.toolsSub": "35mm film archive of tools organized by discipline - hover any frame to inspect proficiency level",
     "about.proficiency": "PROFICIENCY",
     "about.driveBtn": "Open Original Drive ↗",
     "about.contactBtn": "Get in Touch",
@@ -224,7 +224,7 @@ const PROJECTS = [
     id: "captain-boy",
     track: "animation",
     year: "2025",
-    client: "Captain Boy — Official MV",
+    client: "Captain Boy - Official MV",
     badge: "3.65M VIEWS",
     accent: "vermilion",
     youtubeId: "SivLRE0ez2w",
@@ -252,7 +252,7 @@ const PROJECTS = [
     id: "cyber-crush",
     track: "animation",
     year: "2022",
-    client: "Lục Huy (Uni5) — Official MV",
+    client: "Lục Huy (Uni5) - Official MV",
     badge: "332K VIEWS",
     accent: "teal",
     youtubeId: "af8KWKJCjsg",
@@ -285,9 +285,9 @@ const PROJECTS = [
     accent: "gold",
     thumbnail: "assets/wabi-sabi-thumb.jpg",
     title: {
-      vi: "Wabi & Sabi — Animated Shorts",
-      jp: "Wabi & Sabi — ショートアニメ",
-      en: "Wabi & Sabi — Animated Shorts"
+      vi: "Wabi & Sabi - Animated Shorts",
+      jp: "Wabi & Sabi - ショートアニメ",
+      en: "Wabi & Sabi - Animated Shorts"
     },
     summary: {
       vi: "Chuỗi 5 video animation ngắn phong cách đời thường hài hước, nhịp dựng nhanh chuẩn social media.",
@@ -374,9 +374,9 @@ const PROJECTS = [
     accent: "teal",
     thumbnail: "assets/ryuki-thumb.jpg",
     title: {
-      vi: "Kamen Rider Ryuki — VFX Compositing",
-      jp: "仮面ライダー龍騎 — VFXコンポジット",
-      en: "Kamen Rider Ryuki — VFX Compositing"
+      vi: "Kamen Rider Ryuki - VFX Compositing",
+      jp: "仮面ライダー龍騎 - VFXコンポジット",
+      en: "Kamen Rider Ryuki - VFX Compositing"
     },
     summary: {
       vi: "Thực hiện kỹ xảo biến hình, ánh sáng năng lượng và ghép cảnh hành động phong cách Tokusatsu Nhật Bản.",
@@ -401,9 +401,9 @@ const PROJECTS = [
     badge: "FINTECH / WEB3",
     accent: "gold",
     title: {
-      vi: "Bitget Wallet — Product Motion Videos",
-      jp: "Bitget Wallet — プロダクトモーション",
-      en: "Bitget Wallet — Product Motion Videos"
+      vi: "Bitget Wallet - Product Motion Videos",
+      jp: "Bitget Wallet - プロダクトモーション",
+      en: "Bitget Wallet - Product Motion Videos"
     },
     summary: {
       vi: "Chuỗi video quảng bá tính năng thẻ Bitget Wallet Card và Solana Chain Limit Order với đồ họa UI sắc nét.",
@@ -445,7 +445,7 @@ const PROJECTS = [
     role: { vi: "Motion Graphic Designer", jp: "モーショングラフィックスデザイナー", en: "Motion Graphic Designer" },
     tools: ["After Effects", "Illustrator", "Premiere Pro"],
     driveUrl: "https://drive.google.com/drive/folders/1ixqvhwb9jLx2nlNbsv3numy46M0JeE_K",
-    files: ["Accepted — Motion Graphic (Coming Soon)"]
+    files: ["Accepted - Motion Graphic (Coming Soon)"]
   },
   {
     id: "bds-ton-that-son",
@@ -455,9 +455,9 @@ const PROJECTS = [
     badge: "COMMERCIAL",
     accent: "vermilion",
     title: {
-      vi: "BĐS Lô đất Tôn Thất Sơn — Motion & Edit",
+      vi: "BĐS Lô đất Tôn Thất Sơn - Motion & Edit",
       jp: "不動産プロモーション映像 (Tôn Thất Sơn)",
-      en: "Ton That Son Real Estate — Promo Edit"
+      en: "Ton That Son Real Estate - Promo Edit"
     },
     summary: {
       vi: "Video giới thiệu bất động sản kết hợp tracking 3D, bản đồ vị trí và dựng nhịp hiện đại.",
@@ -654,9 +654,9 @@ const PROJECTS = [
     accent: "vermilion",
     thumbnail: "assets/mihama-thumb.jpg",
     title: {
-      vi: "Mihama (三浜館) — Brand Identity",
-      jp: "三浜館 (Mihama) — ブランドアイデンティティ",
-      en: "Mihama (三浜館) — Brand Identity"
+      vi: "Mihama (三浜館) - Brand Identity",
+      jp: "三浜館 (Mihama) - ブランドアイデンティティ",
+      en: "Mihama (三浜館) - Brand Identity"
     },
     summary: {
       vi: "Thiết kế bộ nhận diện thương hiệu chuẩn Nhật cho Mihamakan: Logo, hệ font Noto Serif JP & Cinzel, rèm noren và bảng hiệu.",
@@ -682,9 +682,9 @@ const PROJECTS = [
     accent: "gold",
     thumbnail: "assets/doitdad-thumb.jpg",
     title: {
-      vi: "Do It Dad — Mascot & Brand Visual",
-      jp: "Do It Dad — マスコット & ロゴデザイン",
-      en: "Do It Dad — Mascot & Brand Visual"
+      vi: "Do It Dad - Mascot & Brand Visual",
+      jp: "Do It Dad - マスコット & ロゴデザイン",
+      en: "Do It Dad - Mascot & Brand Visual"
     },
     summary: {
       vi: "Thiết kế logo cá tính, nhân vật mascot, bảng phối màu tương phản cao và bộ ấn phẩm merch cho thương hiệu Do It Dad.",
@@ -811,18 +811,18 @@ const TOOL_ECOSYSTEM = [
 const TIMELINE = [
   {
     active: true,
-    period: "08/2026 — PRESENT",
+    period: "08/2026 - PRESENT",
     role: { vi: "Freelance Creative Director • Animator & VFX", jp: "フリーランス・クリエイティブディレクター / 映像制作", en: "Freelance Creative Director • Animator & VFX" },
     org: { vi: "Dự án Quốc tế & Nhật Bản", jp: "日本・グローバル案件", en: "International & Japan Clients" },
     tags: ["Global Projects", "Creative Direction"],
     details: {
       vi: "Điều phối và trực tiếp sản xuất các dự án 2D Animation, After Effects VFX, AI Commercial Video (Higgsfield) và 3D Environment cho khách hàng Nhật Bản & Quốc tế; phụ trách từ khâu nhận brief tiếng Nhật, storyboard đến hậu kỳ hoàn chỉnh.",
       jp: "日本および海外クライアント向けに、2Dアニメ、After Effects VFX、AI商業映像（Higgsfield）、3D空間制作を統括・実制作。日本語でのヒアリングから絵コンテ、最終ポスプロまで一貫して担当。",
-      en: "Directing and producing 2D Animation, After Effects VFX, AI Commercials (Higgsfield), and 3D Environments for Japanese and global clients—owning the pipeline from Japanese briefing and storyboarding to final post-production."
+      en: "Directing and producing 2D Animation, After Effects VFX, AI Commercials (Higgsfield), and 3D Environments for Japanese and global clients-owning the pipeline from Japanese briefing and storyboarding to final post-production."
     }
   },
   {
-    period: "05/2025 — 08/2026",
+    period: "05/2025 - 08/2026",
     role: { vi: "Technical Leader", jp: "テクニカルリーダー", en: "Technical Leader" },
     org: { vi: "B productions", jp: "B productions", en: "B productions" },
     tags: ["Technical Direction", "Production Pipeline"],
@@ -833,7 +833,7 @@ const TIMELINE = [
     }
   },
   {
-    period: "06/2024 — 04/2025",
+    period: "06/2024 - 04/2025",
     role: { vi: "2D Animator • Graphic Designer • Editor • JP Comtor", jp: "2Dアニメ・デザイン・映像編集・日本語通訳", en: "2D Animator • Graphic Designer • Editor • JP Comtor" },
     org: { vi: "FPT Software Innovation", jp: "FPT Software Innovation", en: "FPT Software Innovation" },
     tags: ["Innovation Lab"],
@@ -844,7 +844,7 @@ const TIMELINE = [
     }
   },
   {
-    period: "05/2023 — 04/2024",
+    period: "05/2023 - 04/2024",
     role: { vi: "Storyboard Artist", jp: "絵コンテアーティスト", en: "Storyboard Artist" },
     org: { vi: "Wemo Media", jp: "Wemo Media", en: "Wemo Media" },
     tags: ["Pre-Production"],
@@ -855,7 +855,7 @@ const TIMELINE = [
     }
   },
   {
-    period: "2018 — 2021 (Tokyo)",
+    period: "2018 - 2021 (Tokyo)",
     role: { vi: "Illustration Course & Japanese Language", jp: "イラストレーション科・日本語学校", en: "Illustration Course & Japanese Language" },
     org: { vi: "Tokyo Designer Gakuin • Tokyo Ikuei", jp: "東京デザイナー学院・東京育英日本語学院", en: "Tokyo Designer Gakuin • Tokyo Ikuei" },
     tags: ["Tokyo Study"],

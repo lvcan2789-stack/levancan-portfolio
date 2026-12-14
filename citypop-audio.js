@@ -13,7 +13,7 @@
   function getPlaylist() {
     return typeof CITYPOP_PLAYLIST !== "undefined" && CITYPOP_PLAYLIST.length
       ? CITYPOP_PLAYLIST
-      : [{ id: "Eqr1OzsH5cQ", title: "Tokyo FM — Track 01", artist: "City Pop Selection" }];
+      : [{ id: "Eqr1OzsH5cQ", title: "Tokyo FM - Track 01", artist: "City Pop Selection" }];
   }
 
   const holder = document.createElement("div");
