@@ -33,12 +33,16 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="Toggle FM 80s Background Music" title="FM 80s — City Jazz / Beach Music">
-          <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="bgm-label" data-i18n="bgm.off">FM 80s</span>
-        </button>
+        <div class="bgm-control">
+          <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="Toggle City Pop Playlist" title="City Pop Playlist">
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="bgm-label" data-i18n="bgm.off">CITY POP</span>
+          </button>
+          <button type="button" class="bgm-list-btn" id="bgmListBtn" aria-label="Open City Pop Tracklist" aria-expanded="false">▾</button>
+          <div class="bgm-dropdown" id="bgmDropdown" aria-hidden="true"></div>
+        </div>
         <div class="lang-switcher" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" data-set-lang="vi">VI</button>
           <button type="button" class="lang-btn" data-set-lang="jp">日本語</button>

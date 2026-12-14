@@ -1,13 +1,20 @@
 /**
- * FM 80s — City Jazz / Beach Music Player
- * Auto-plays on site load (with automatic unlock on first user interaction if browser blocks unmuted autoplay).
+ * City Pop Playlist Player (YouTube IFrame API)
+ * Supports multiple tracks defined in data.js -> CITYPOP_PLAYLIST.
  */
 (function () {
   let ytPlayer = null;
   let ytReady = false;
   let isPlaying = false;
-  let wantPlay = true; // Auto-start FM 80s when opening site
+  let wantPlay = true;
   let userPaused = false;
+  let currentIndex = 0;
+
+  function getPlaylist() {
+    return typeof CITYPOP_PLAYLIST !== "undefined" && CITYPOP_PLAYLIST.length
+      ? CITYPOP_PLAYLIST
+      : [{ id: "cwyA2bPocIQ", title: "80s City Jazz & Beach Mix", artist: "Tokyo Night Mix" }];
+  }
 
   const holder = document.createElement("div");
   holder.id = "bgm-yt-holder";
@@ -21,14 +28,15 @@
 
   window.onYouTubeIframeAPIReady = function () {
     if (!window.YT || !window.YT.Player) return;
+    const list = getPlaylist();
     ytPlayer = new window.YT.Player("bgm-yt-player", {
       height: "1",
       width: "1",
-      videoId: typeof CITY_JAZZ_YT_ID !== "undefined" ? CITY_JAZZ_YT_ID : "cwyA2bPocIQ",
+      videoId: list[0].id,
       playerVars: {
         autoplay: 1,
         loop: 1,
-        playlist: typeof CITY_JAZZ_YT_ID !== "undefined" ? CITY_JAZZ_YT_ID : "cwyA2bPocIQ",
+        playlist: list[0].id,
         controls: 0
       },
       events: {
@@ -38,22 +46,26 @@
           if (wantPlay && !userPaused) {
             e.target.playVideo();
           }
+          renderPlaylist();
           updateUI();
         },
         onStateChange: function (e) {
           if (e.data === window.YT.PlayerState.PLAYING) {
             isPlaying = true;
             updateUI();
-          } else if (e.data === window.YT.PlayerState.PAUSED || e.data === window.YT.PlayerState.ENDED) {
+          } else if (e.data === window.YT.PlayerState.PAUSED) {
             isPlaying = false;
             updateUI();
+          } else if (e.data === window.YT.PlayerState.ENDED) {
+            // Advance to next track in City Pop playlist
+            const list = getPlaylist();
+            selectTrack((currentIndex + 1) % list.length);
           }
         }
       }
     });
   };
 
-  // Fallback unlock on first user gesture if browser blocked initial autoplay
   function unlockAutoplay() {
     if (wantPlay && !userPaused && !isPlaying && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
       ytPlayer.setVolume(36);
@@ -64,6 +76,21 @@
   }
   window.addEventListener("pointerdown", unlockAutoplay, { passive: true });
   window.addEventListener("keydown", unlockAutoplay, { passive: true });
+
+  function selectTrack(idx) {
+    const list = getPlaylist();
+    if (!list[idx]) return;
+    currentIndex = idx;
+    wantPlay = true;
+    userPaused = false;
+    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+      ytPlayer.loadVideoById(list[idx].id);
+      ytPlayer.setVolume(36);
+      isPlaying = true;
+    }
+    renderPlaylist();
+    updateUI();
+  }
 
   function start() {
     wantPlay = true;
@@ -91,6 +118,35 @@
     else start();
   }
 
+  function renderPlaylist() {
+    const dropdown = document.getElementById("bgmDropdown");
+    if (!dropdown) return;
+    const list = getPlaylist();
+    dropdown.innerHTML = `
+      <div class="bgm-dropdown-head">CITY POP PLAYLIST</div>
+      ${list
+        .map(
+          (track, idx) => `
+          <button type="button" class="bgm-track-item ${idx === currentIndex ? "active" : ""}" data-track-idx="${idx}">
+            <span class="bgm-track-num">0${idx + 1}</span>
+            <span class="bgm-track-meta">
+              <strong>${track.title}</strong>
+              <small>${track.artist}</small>
+            </span>
+          </button>
+        `
+        )
+        .join("")}
+    `;
+    dropdown.querySelectorAll("[data-track-idx]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectTrack(Number(btn.dataset.trackIdx));
+        dropdown.classList.remove("open");
+      });
+    });
+  }
+
   function updateUI() {
     const btn = document.getElementById("bgmToggle");
     if (!btn) return;
@@ -103,10 +159,32 @@
     }
   }
 
+  // Dropdown toggle
+  document.addEventListener("DOMContentLoaded", () => {
+    renderPlaylist();
+    const listBtn = document.getElementById("bgmListBtn");
+    const dropdown = document.getElementById("bgmDropdown");
+    if (listBtn && dropdown) {
+      listBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.toggle("open");
+        listBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        dropdown.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".bgm-control")) {
+          dropdown.classList.remove("open");
+          listBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  });
+
   window.CityPopBGM = {
     toggle,
     start,
     stop,
+    selectTrack,
     isPlaying: () => isPlaying,
     updateUI
   };

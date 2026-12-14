@@ -144,7 +144,11 @@
       .join("");
 
     kamonWrapEl.innerHTML = `
-      <svg class="kamon-svg" viewBox="0 0 600 390" aria-label="Kamon 5-Discipline Venn Diagram">
+      <svg class="kamon-svg" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Venn Diagram">
+        <g class="kamon-outer-dial-arc">
+          <circle cx="300" cy="195" r="204" fill="none" stroke="#A0A0A0" stroke-width="1" stroke-dasharray="48 16 14 16" stroke-opacity="0.45" />
+          <circle cx="300" cy="195" r="198" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="4 10" stroke-opacity="0.35" />
+        </g>
         <g class="kamon-outer-dial-cw">
           <circle cx="300" cy="195" r="190" fill="none" stroke="#E5E5E5" stroke-width="1.1" stroke-opacity="0.55" />
           <circle cx="300" cy="195" r="181" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.8" />
@@ -215,7 +219,7 @@
       const card = document.createElement("article");
       card.className = "project-card";
       card.setAttribute("tabindex", "0");
-      const isVideoTrack = proj.track === "animation" || proj.track === "vfx" || proj.track === "ai";
+      const comingLabel = t("card.comingSoon");
       let mediaHtml = "";
 
       if (proj.youtubeId) {
@@ -228,12 +232,13 @@
               allowfullscreen></iframe>
           </div>
         `;
-      } else if (isVideoTrack) {
+      } else {
         mediaHtml = `
           <div class="card-video-wrap">
             <div class="card-video-poster">
               <span class="poster-play-btn">▶</span>
-              <span class="poster-caption">${proj.files.length} VIDEO${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
+              <span class="coming-badge">${comingLabel}</span>
+              <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
             </div>
           </div>
         `;
@@ -468,27 +473,22 @@
     link.addEventListener("click", () => mobileNav.classList.remove("open"));
   });
 
+  // One-shot Runner Sprint Animation when scrolled into view
   const runnerWrap = document.getElementById("runnerWrap");
-  const runnerImg = document.getElementById("runnerImg");
-  let runnerBlurTimeout = null;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!runnerImg || !runnerWrap) return;
-      const rect = runnerImg.getBoundingClientRect();
-      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-      if (progress >= 0 && progress <= 1) {
-        const shiftX = (progress - 0.5) * 48;
-        runnerImg.style.transform = `translateX(${shiftX.toFixed(1)}px)`;
-        runnerWrap.classList.add("is-moving");
-        clearTimeout(runnerBlurTimeout);
-        runnerBlurTimeout = setTimeout(() => {
-          runnerWrap.classList.remove("is-moving");
-        }, 200);
-      }
-    },
-    { passive: true }
-  );
+  if (runnerWrap) {
+    const runnerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runnerWrap.classList.add("has-sprinted");
+            runnerObserver.unobserve(runnerWrap);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    runnerObserver.observe(runnerWrap);
+  }
 
   // Motion Reveal on Scroll
   const revealObserver = new IntersectionObserver(

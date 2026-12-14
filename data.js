@@ -8,7 +8,11 @@ const SHOWREEL_CONFIG = {
   drivePreviewUrl: "https://drive.google.com/file/d/1d8TRnfxJ_bAPexz7R-CbSjeSvSOIe5wh/preview"
 };
 
-const CITY_JAZZ_YT_ID = "cwyA2bPocIQ";
+const CITYPOP_PLAYLIST = [
+  { id: "cwyA2bPocIQ", title: "80s City Jazz & Beach Mix", artist: "Tokyo Night Mix" },
+  { id: "T_lC2O1oIew", title: "Plastic Love (City Pop Vibe)", artist: "80s Tokyo Classics" },
+  { id: "3bNITQR4Uso", title: "Stay With Me — Midnight Groove", artist: "Showa City Pop" }
+];
 
 const I18N = {
   vi: {
@@ -16,8 +20,9 @@ const I18N = {
     "nav.pipeline": "Quy trình",
     "nav.about": "Hồ sơ",
     "nav.contact": "Liên hệ",
-    "bgm.off": "FM 80s",
-    "bgm.on": "ON AIR ♫",
+    "bgm.off": "CITY POP",
+    "bgm.on": "PLAYING ♫",
+    "card.comingSoon": "SỚM CẬP NHẬT",
     "hero.nameBadge": "LÊ VĂN CAN",
     "hero.location": "ĐÀ NẴNG, VIỆT NAM",
     "hero.lead": "Từ Storyboard, 2D Animation triệu view đến VFX After Effects, 3D Unity & AI Video — kết nối tư duy sáng tạo Việt Nam và tiêu chuẩn sản xuất Nhật Bản với chứng chỉ tiếng Nhật JLPT N2.",
@@ -55,8 +60,9 @@ const I18N = {
     "nav.pipeline": "制作フロー",
     "nav.about": "プロフィール",
     "nav.contact": "お問い合わせ",
-    "bgm.off": "FM 80s",
+    "bgm.off": "CITY POP",
     "bgm.on": "再生中 ♫",
+    "card.comingSoon": "近日公開",
     "hero.nameBadge": "レ・ヴァン・カン (LÊ VĂN CAN)",
     "hero.location": "ダナン・ベトナム",
     "hero.lead": "絵コンテ・数百万回再生の2Dアニメから、After Effects VFX、3D Unity、AI映像まで。日本語能力試験N2を活かし、日本の制作基準とベトナムのクリエイティブを繋ぎます。",
@@ -94,8 +100,9 @@ const I18N = {
     "nav.pipeline": "Pipeline",
     "nav.about": "Profile",
     "nav.contact": "Contact",
-    "bgm.off": "FM 80s",
-    "bgm.on": "ON AIR ♫",
+    "bgm.off": "CITY POP",
+    "bgm.on": "PLAYING ♫",
+    "card.comingSoon": "COMING SOON",
     "hero.nameBadge": "LÊ VĂN CAN",
     "hero.location": "DA NANG, VIET NAM",
     "hero.lead": "From Storyboarding and multi-million-view 2D Animation to After Effects VFX, 3D Unity & AI Video — JLPT N2 certified, bridging Vietnamese creativity with Japanese production standards.",
