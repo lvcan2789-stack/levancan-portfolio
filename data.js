@@ -149,9 +149,9 @@ const TRACKS = [
     code: "ALL_TRACKS",
     label: { vi: "Tất cả", jp: "すべて", en: "All Works" },
     desc: {
-      vi: "Toàn bộ 16 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
-      jp: "Google DriveおよびPortfolio 2026から厳選した全16プロジェクト。",
-      en: "All 16 featured projects curated from Google Drive & Portfolio 2026."
+      vi: "Toàn bộ 17 dự án tiêu biểu được phân loại từ Google Drive & Portfolio 2026.",
+      jp: "Google DriveおよびPortfolio 2026から厳選した全17プロジェクト。",
+      en: "All 17 featured projects curated from Google Drive & Portfolio 2026."
     },
     tools: ["After Effects", "Blender", "Unity", "Higgsfield AI", "Figma"]
   },
@@ -554,31 +554,59 @@ const PROJECTS = [
     files: ["LeVanCan_Portfolio_2026.pdf (Page 5)"]
   },
   {
-    id: "interior-jewelry-3d",
+    id: "jewelry-3d",
     track: "3d",
-    year: "2025",
-    client: "3D Visualization & Product",
-    badge: "3D ART",
-    accent: "teal",
+    year: "2024–Present",
+    client: "3D Jewelry Design",
+    badge: "BLENDER 3D",
+    accent: "gold",
+    thumbnail: "assets/jewelry-thumb.jpg",
     title: {
-      vi: "Interior Visualization & Jewelry Collection",
-      jp: "車内空間ビジュアライゼーション & ジュエリー3D",
-      en: "Car Interior Visualization & Jewelry 3D"
+      vi: "Jewelry Model Collection (3D Modeling)",
+      jp: "ジュエリー3Dモデルコレクション",
+      en: "Jewelry Model Collection (3D Modeling)"
     },
     summary: {
-      vi: "Dựng nội thất xe hơi real-time (Blender & Unity) và bộ sưu tập mô hình trang sức 3D (Charm, Pendant, Fantasy Rings).",
-      jp: "Blender & Unityによる車内リアルタイム空間表現と、繊細な3Dジュエリーモデルコレクション。",
-      en: "Real-time automotive interior visualization and intricate 3D jewelry modeling (Pendants, Bold Pieces, Rings)."
+      vi: "Bộ sưu tập thiết kế mô hình trang sức 3D chi tiết cao trên Blender (Charm & Pendant, Bold Pieces, Rings & Fantasy Collection).",
+      jp: "Blenderで造形した高精細3Dジュエリーモデルコレクション（チャーム・ペンダント・リング・ファンタジー造形）。",
+      en: "Intricate 3D jewelry modeling collection in Blender spanning Charm & Pendant, Bold Pieces, and Fantasy Rings."
     },
     jobDesc: {
-      vi: "Mô phỏng chất liệu da, kim loại, ánh sáng nội thất ô tô trong Unity và dựng chi tiết các mẫu nhẫn, mặt dây chuyền (Charm/Pendant) chuẩn tỷ lệ phục vụ render sản phẩm.",
-      jp: "Unity上での車内レザー・金属マテリアル表現および、プロダクトレンダリング向けの精緻な指輪・ペンダント等の3Dジュエリーモデリングを担当しました。",
-      en: "Simulated automotive leather/metal shaders in Unity and modeled intricate rings, charms, and pendants ready for product rendering."
+      vi: "Dựng hình chi tiết các mẫu mặt dây chuyền rồng/fantasy, nhẫn chạm khắc và phụ kiện bạc trên Blender với tỷ lệ chuẩn chế tác và render ánh kim chân thực.",
+      jp: "ドラゴン・ファンタジー系ペンダントトップや彫刻リングをBlenderで精密モデリングし、金属シェーダーによるリアルなプロダクトレンダリングまで仕上げました。",
+      en: "Modeled intricate dragon/fantasy pendants, engraved rings, and silver accessories in Blender with production-ready proportions and realistic metallic shaders."
     },
-    role: { vi: "3D Modeler & Lighting Artist", jp: "3Dモデラー・ライティング", en: "3D Modeler & Lighting Artist" },
+    role: { vi: "3D Jewelry Modeler", jp: "3Dジュエリーモデラー", en: "3D Jewelry Modeler" },
+    tools: ["Blender", "3D Modeling", "Rendering"],
+    driveUrl: "https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT",
+    files: ["LeVanCan_Portfolio_2026.pdf (Page 4)"]
+  },
+  {
+    id: "interior-3d",
+    track: "3d",
+    year: "2025",
+    client: "Real-time Environment Art",
+    badge: "BLENDER + UNITY",
+    accent: "teal",
+    title: {
+      vi: "Car Interior Visualization (Real-time 3D)",
+      jp: "車内空間ビジュアライゼーション (リアルタイム3D)",
+      en: "Car Interior Visualization (Real-time 3D)"
+    },
+    summary: {
+      vi: "Dựng cảnh nội thất xe hơi real-time bằng Blender & Unity với hệ thống vật liệu da, kim loại và ánh sáng tự nhiên.",
+      jp: "BlenderとUnityを用いた車内空間のリアルタイム3Dビジュアライゼーション。レザー・金属質感と自然光ライティングを構築。",
+      en: "Real-time automotive interior visualization in Blender & Unity featuring leather/metal shaders and natural lighting."
+    },
+    jobDesc: {
+      vi: "Thiết kế mô hình khoang nội thất ô tô, tối ưu lưới đa giác cho real-time rendering, thiết lập vật liệu PBR da/nhôm/kính và ánh sáng trong Unity.",
+      jp: "車内コックピット・シート周りの3Dモデリングとリアルタイム向けメッシュ最適化を行い、Unity上でPBRマテリアルとライティングを構築しました。",
+      en: "Built automotive cabin geometry, optimized meshes for real-time performance, and authored PBR leather, metal, and glass lighting in Unity."
+    },
+    role: { vi: "3D Environment & Lighting Artist", jp: "3D環境・ライティング", en: "3D Environment & Lighting Artist" },
     tools: ["Blender", "Unity"],
     driveUrl: "https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT",
-    files: ["LeVanCan_Portfolio_2026.pdf (Pages 3–4)"]
+    files: ["LeVanCan_Portfolio_2026.pdf (Page 3)"]
   },
   {
     id: "storyboard-series",
