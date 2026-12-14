@@ -12,8 +12,8 @@ const CITYPOP_PLAYLIST = [
   { id: "Eqr1OzsH5cQ", title: "Tokyo FM — Track 01", artist: "City Pop Selection" },
   { id: "Tj2gpS9xqiY", title: "Tokyo FM — Track 02", artist: "City Pop Selection" },
   { id: "9uSRhU6BNqA", title: "Tokyo FM — Track 03", artist: "City Pop Selection" },
-  { id: "DUmG1SlR8fs", title: "Kimi ni Mune Kyun", artist: "Yellow Magic Orchestra" },
-  { id: "3InXHzrIx3Q", title: "Sunao no Mama de", artist: "City Pop Selection" }
+  { id: "DUmG1SlR8fs", title: "Tokyo FM — Track 04", artist: "City Pop Selection" },
+  { id: "3InXHzrIx3Q", title: "Tokyo FM — Track 05", artist: "City Pop Selection" }
 ];
 
 const I18N = {
