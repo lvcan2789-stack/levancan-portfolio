@@ -440,7 +440,6 @@
       return `
         <div class="film-roll">
           <div class="film-canister">
-            <span class="canister-spool" aria-hidden="true"></span>
             <div class="canister-label">
               <span class="drawer-id">35MM // ${rollNum}</span>
               <strong>${branch.title[window.currentLang]}</strong>
