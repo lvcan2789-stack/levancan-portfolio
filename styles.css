@@ -1975,10 +1975,11 @@ button {
 }
 
 .canister-spool {
-  display: block;
-  width: 34px;
-  height: 6px;
-  margin: -18px auto 10px;
+  position: absolute;
+  top: -7px;
+  right: 18px;
+  width: 32px;
+  height: 7px;
   border-radius: 3px 3px 0 0;
   background: linear-gradient(90deg, #71717a, #e4e4e7, #71717a);
   border: 1px solid rgba(255, 255, 255, 0.35);
