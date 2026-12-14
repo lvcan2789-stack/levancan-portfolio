@@ -532,6 +532,7 @@ const PROJECTS = [
     client: "Personal 3D Environment",
     badge: "BLENDER + UNITY",
     accent: "vermilion",
+    thumbnail: "assets/mech-thumb.jpg",
     title: {
       vi: "Mech Maintenance Bay (3D Environment)",
       jp: "メカ整備ベイ (3D環境・ロボット)",
