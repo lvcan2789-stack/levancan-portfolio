@@ -3388,16 +3388,16 @@ body.intro-locked {
    ========================================================================== */
 .floating-mini-player {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 20px;
   z-index: 950;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 12px 9px 10px;
+  gap: 8px;
+  padding: 6px 10px 6px 7px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(14, 14, 16, 0.9);
+  background: rgba(14, 14, 16, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
@@ -3433,14 +3433,15 @@ body.intro-locked {
 }
 
 .mini-player-disc span {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: #d93829;
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  font-weight: 700;
+  font-family: "Yuji Syuku", serif;
+  font-size: 0.62rem;
+  font-weight: 400;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3450,19 +3451,19 @@ body.intro-locked {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  max-width: 148px;
+  max-width: 78px;
 }
 
 .mini-player-kicker {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.1em;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
   line-height: 1.1;
 }
 
 .mini-player-title {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -3473,17 +3474,17 @@ body.intro-locked {
 .mini-player-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .mini-ctrl-btn {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3509,20 +3510,20 @@ body.intro-locked {
 .mini-volume-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 8px;
+  gap: 4px;
+  padding-left: 6px;
   border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .mini-vol-icon {
-  font-size: 0.72rem;
-  opacity: 0.8;
+  font-size: 0.66rem;
+  opacity: 0.78;
 }
 
 .vinyl-vol-slider {
   -webkit-appearance: none;
   appearance: none;
-  width: 66px;
+  width: 44px;
   height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);

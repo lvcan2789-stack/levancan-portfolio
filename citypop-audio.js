@@ -332,8 +332,10 @@
       const numEl = document.getElementById("miniPlayerNum");
       const titleEl = document.getElementById("miniPlayerTitle");
       const playBtn = document.getElementById("miniPlayPauseBtn");
-      if (numEl) numEl.textContent = currentIndex >= 0 ? String(idx + 1).padStart(2, "0") : "--";
-      if (titleEl) titleEl.textContent = currentIndex >= 0 && track ? track.title : "TOKYO VINYL";
+      if (numEl) numEl.textContent = currentIndex >= 0 && track && track.kanji ? track.kanji : "完";
+      if (titleEl) {
+        titleEl.textContent = currentIndex >= 0 ? `Track ${String(idx + 1).padStart(2, "0")}` : "Standby";
+      }
       if (playBtn) {
         playBtn.textContent = isPlaying ? "⏸" : "▶";
         playBtn.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
