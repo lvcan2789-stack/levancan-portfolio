@@ -1479,12 +1479,6 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-}
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
   box-shadow: 0 6px 18px rgba(201, 63, 43, 0.45);
 }
 
@@ -2554,13 +2548,28 @@ button {
   }
 }
 
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+}
+
 @media (max-width: 720px) {
+  .site-header,
+  .header-inner {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
   .section-container {
     padding: 0 16px;
   }
 
   .header-inner {
-    padding: 10px 14px;
+    padding: 10px 12px;
     gap: 8px;
   }
 
@@ -2672,6 +2681,15 @@ button {
   .kamon-venn-wrap {
     padding: 20px 10px 16px;
     margin-bottom: 24px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .camera-body,
+  .camera-lens-bay,
+  .hero-visual,
+  .portrait-frame {
+    max-width: 100%;
   }
 
   /* Horizontal swipeable track tabs on mobile */
