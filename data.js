@@ -61,7 +61,7 @@ const CITYPOP_PLAYLIST = [
   },
   {
     id: "r5PH4RjofGE",
-    title: "Morning Glory",
+    title: "Tokyo Vinyl - Track 06",
     code: "KF-806",
     vibe: {
       vi: "Tia nắng sớm mai trên phố Tokyo",

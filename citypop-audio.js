@@ -24,44 +24,75 @@
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
 
-      // 1. Soft mechanical tonearm click
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.connect(ctx.destination);
+
+      // 1. ASMR damped platter thud + tonearm cue-lever micro-click
+      const thudOsc = ctx.createOscillator();
+      const thudGain = ctx.createGain();
+      thudOsc.type = "sine";
+      thudOsc.frequency.setValueAtTime(115, now);
+      thudOsc.frequency.exponentialRampToValueAtTime(38, now + 0.09);
+      thudGain.gain.setValueAtTime(0.45, now);
+      thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      thudOsc.connect(thudGain).connect(master);
+      thudOsc.start(now);
+      thudOsc.stop(now + 0.12);
+
       const clickOsc = ctx.createOscillator();
       const clickGain = ctx.createGain();
       clickOsc.type = "triangle";
-      clickOsc.frequency.setValueAtTime(140, now);
-      clickOsc.frequency.exponentialRampToValueAtTime(48, now + 0.06);
-      clickGain.gain.setValueAtTime(0.08, now);
-      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-      clickOsc.connect(clickGain).connect(ctx.destination);
-      clickOsc.start(now);
-      clickOsc.stop(now + 0.08);
+      clickOsc.frequency.setValueAtTime(1450, now + 0.03);
+      clickOsc.frequency.exponentialRampToValueAtTime(320, now + 0.055);
+      clickGain.gain.setValueAtTime(0.18, now + 0.03);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      clickOsc.connect(clickGain).connect(master);
+      clickOsc.start(now + 0.03);
+      clickOsc.stop(now + 0.07);
 
-      // 2. Warm analog vinyl groove crackle & hiss (0.12s -> 0.72s)
-      const dur = 0.68;
+      // 2. Warm ASMR vinyl groove texture + crisp micro-crackles (0.10s -> 1.15s)
+      const dur = 1.15;
       const bufSize = Math.floor(ctx.sampleRate * dur);
       const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0; // Simple pink-noise warmth filter
       for (let i = 0; i < bufSize; i++) {
-        const env = i < ctx.sampleRate * 0.12 ? 0 : 1 - i / bufSize;
-        const pop = Math.random() < 0.0028 ? (Math.random() * 2 - 1) * 0.55 : 0;
-        data[i] = ((Math.random() * 2 - 1) * 0.045 + pop) * env;
+        const t = i / ctx.sampleRate;
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.099046;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        const pink = (b0 + b1 + b2 + white * 0.1848) * 0.065;
+
+        const env = t < 0.08 ? 0 : Math.min(1, (t - 0.08) / 0.12) * Math.max(0.15, 1 - (t - 0.15) / dur);
+        // Tactile ASMR vinyl pops & crackles
+        let crackle = 0;
+        if (Math.random() < 0.0042) {
+          crackle = (Math.random() * 2 - 1) * (0.45 + Math.random() * 0.45);
+        }
+        data[i] = Math.max(-1, Math.min(1, (pink + crackle) * env));
       }
+
       const noiseSrc = ctx.createBufferSource();
       noiseSrc.buffer = noiseBuf;
 
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1350, now);
-      filter.Q.setValueAtTime(0.8, now);
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(160, now);
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(3400, now);
 
       const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.001, now);
-      noiseGain.gain.linearRampToValueAtTime(0.24, now + 0.22);
-      noiseGain.gain.exponentialRampToValueAtTime(0.01, now + dur);
+      noiseGain.gain.setValueAtTime(0.01, now);
+      noiseGain.gain.linearRampToValueAtTime(0.75, now + 0.22);
+      noiseGain.gain.exponentialRampToValueAtTime(0.02, now + dur);
 
-      noiseSrc.connect(filter).connect(noiseGain).connect(ctx.destination);
+      noiseSrc.connect(hp).connect(lp).connect(noiseGain).connect(master);
       noiseSrc.start(now);
-      setTimeout(() => ctx.close().catch(() => {}), 850);
+      setTimeout(() => ctx.close().catch(() => {}), 1350);
     } catch (_) {
       // Ignore if Web Audio is unavailable
     }
@@ -169,7 +200,7 @@
       isPlaying = true;
       renderPlaylist();
       updateUI();
-      setTimeout(startPlayback, 450);
+      setTimeout(startPlayback, 650);
     } else {
       startPlayback();
     }

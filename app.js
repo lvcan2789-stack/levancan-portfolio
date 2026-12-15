@@ -749,7 +749,7 @@
           if (window.CityPopBGM) {
             window.CityPopBGM.selectTrack(selectedIdx, { withNeedleSfx: true });
           }
-          setTimeout(() => closeIntro(true), 1050);
+          setTimeout(() => closeIntro(true), 1250);
         });
       });
 
