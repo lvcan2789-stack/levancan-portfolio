@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215retro3d" />
+  <link rel="stylesheet" href="styles.css?v=20261215unified" />
 </head>
 <body class="intro-locked">
   <div class="film-grain" aria-hidden="true"></div>
@@ -241,25 +241,40 @@
           </p>
         </div>
 
-        <!-- KAMON-STYLE 5-CIRCLE VENN DIAGRAM -->
-        <div class="kamon-venn-wrap" id="kamonVennWrap">
-          <!-- Populated dynamically by app.js -->
-        </div>
-
-        <!-- 5 Track Filter Tabs -->
-        <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Project Tracks"></div>
-
-        <!-- Active Track Banner -->
-        <div class="track-banner" id="trackBanner">
-          <div class="track-banner-info">
-            <span class="track-code" id="trackCode">ALL_TRACKS</span>
-            <p id="trackDesc"></p>
+        <!-- UNIFIED 3D OBJECT SELECTOR + PROJECT LIST BOX -->
+        <div class="works-unified-box" id="worksUnifiedBox">
+          <div class="works-box-topbar">
+            <div class="works-box-left">
+              <span class="hanko-mini" aria-hidden="true">完</span>
+              <span>3D_DISCIPLINE_ARCHIVE</span>
+            </div>
+            <div class="works-box-center">LÊ VĂN CAN // 2026</div>
+            <div class="works-box-right">
+              <span class="camera-tally"><i></i>LIVE 3D</span>
+              <span id="worksCountBadge">17 WORKS</span>
+            </div>
           </div>
-          <div class="track-tools" id="trackTools"></div>
-        </div>
 
-        <!-- Project Grid -->
-        <div class="projects-grid" id="projectsGrid"></div>
+          <div class="works-workspace">
+            <!-- LEFT: 3D RETRO OBJECTS + ACTIVE TRACK SUMMARY -->
+            <div class="works-left-stage" id="kamonVennWrap"></div>
+
+            <!-- RIGHT: FILTER TABS + PROJECT LIST -->
+            <div class="works-right-list">
+              <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Project Tracks"></div>
+
+              <div class="track-banner" id="trackBanner">
+                <div class="track-banner-info">
+                  <span class="track-code" id="trackCode">ALL_TRACKS</span>
+                  <p id="trackDesc"></p>
+                </div>
+                <div class="track-tools" id="trackTools"></div>
+              </div>
+
+              <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -396,9 +411,9 @@
   </div>
 
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="data.js?v=20261215retro3d"></script>
-  <script src="citypop-audio.js?v=20261215retro3d"></script>
-  <script src="lens-3d.js?v=20261215retro3d"></script>
-  <script src="app.js?v=20261215retro3d"></script>
+  <script src="data.js?v=20261215unified"></script>
+  <script src="citypop-audio.js?v=20261215unified"></script>
+  <script src="lens-3d.js?v=20261215unified"></script>
+  <script src="app.js?v=20261215unified"></script>
 </body>
 </html>

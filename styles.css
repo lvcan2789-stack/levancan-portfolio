@@ -3673,3 +3673,158 @@ body.intro-locked {
     padding: 3px 7px;
   }
 }
+
+/* ==========================================================================
+   UNIFIED WORKS BOX (LEFT: 3D STAGE / RIGHT: PROJECT LIST)
+   ========================================================================== */
+.works-unified-box {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #111114;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.works-box-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 8, 10, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.works-box-left,
+.works-box-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.works-box-center {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f5f2eb;
+  font-weight: 600;
+}
+
+.hanko-mini {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d93829;
+  color: #fff;
+  font-family: "Yuji Syuku", serif;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.works-workspace {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+}
+
+.works-left-stage {
+  position: sticky;
+  top: 78px;
+  padding: 20px 18px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.works-left-stage .camera-lens-bay {
+  width: 100%;
+}
+
+.works-left-stage .kamon-3d-stage {
+  height: 410px;
+}
+
+.works-right-list {
+  padding: 20px 22px 24px;
+  min-width: 0;
+}
+
+.works-right-list .track-tabs {
+  margin-bottom: 14px;
+}
+
+.works-right-list .track-banner {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+}
+
+.works-right-list .projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.works-right-list .projects-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.works-right-list .projects-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+@media (max-width: 1080px) {
+  .works-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .works-left-stage {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 16px 14px 18px;
+  }
+
+  .works-right-list {
+    padding: 18px 16px 22px;
+  }
+
+  .works-right-list .projects-grid {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .works-box-topbar {
+    padding: 10px 14px;
+    font-size: 0.62rem;
+  }
+
+  .works-box-center {
+    display: none;
+  }
+
+  .works-left-stage .kamon-3d-stage {
+    height: 300px;
+  }
+
+  .works-right-list .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
