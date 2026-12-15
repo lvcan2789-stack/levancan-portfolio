@@ -162,22 +162,24 @@
       })
       .join("");
 
-    const current = TRACKS.find((tr) => tr.id === activeTrack) || TRACKS[0];
     kamonWrapEl.innerHTML = `
-      <div class="camera-top-plate">
-        <div class="camera-plate-left">
-          <span class="shutter-btn" aria-hidden="true"></span>
-          <span>MODE // 3D_ARCHIVE</span>
-        </div>
-        <div class="camera-prism">LVC-CAM 86</div>
-        <div class="camera-plate-right">
-          <span class="camera-tally"><i></i>LIVE 3D</span>
-          <span>${PROJECTS.length} WORKS</span>
-        </div>
-      </div>
+      <div class="studio-stage-box">
+        <span class="vf-corner tl" aria-hidden="true"></span>
+        <span class="vf-corner tr" aria-hidden="true"></span>
+        <span class="vf-corner bl" aria-hidden="true"></span>
+        <span class="vf-corner br" aria-hidden="true"></span>
 
-      <div class="camera-body-grid camera-rangefinder-grid">
-        <div class="camera-lens-bay">
+        <div class="studio-stage-header">
+          <div class="studio-stage-left">
+            <span class="hanko-mini" aria-hidden="true">完</span>
+            <span>DISCIPLINE_MATRIX // 3D</span>
+          </div>
+          <div class="studio-stage-right">
+            <span>5 TRACKS • ${PROJECTS.length} WORKS</span>
+          </div>
+        </div>
+
+        <div class="studio-stage-body">
           <div class="kamon-3d-stage" id="kamon3dStage"></div>
           <svg class="kamon-svg kamon-svg-fallback" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Diagram">
             <g class="kamon-outer-dial-arc">
@@ -203,32 +205,6 @@
             </g>
           </svg>
           <div class="kamon-caption">${t("kamon.hint")} (${PROJECTS.length})</div>
-        </div>
-
-        <div class="camera-control-panel camera-right-deck">
-          <div class="camera-vf-row">
-            <div class="camera-vf-window" aria-hidden="true"></div>
-            <div class="camera-tategaki">制作領域</div>
-          </div>
-
-          <div class="camera-lcd">
-            <div class="camera-lcd-label" id="cameraLcdCode">${current.code}</div>
-            <div class="camera-lcd-title" id="cameraLcdTitle">${current.label[window.currentLang]}</div>
-            <p class="camera-lcd-desc" id="cameraLcdDesc">${current.desc[window.currentLang]}</p>
-          </div>
-
-          <div class="camera-dial-label">MODE DIAL // SELECT</div>
-          <div class="camera-dial-grid">
-            <button type="button" class="camera-dial-btn ${activeTrack === "all" ? "active" : ""}" data-dial-track="all">ALL</button>
-            <button type="button" class="camera-dial-btn ${activeTrack === "animation" ? "active" : ""}" data-dial-track="animation">2D</button>
-            <button type="button" class="camera-dial-btn ${activeTrack === "vfx" ? "active" : ""}" data-dial-track="vfx">VFX</button>
-            <button type="button" class="camera-dial-btn ${activeTrack === "ai" ? "active" : ""}" data-dial-track="ai">AI</button>
-            <button type="button" class="camera-dial-btn ${activeTrack === "3d" ? "active" : ""}" data-dial-track="3d">3D</button>
-            <button type="button" class="camera-dial-btn ${activeTrack === "storyboard" ? "active" : ""}" data-dial-track="storyboard">BRAND</button>
-          </div>
-          <div class="camera-specs-mini">
-            <div>OPTICS // 50MM F/1.8</div>
-          </div>
         </div>
       </div>
     `;
@@ -845,8 +821,77 @@
     }
   }
 
+  function initDarkSparkles() {
+    const shapes = [
+      // 1. Sharp 4-point Y2K star (no ring)
+      `<svg viewBox="0 0 64 64"><path d="M32 2 C34 23 41 30 62 32 C41 34 34 41 32 62 C30 41 23 34 2 32 C23 30 30 23 32 2 Z" fill="currentColor"/></svg>`,
+      // 2. Outline 4-point Y2K star (no ring)
+      `<svg viewBox="0 0 64 64"><path d="M32 4 C34 24 40 30 60 32 C40 34 34 40 32 60 C30 40 24 34 4 32 C24 30 30 24 32 4 Z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>`,
+      // 3. Twin 4-point Y2K stars (no ring)
+      `<svg viewBox="0 0 80 64"><path d="M26 8 L30 26 L48 30 L30 34 L26 52 L22 34 L4 30 L22 26 Z" fill="currentColor"/><path d="M58 18 L60 28 L70 30 L60 32 L58 42 L56 32 L46 30 L56 28 Z" fill="currentColor"/></svg>`,
+      // 4. 8-point starburst (no ring)
+      `<svg viewBox="0 0 64 64"><path d="M32 2 L35 24 L52 12 L40 29 L62 32 L40 35 L52 52 L35 40 L32 62 L29 40 L12 52 L24 35 L2 32 L24 29 L12 12 L29 24 Z" fill="currentColor"/></svg>`,
+      // 5. 4-point star + tilted orbit ring
+      `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="44" rx="50" ry="15" transform="rotate(-14 60 44)" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="140 28"/><path d="M62 6 L66 31 L91 36 L66 41 L62 66 L58 41 L33 36 L58 31 Z" fill="currentColor"/></svg>`,
+      // 6. 8-point starburst + tilted orbit ring
+      `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="44" rx="48" ry="15" transform="rotate(14 60 44)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="130 30"/><path d="M60 8 L63 29 L80 18 L69 35 L90 40 L69 45 L80 62 L63 51 L60 72 L57 51 L40 62 L51 45 L30 40 L51 35 L40 18 L57 29 Z" fill="currentColor"/></svg>`
+    ];
+
+    const layouts = {
+      hero: [
+        { top: "6%", left: "3%", size: 84, shape: 4, rot: -8 },
+        { top: "14%", right: "4%", size: 28, shape: 0, rot: 12 },
+        { top: "48%", left: "2%", size: 24, shape: 1, rot: -15 },
+        { bottom: "18%", right: "3%", size: 78, shape: 2, rot: 6 },
+        { bottom: "8%", left: "42%", size: 32, shape: 3, rot: 18 }
+      ],
+      works: [
+        { top: "3%", right: "3%", size: 88, shape: 5, rot: 10 },
+        { top: "8%", left: "3%", size: 30, shape: 0, rot: -12 },
+        { top: "38%", left: "2%", size: 42, shape: 2, rot: 14 },
+        { top: "54%", right: "2%", size: 26, shape: 1, rot: -10 },
+        { bottom: "10%", left: "4%", size: 76, shape: 4, rot: 8 },
+        { bottom: "4%", right: "5%", size: 34, shape: 3, rot: -16 }
+      ],
+      about: [
+        { top: "4%", right: "3%", size: 82, shape: 4, rot: 12 },
+        { top: "18%", left: "3%", size: 26, shape: 0, rot: -8 },
+        { top: "52%", right: "2.5%", size: 36, shape: 3, rot: 15 },
+        { bottom: "8%", left: "4%", size: 44, shape: 2, rot: -12 }
+      ],
+      contact: [
+        { top: "10%", left: "3%", size: 76, shape: 5, rot: -10 },
+        { top: "18%", right: "4%", size: 28, shape: 1, rot: 14 },
+        { bottom: "14%", right: "5%", size: 38, shape: 0, rot: -6 }
+      ]
+    };
+
+    document.querySelectorAll(".y2k-dark-stars").forEach((container) => {
+      const parent = container.closest("section, footer");
+      const key = parent ? parent.id : "";
+      const items = layouts[key] || [];
+      container.innerHTML = items
+        .map((item, idx) => {
+          const pos = [
+            item.top ? `top:${item.top}` : "",
+            item.bottom ? `bottom:${item.bottom}` : "",
+            item.left ? `left:${item.left}` : "",
+            item.right ? `right:${item.right}` : "",
+            `width:${item.size}px`,
+            `--base-rot:${item.rot}deg`,
+            `animation-delay:${(idx * 0.65).toFixed(2)}s`
+          ]
+            .filter(Boolean)
+            .join(";");
+          return `<div class="y2k-sparkle" style="${pos}">${shapes[item.shape % shapes.length]}</div>`;
+        })
+        .join("");
+    });
+  }
+
   initVinylIntro();
   initFloatingMiniPlayer();
+  initDarkSparkles();
   applyLanguage(window.currentLang);
   observeReveals();
 })();

@@ -3692,35 +3692,107 @@ body.intro-locked {
   overflow: hidden;
 }
 
-.y2k-orbit {
+.y2k-sparkle {
   position: absolute;
-  width: 96px;
   height: auto;
-  color: rgba(255, 255, 255, 0.24);
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
-  animation: y2kOrbitFloat 5.5s ease-in-out infinite alternate;
+  color: rgba(255, 255, 255, 0.55);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+  animation: y2kOrbitFloat 5s ease-in-out infinite alternate;
 }
 
-.y2k-orbit.is-red {
-  color: rgba(217, 56, 41, 0.48);
-  filter: drop-shadow(0 0 12px rgba(217, 56, 41, 0.35));
+.y2k-sparkle svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-
-.y2k-pos-hero-1 { top: 46px; left: 2.5%; width: 102px; }
-.y2k-pos-hero-2 { bottom: 68px; right: 2.5%; width: 88px; animation-delay: 1.2s; }
-.y2k-pos-works-1 { top: 38px; right: 3%; width: 96px; animation-delay: 0.6s; }
-.y2k-pos-works-2 { bottom: 64px; left: 2.5%; width: 84px; animation-delay: 1.8s; }
-.y2k-pos-about-1 { top: 48px; right: 3.5%; width: 92px; animation-delay: 0.9s; }
-.y2k-pos-contact-1 { top: 24px; left: 3%; width: 86px; animation-delay: 1.5s; }
 
 @keyframes y2kOrbitFloat {
-  0% { opacity: 0.45; transform: translateY(0) scale(0.95) rotate(-3deg); }
-  100% { opacity: 0.95; transform: translateY(-6px) scale(1.06) rotate(4deg); }
+  0% { opacity: 0.32; transform: translateY(0) scale(0.92) rotate(var(--base-rot, 0deg)); }
+  100% { opacity: 0.85; transform: translateY(-6px) scale(1.06) rotate(calc(var(--base-rot, 0deg) + 8deg)); }
 }
 
 @media (max-width: 720px) {
-  .y2k-orbit {
-    width: 62px !important;
-    opacity: 0.55;
+  .y2k-sparkle {
+    transform: scale(0.68);
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================================================
+   3D EXHIBITION STAGE BOX (NON-CAMERA STYLE)
+   ========================================================================== */
+.studio-stage-box {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: #101013;
+  background-image:
+    radial-gradient(circle at 50% 52%, rgba(217, 56, 41, 0.11), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.studio-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 10, 12, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.studio-stage-left,
+.studio-stage-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hanko-mini {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d93829;
+  color: #fff;
+  font-family: "Yuji Syuku", serif;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio-stage-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.studio-stage-body .kamon-3d-stage {
+  max-width: 680px;
+  height: 450px;
+}
+
+@media (max-width: 720px) {
+  .studio-stage-header {
+    padding: 10px 14px;
+    font-size: 0.62rem;
+  }
+
+  .studio-stage-body {
+    padding: 14px 10px 18px;
+  }
+
+  .studio-stage-body .kamon-3d-stage {
+    height: 310px;
   }
 }
