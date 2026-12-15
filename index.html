@@ -9,10 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215unified" />
+  <link rel="stylesheet" href="styles.css?v=20261215y2k" />
 </head>
 <body class="intro-locked">
   <div class="film-grain" aria-hidden="true"></div>
+  <div class="y2k-stars-layer" aria-hidden="true">
+    <svg class="y2k-star y2k-s1" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s2 is-red" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s3" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s4" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s5 is-red" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s6" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s7" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+    <svg class="y2k-star y2k-s8 is-red" viewBox="0 0 64 64"><path d="M32 0C34 21 43 30 64 32C43 34 34 43 32 64C30 43 21 34 0 32C21 30 30 21 32 0Z"/></svg>
+  </div>
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
     <span class="cursor-dot"></span>
     <span class="cursor-text">OPEN_CASE</span>
@@ -256,13 +266,10 @@
           </div>
 
           <div class="works-workspace">
-            <!-- LEFT: 3D RETRO OBJECTS + ACTIVE TRACK SUMMARY -->
-            <div class="works-left-stage" id="kamonVennWrap"></div>
-
-            <!-- RIGHT: FILTER TABS + PROJECT LIST -->
-            <div class="works-right-list">
+            <!-- LEFT: 3D RETRO OBJECTS + FILTER TABS + TRACK SUMMARY -->
+            <div class="works-left-stage">
+              <div class="works-3d-wrap" id="kamonVennWrap"></div>
               <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Project Tracks"></div>
-
               <div class="track-banner" id="trackBanner">
                 <div class="track-banner-info">
                   <span class="track-code" id="trackCode">ALL_TRACKS</span>
@@ -270,7 +277,10 @@
                 </div>
                 <div class="track-tools" id="trackTools"></div>
               </div>
+            </div>
 
+            <!-- RIGHT: SQUARE PROJECT CARDS GRID -->
+            <div class="works-right-list">
               <div class="projects-grid" id="projectsGrid"></div>
             </div>
           </div>
@@ -411,9 +421,9 @@
   </div>
 
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="data.js?v=20261215unified"></script>
-  <script src="citypop-audio.js?v=20261215unified"></script>
-  <script src="lens-3d.js?v=20261215unified"></script>
-  <script src="app.js?v=20261215unified"></script>
+  <script src="data.js?v=20261215y2k"></script>
+  <script src="citypop-audio.js?v=20261215y2k"></script>
+  <script src="lens-3d.js?v=20261215y2k"></script>
+  <script src="app.js?v=20261215y2k"></script>
 </body>
 </html>
