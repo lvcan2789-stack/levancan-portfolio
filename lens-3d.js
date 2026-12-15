@@ -328,7 +328,9 @@
         baseX: x,
         baseY: y,
         baseZ: z,
-        phase: idx * 1.1
+        phase: idx * 1.1,
+        springPos: 0,
+        springVel: 0
       });
 
       const tr = tracks.find((t) => t.id === node.id);
@@ -434,31 +436,34 @@
         const isActive = currentActive === item.id;
         const isHover = hoveredTrack === item.id;
 
-        const targetZ = item.baseZ + (isActive ? 0.45 : isHover ? 0.24 : Math.sin(t * 1.4 + item.phase) * 0.05);
-        const targetScale = isActive ? 1.18 : isHover ? 1.1 : 0.96;
+        const targetZ = item.baseZ + (isActive ? 0.55 : isHover ? 0.28 : Math.sin(t * 1.4 + item.phase) * 0.05);
+        const targetScale = isActive ? 1.3 : isHover ? 1.16 : 1.04;
 
-        item.group.position.z += (targetZ - item.group.position.z) * 0.12;
-        item.group.scale.x += (targetScale - item.group.scale.x) * 0.12;
-        item.group.scale.y = item.group.scale.x;
-        item.group.scale.z = item.group.scale.x;
+        // Damped spring physics for elastic bounce on click
+        const force = (targetScale - item.group.scale.x) * 0.22;
+        item.springVel = (item.springVel + force) * 0.72;
+        const nextScale = item.group.scale.x + item.springVel;
+
+        item.group.position.z += (targetZ - item.group.position.z) * 0.16;
+        item.group.scale.set(nextScale, nextScale, nextScale);
 
         // Gentle retro turntable spin on each individual 3D object
-        item.group.rotation.y = Math.sin(t * 0.8 + item.phase) * 0.35 + (isActive ? t * 0.7 : 0);
+        item.group.rotation.y = Math.sin(t * 0.8 + item.phase) * 0.35 + (isActive ? t * 0.75 : 0);
         item.group.rotation.x = Math.cos(t * 0.6 + item.phase) * 0.15;
 
-        item.redMat.emissiveIntensity = isActive ? 1.05 : isHover ? 0.65 : 0.3;
+        item.redMat.emissiveIntensity = isActive ? 1.1 : isHover ? 0.68 : 0.3;
       });
 
-      const sealScale = currentActive === "all" ? 1.08 : hoveredTrack === "all" ? 1.05 : 1;
-      sealGroup.scale.x += (sealScale - sealGroup.scale.x) * 0.12;
+      const sealScale = currentActive === "all" ? 1.14 : hoveredTrack === "all" ? 1.06 : 1;
+      sealGroup.scale.x += (sealScale - sealGroup.scale.x) * 0.18;
       sealGroup.scale.y = sealGroup.scale.x;
 
       for (let i = echoRings.length - 1; i >= 0; i--) {
         const er = echoRings[i];
-        er.life += 0.032;
-        const s = 1 + er.life * 0.65;
+        er.life += 0.058;
+        const s = 1 + Math.pow(er.life, 0.72) * 0.95;
         er.mesh.scale.set(s, s, 1);
-        er.mesh.material.opacity = Math.max(0, 0.9 * (1 - er.life));
+        er.mesh.material.opacity = Math.max(0, 0.95 * (1 - er.life));
         if (er.life >= 1) {
           rootGroup.remove(er.mesh);
           er.mesh.geometry.dispose();
@@ -498,7 +503,8 @@
     } else {
       const found = objectItems.find((r) => r.id === trackId);
       if (found) {
-        spawnEcho(found.baseX, found.baseY, found.baseZ + 0.2, false);
+        found.springVel = 0.16;
+        spawnEcho(found.baseX, found.baseY, found.baseZ + 0.25, false);
         targetTiltY = found.baseX * 0.1;
         targetTiltX = -found.baseY * 0.08;
       }

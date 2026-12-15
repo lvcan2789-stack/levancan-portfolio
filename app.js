@@ -164,11 +164,6 @@
 
     kamonWrapEl.innerHTML = `
       <div class="studio-stage-box">
-        <span class="vf-corner tl" aria-hidden="true"></span>
-        <span class="vf-corner tr" aria-hidden="true"></span>
-        <span class="vf-corner bl" aria-hidden="true"></span>
-        <span class="vf-corner br" aria-hidden="true"></span>
-
         <div class="studio-stage-header">
           <div class="studio-stage-left">
             <span class="hanko-mini" aria-hidden="true">完</span>
