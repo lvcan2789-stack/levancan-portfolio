@@ -58,6 +58,16 @@ const CITYPOP_PLAYLIST = [
       jp: "夜明け前の静寂、素直な光",
       en: "Quiet honesty before dawn"
     }
+  },
+  {
+    id: "r5PH4RjofGE",
+    title: "Morning Glory",
+    code: "KF-806",
+    vibe: {
+      vi: "Tia nắng sớm mai trên phố Tokyo",
+      jp: "朝露の街角、目覚めの光",
+      en: "First golden light over Tokyo"
+    }
   }
 ];
 
@@ -105,7 +115,7 @@ const I18N = {
     "modal.close": "Đóng",
     "intro.eyebrow": "TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU",
     "intro.title": "Chọn một giai điệu để bước vào.",
-    "intro.desc": "Chạm vào 1 trong 5 bìa đĩa than bên dưới - nhạc sẽ vang lên và mở màn portfolio.",
+    "intro.desc": "Chạm vào 1 trong 6 bìa đĩa than bên dưới - nhạc sẽ vang lên và mở màn portfolio.",
     "intro.nowSelected": "ĐANG CHỌN ĐĨA",
     "intro.enterBtn": "Vào Portfolio ↗",
     "intro.skipBtn": "Bỏ qua (tắt nhạc) →"
@@ -153,7 +163,7 @@ const I18N = {
     "modal.close": "閉じる",
     "intro.eyebrow": "TOKYO FM // アナログ盤セレクト",
     "intro.title": "一枚のレコードを選んで、世界へ。",
-    "intro.desc": "5枚のジャケットから1枚を選ぶと音楽が流れ、そのまま本編へ進みます。",
+    "intro.desc": "6枚のジャケットから1枚を選ぶと音楽が流れ、そのまま本編へ進みます。",
     "intro.nowSelected": "選択中のレコード",
     "intro.enterBtn": "ポートフォリオへ進む ↗",
     "intro.skipBtn": "音なしでスキップ →"
@@ -201,7 +211,7 @@ const I18N = {
     "modal.close": "Close",
     "intro.eyebrow": "TOKYO FM // VINYL SELECTOR",
     "intro.title": "Pick a vinyl sleeve to enter.",
-    "intro.desc": "Choose any of the 5 City Pop records below to drop the needle and enter.",
+    "intro.desc": "Choose any of the 6 City Pop records below to drop the needle and enter.",
     "intro.nowSelected": "SELECTED VINYL",
     "intro.enterBtn": "Enter Portfolio ↗",
     "intro.skipBtn": "Skip (Muted) →"
