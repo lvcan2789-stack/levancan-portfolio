@@ -176,15 +176,7 @@
         </div>
       </div>
 
-      <div class="camera-body-grid">
-        <div class="camera-grip-panel">
-          <div class="camera-lcd">
-            <div class="camera-lcd-label" id="cameraLcdCode">${current.code}</div>
-            <div class="camera-lcd-title" id="cameraLcdTitle">${current.label[window.currentLang]}</div>
-            <p class="camera-lcd-desc" id="cameraLcdDesc">${current.desc[window.currentLang]}</p>
-          </div>
-        </div>
-
+      <div class="camera-body-grid camera-rangefinder-grid">
         <div class="camera-lens-bay">
           <div class="kamon-3d-stage" id="kamon3dStage"></div>
           <svg class="kamon-svg kamon-svg-fallback" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Camera Lens Diagram">
@@ -213,11 +205,18 @@
           <div class="kamon-caption">${t("kamon.hint")} (${PROJECTS.length})</div>
         </div>
 
-        <div class="camera-control-panel">
+        <div class="camera-control-panel camera-right-deck">
           <div class="camera-vf-row">
             <div class="camera-vf-window" aria-hidden="true"></div>
             <div class="camera-tategaki">制作領域</div>
           </div>
+
+          <div class="camera-lcd">
+            <div class="camera-lcd-label" id="cameraLcdCode">${current.code}</div>
+            <div class="camera-lcd-title" id="cameraLcdTitle">${current.label[window.currentLang]}</div>
+            <p class="camera-lcd-desc" id="cameraLcdDesc">${current.desc[window.currentLang]}</p>
+          </div>
+
           <div class="camera-dial-label">MODE DIAL // SELECT</div>
           <div class="camera-dial-grid">
             <button type="button" class="camera-dial-btn ${activeTrack === "all" ? "active" : ""}" data-dial-track="all">ALL</button>

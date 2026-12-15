@@ -1011,10 +1011,18 @@ button {
 
 .camera-body-grid {
   display: grid;
-  grid-template-columns: 245px minmax(0, 1fr) 245px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
   align-items: center;
-  gap: 20px;
-  padding: 28px 26px;
+  gap: 28px;
+  padding: 24px 28px;
+}
+
+.camera-right-deck {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
 }
 
 .camera-grip-panel {
@@ -3604,8 +3612,8 @@ body.intro-locked {
 .kamon-3d-stage {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  height: 410px;
+  max-width: 620px;
+  height: 440px;
   margin: 0 auto;
   touch-action: pan-y;
 }
