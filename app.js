@@ -46,6 +46,7 @@
     });
 
     if (window.CityPopBGM) window.CityPopBGM.updateUI();
+    if (typeof window.renderVinylRack === "function") window.renderVinylRack(false);
     renderKamonVenn();
     renderTracks();
     renderProjects();
@@ -668,7 +669,6 @@
     const sideEl = document.getElementById("introVinylSide");
     const titleEl = document.getElementById("introVinylTitle");
     const statusEl = document.getElementById("introTrackStatus");
-    const enterBtn = document.getElementById("vinylEnterBtn");
     const skipBtn = document.getElementById("vinylSkipBtn");
     if (!intro || !rack || typeof CITYPOP_PLAYLIST === "undefined") {
       document.body.classList.remove("intro-locked");
@@ -676,7 +676,7 @@
     }
 
     let selectedIdx = window.CityPopBGM ? window.CityPopBGM.getCurrentIndex() : 0;
-    let hasPreviewed = false;
+    let isTransitioning = false;
 
     function updateTurntable(idx, spinNow) {
       const track = CITYPOP_PLAYLIST[idx] || CITYPOP_PLAYLIST[0];
@@ -689,7 +689,7 @@
         void disc.offsetWidth;
         disc.classList.add("is-swapping");
       }
-      rack.querySelectorAll(".vinyl-card").forEach((card, cIdx) => {
+      rack.querySelectorAll(".vinyl-sleeve").forEach((card, cIdx) => {
         const active = cIdx === idx;
         card.classList.toggle("active", active);
         card.setAttribute("aria-checked", active ? "true" : "false");
@@ -700,44 +700,61 @@
       }
     }
 
-    rack.innerHTML = CITYPOP_PLAYLIST.map((track, idx) => {
-      const num = String(idx + 1).padStart(2, "0");
-      return `
-        <button type="button" class="vinyl-card ${idx === selectedIdx ? "active" : ""}" data-vinyl-idx="${idx}" role="radio" aria-checked="${idx === selectedIdx ? "true" : "false"}">
-          <span class="mini-vinyl" aria-hidden="true">
-            <span class="mini-vinyl-label">${num}</span>
-          </span>
-          <span class="vinyl-card-meta">
-            <span class="vinyl-card-num">SIDE A // TRACK ${num}</span>
-            <strong>${track.title}</strong>
-            <small>${track.artist}</small>
-          </span>
-          <span class="vinyl-card-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-      `;
-    }).join("");
+    function renderVinylRack(animateReveal) {
+      const lang = window.currentLang || "vi";
+      rack.innerHTML = CITYPOP_PLAYLIST.map((track, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const vibe = (track.vibe && (track.vibe[lang] || track.vibe.vi)) || "";
+        const code = track.code || `KF-80${idx + 1}`;
+        return `
+          <button type="button" class="vinyl-sleeve ${idx === selectedIdx ? "active" : ""} ${animateReveal ? "is-animating" : "is-revealed"}" data-vinyl-idx="${idx}" role="radio" aria-checked="${idx === selectedIdx ? "true" : "false"}" style="--stagger:${idx * 95}ms">
+            <span class="sleeve-disc" aria-hidden="true">
+              <span class="sleeve-disc-label">${num}</span>
+            </span>
+            <span class="sleeve-cover sleeve-art-${idx + 1}">
+              <span class="sleeve-top">
+                <span class="sleeve-cat">${code}</span>
+                <span class="sleeve-num">${num}</span>
+              </span>
+              <span class="sleeve-graphic" aria-hidden="true"></span>
+              <span class="sleeve-bottom">
+                <strong>${track.title}</strong>
+                <small>${vibe}</small>
+              </span>
+            </span>
+          </button>
+        `;
+      }).join("");
 
-    updateTurntable(selectedIdx, false);
-
-    rack.querySelectorAll(".vinyl-card").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedIdx = Number(btn.dataset.vinylIdx);
-        hasPreviewed = true;
-        updateTurntable(selectedIdx, true);
-        if (window.CityPopBGM) {
-          window.CityPopBGM.selectTrack(selectedIdx);
-        }
+      rack.querySelectorAll(".vinyl-sleeve").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          selectedIdx = Number(btn.dataset.vinylIdx);
+          updateTurntable(selectedIdx, true);
+          if (window.CityPopBGM) {
+            window.CityPopBGM.selectTrack(selectedIdx);
+          }
+          setTimeout(() => closeIntro(true), 850);
+        });
       });
-    });
+
+      if (animateReveal) {
+        requestAnimationFrame(() => {
+          rack.querySelectorAll(".vinyl-sleeve").forEach((el) => {
+            el.classList.add("is-revealed");
+          });
+        });
+      }
+    }
+
+    window.renderVinylRack = renderVinylRack;
+    renderVinylRack(true);
+    updateTurntable(selectedIdx, false);
 
     function closeIntro(withMusic) {
       if (intro.classList.contains("is-leaving")) return;
-      if (withMusic) {
-        if (!hasPreviewed && window.CityPopBGM) {
-          window.CityPopBGM.selectTrack(selectedIdx);
-        }
-        updateTurntable(selectedIdx, true);
-      } else if (window.CityPopBGM) {
+      if (!withMusic && window.CityPopBGM) {
         window.CityPopBGM.stop();
       }
       intro.classList.add("is-leaving");
@@ -749,8 +766,13 @@
       }, 560);
     }
 
-    if (enterBtn) enterBtn.addEventListener("click", () => closeIntro(true));
-    if (skipBtn) skipBtn.addEventListener("click", () => closeIntro(false));
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        closeIntro(false);
+      });
+    }
   }
 
   initVinylIntro();

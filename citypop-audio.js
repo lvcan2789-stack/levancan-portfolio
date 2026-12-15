@@ -122,19 +122,23 @@
     const dropdown = document.getElementById("bgmDropdown");
     if (!dropdown) return;
     const list = getPlaylist();
+    const lang = window.currentLang || "vi";
     dropdown.innerHTML = `
       <div class="bgm-dropdown-head">TOKYO FM PLAYLIST</div>
       ${list
         .map(
-          (track, idx) => `
+          (track, idx) => {
+            const sub = (track.vibe && (track.vibe[lang] || track.vibe.vi)) || track.artist || "Tokyo FM";
+            return `
           <button type="button" class="bgm-track-item ${idx === currentIndex ? "active" : ""}" data-track-idx="${idx}">
             <span class="bgm-track-num">0${idx + 1}</span>
             <span class="bgm-track-meta">
               <strong>${track.title}</strong>
-              <small>${track.artist}</small>
+              <small>${sub}</small>
             </span>
           </button>
-        `
+        `;
+          }
         )
         .join("")}
     `;

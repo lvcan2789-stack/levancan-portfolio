@@ -9,11 +9,56 @@ const SHOWREEL_CONFIG = {
 };
 
 const CITYPOP_PLAYLIST = [
-  { id: "Eqr1OzsH5cQ", title: "Tokyo FM - Track 01", artist: "City Pop Selection" },
-  { id: "Tj2gpS9xqiY", title: "Tokyo FM - Track 02", artist: "City Pop Selection" },
-  { id: "9uSRhU6BNqA", title: "Tokyo FM - Track 03", artist: "City Pop Selection" },
-  { id: "DUmG1SlR8fs", title: "Tokyo FM - Track 04", artist: "City Pop Selection" },
-  { id: "3InXHzrIx3Q", title: "Tokyo FM - Track 05", artist: "City Pop Selection" }
+  {
+    id: "Eqr1OzsH5cQ",
+    title: "Tokyo FM - Track 01",
+    code: "KF-801",
+    vibe: {
+      vi: "Ánh đèn cao tốc đêm Tokyo",
+      jp: "深夜の首都高、流れる残光",
+      en: "Midnight Tokyo highway lights"
+    }
+  },
+  {
+    id: "Tj2gpS9xqiY",
+    title: "Tokyo FM - Track 02",
+    code: "KF-802",
+    vibe: {
+      vi: "Gió biển Shonan cuối hạ",
+      jp: "湘南の潮風、夏の余韻",
+      en: "Late-summer Shonan sea breeze"
+    }
+  },
+  {
+    id: "9uSRhU6BNqA",
+    title: "Tokyo FM - Track 03",
+    code: "KF-803",
+    vibe: {
+      vi: "Cuộn băng cũ & tách cà phê khuya",
+      jp: "カセットテープと深夜の珈琲",
+      en: "Warm tape hiss & midnight coffee"
+    }
+  },
+  {
+    id: "DUmG1SlR8fs",
+    title: "Tokyo FM - Track 04",
+    code: "KF-804",
+    vibe: {
+      vi: "Nhịp tim synthpop thập niên 80",
+      jp: "80年代の鼓動、きらめく電子音",
+      en: "80s synth heartbeat in neon"
+    }
+  },
+  {
+    id: "3InXHzrIx3Q",
+    title: "Tokyo FM - Track 05",
+    code: "KF-805",
+    vibe: {
+      vi: "Khoảnh khắc lặng trước bình minh",
+      jp: "夜明け前の静寂、素直な光",
+      en: "Quiet honesty before dawn"
+    }
+  }
 ];
 
 const I18N = {
@@ -59,11 +104,11 @@ const I18N = {
     "modal.openFolder": "Mở trên Google Drive ↗",
     "modal.close": "Đóng",
     "intro.eyebrow": "TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU",
-    "intro.title": "Chọn một giai điệu trước khi bước vào.",
-    "intro.desc": "Chọn 1 trong 5 đĩa than City Pop để nghe thử và mở màn portfolio.",
+    "intro.title": "Chọn một giai điệu để bước vào.",
+    "intro.desc": "Chạm vào 1 trong 5 bìa đĩa than bên dưới - nhạc sẽ vang lên và mở màn portfolio.",
     "intro.nowSelected": "ĐANG CHỌN ĐĨA",
     "intro.enterBtn": "Vào Portfolio ↗",
-    "intro.skipBtn": "Bỏ qua (tắt nhạc)"
+    "intro.skipBtn": "Bỏ qua (tắt nhạc) →"
   },
   jp: {
     "nav.works": "制作実績",
@@ -107,11 +152,11 @@ const I18N = {
     "modal.openFolder": "Google Driveで開く ↗",
     "modal.close": "閉じる",
     "intro.eyebrow": "TOKYO FM // アナログ盤セレクト",
-    "intro.title": "お気に入りのレコードを選んで、世界へ。",
-    "intro.desc": "5枚のシティ・ポップ盤から1枚を選ぶと試聴が始まり、本編へ進めます。",
+    "intro.title": "一枚のレコードを選んで、世界へ。",
+    "intro.desc": "5枚のジャケットから1枚を選ぶと音楽が流れ、そのまま本編へ進みます。",
     "intro.nowSelected": "選択中のレコード",
     "intro.enterBtn": "ポートフォリオへ進む ↗",
-    "intro.skipBtn": "音なしでスキップ"
+    "intro.skipBtn": "音なしでスキップ →"
   },
   en: {
     "nav.works": "Works",
@@ -155,11 +200,11 @@ const I18N = {
     "modal.openFolder": "Open Drive Folder ↗",
     "modal.close": "Close",
     "intro.eyebrow": "TOKYO FM // VINYL SELECTOR",
-    "intro.title": "Drop the needle on a track to enter.",
-    "intro.desc": "Pick any of the 5 City Pop vinyl records to preview the vibe and enter.",
+    "intro.title": "Pick a vinyl sleeve to enter.",
+    "intro.desc": "Choose any of the 5 City Pop records below to drop the needle and enter.",
     "intro.nowSelected": "SELECTED VINYL",
     "intro.enterBtn": "Enter Portfolio ↗",
-    "intro.skipBtn": "Skip (Muted)"
+    "intro.skipBtn": "Skip (Muted) →"
   }
 };
 
