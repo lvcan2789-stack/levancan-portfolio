@@ -13,6 +13,7 @@ const CITYPOP_PLAYLIST = [
     id: "Eqr1OzsH5cQ",
     title: "Tokyo Vinyl - Track 01",
     code: "KF-801",
+    kanji: "夜",
     vibe: {
       vi: "Ánh đèn cao tốc đêm Tokyo",
       jp: "深夜の首都高、流れる残光",
@@ -23,6 +24,7 @@ const CITYPOP_PLAYLIST = [
     id: "Tj2gpS9xqiY",
     title: "Tokyo Vinyl - Track 02",
     code: "KF-802",
+    kanji: "風",
     vibe: {
       vi: "Gió biển Shonan cuối hạ",
       jp: "湘南の潮風、夏の余韻",
@@ -33,6 +35,7 @@ const CITYPOP_PLAYLIST = [
     id: "9uSRhU6BNqA",
     title: "Tokyo Vinyl - Track 03",
     code: "KF-803",
+    kanji: "音",
     vibe: {
       vi: "Cuộn băng cũ & tách cà phê khuya",
       jp: "カセットテープと深夜の珈琲",
@@ -43,6 +46,7 @@ const CITYPOP_PLAYLIST = [
     id: "DUmG1SlR8fs",
     title: "Tokyo Vinyl - Track 04",
     code: "KF-804",
+    kanji: "星",
     vibe: {
       vi: "Nhịp tim synthpop thập niên 80",
       jp: "80年代の鼓動、きらめく電子音",
@@ -53,6 +57,7 @@ const CITYPOP_PLAYLIST = [
     id: "3InXHzrIx3Q",
     title: "Tokyo Vinyl - Track 05",
     code: "KF-805",
+    kanji: "静",
     vibe: {
       vi: "Khoảnh khắc lặng trước bình minh",
       jp: "夜明け前の静寂、素直な光",
@@ -63,6 +68,7 @@ const CITYPOP_PLAYLIST = [
     id: "r5PH4RjofGE",
     title: "Tokyo Vinyl - Track 06",
     code: "KF-806",
+    kanji: "朝",
     vibe: {
       vi: "Tia nắng sớm mai trên phố Tokyo",
       jp: "朝露の街角、目覚めの光",
@@ -879,7 +885,7 @@ const TOOL_ECOSYSTEM = [
       { badge: "Un", color: "#E5E5E5", name: "Unity", level: 3.0, desc: { vi: "Dựng cảnh 3D Real-time & Tương tác", jp: "リアルタイム3D空間・開発", en: "Real-time 3D & Interactive" } },
       { badge: "Hf", color: "#FFFFFF", name: "Higgsfield AI", level: 3.0, desc: { vi: "Video AI & Chuyển động tạo sinh", jp: "AI映像生成・モーション", en: "AI Video & Generative Motion" } },
       { badge: "Cl", color: "#E2A374", name: "Claude", level: 2.5, desc: { vi: "Kịch bản sáng tạo & Quy trình AI", jp: "脚本構成・AIワークフロー", en: "Creative Scripting & AI Workflow" } },
-      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", level: 2.5, desc: { vi: "AI Agentic Coding & Sản xuất Web", jp: "AIエージェント開発・Web制作", en: "AI Agentic Coding & Web Production" } }
+      { badge: "Ag", color: "#7CC6FE", name: "Antigravity", level: 2.5, desc: { vi: "AI Agentic Workflow & Tự động hóa", jp: "AI自動化・制作パイプライン補助", en: "AI Agentic Workflow & Automation" } }
     ]
   }
 ];

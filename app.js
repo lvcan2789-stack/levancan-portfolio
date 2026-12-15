@@ -669,8 +669,7 @@
     const rack = document.getElementById("vinylRack");
     const deck = document.getElementById("turntableDeck");
     const disc = document.getElementById("introVinylDisc");
-    const sideEl = document.getElementById("introVinylSide");
-    const titleEl = document.getElementById("introVinylTitle");
+    const kanjiEl = document.getElementById("introVinylKanji");
     const statusEl = document.getElementById("introTrackStatus");
     const skipBtn = document.getElementById("vinylSkipBtn");
     if (!intro || !rack || typeof CITYPOP_PLAYLIST === "undefined") {
@@ -683,17 +682,14 @@
 
     function updateTurntable(idx, spinNow) {
       if (idx < 0 || !CITYPOP_PLAYLIST[idx]) {
-        if (sideEl) sideEl.textContent = "SIDE A • --";
-        if (titleEl) titleEl.textContent = t("intro.emptyLabel");
+        if (kanjiEl) kanjiEl.textContent = "完";
         if (deck) deck.classList.add("is-empty");
         if (statusEl) statusEl.textContent = "STANDBY";
         return;
       }
       const track = CITYPOP_PLAYLIST[idx];
-      const num = String(idx + 1).padStart(2, "0");
       if (deck) deck.classList.remove("is-empty");
-      if (sideEl) sideEl.textContent = `SIDE A • ${num}`;
-      if (titleEl) titleEl.textContent = track.title;
+      if (kanjiEl) kanjiEl.textContent = track.kanji || "完";
       if (disc) {
         disc.dataset.trackTheme = String(idx + 1);
         disc.classList.remove("is-swapping");
@@ -794,7 +790,15 @@
     const prevBtn = document.getElementById("miniPrevBtn");
     const playBtn = document.getElementById("miniPlayPauseBtn");
     const nextBtn = document.getElementById("miniNextBtn");
+    const volSlider = document.getElementById("miniVolumeSlider");
     if (!mini) return;
+
+    if (volSlider && window.CityPopBGM && typeof window.CityPopBGM.getVolume === "function") {
+      volSlider.value = String(window.CityPopBGM.getVolume());
+      volSlider.addEventListener("input", (e) => {
+        window.CityPopBGM.setVolume(Number(e.target.value));
+      });
+    }
 
     function updateMiniVisibility() {
       const locked = document.body.classList.contains("intro-locked");

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215vinyl6" />
+  <link rel="stylesheet" href="styles.css?v=20261215vinyl7" />
 </head>
 <body class="intro-locked">
   <div class="film-grain" aria-hidden="true"></div>
@@ -46,9 +46,7 @@
                 <div class="vinyl-grooves"></div>
                 <div class="vinyl-specular"></div>
                 <div class="vinyl-center-label">
-                  <span class="vinyl-side" id="introVinylSide">SIDE A • --</span>
-                  <span class="vinyl-kanji">完</span>
-                  <strong class="vinyl-label-title" id="introVinylTitle" data-i18n="intro.emptyLabel">Chọn một đĩa than</strong>
+                  <span class="vinyl-kanji" id="introVinylKanji">完</span>
                 </div>
                 <div class="vinyl-spindle"></div>
               </div>
@@ -383,6 +381,10 @@
       <button type="button" class="mini-ctrl-btn mini-play-btn" id="miniPlayPauseBtn" aria-label="Play" title="Play / Pause">▶</button>
       <button type="button" class="mini-ctrl-btn" id="miniNextBtn" aria-label="Next Track" title="Next">⏭</button>
     </div>
+    <label class="mini-volume-wrap" aria-label="Volume Control">
+      <span class="mini-vol-icon" aria-hidden="true">🔊</span>
+      <input type="range" class="vinyl-vol-slider" id="miniVolumeSlider" min="0" max="100" value="36" aria-label="Music Volume" />
+    </label>
   </div>
 
   <!-- PROJECT DETAIL & VIDEO EMBED MODAL -->
@@ -393,8 +395,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261215vinyl6"></script>
-  <script src="citypop-audio.js?v=20261215vinyl6"></script>
-  <script src="app.js?v=20261215vinyl6"></script>
+  <script src="data.js?v=20261215vinyl7"></script>
+  <script src="citypop-audio.js?v=20261215vinyl7"></script>
+  <script src="app.js?v=20261215vinyl7"></script>
 </body>
 </html>

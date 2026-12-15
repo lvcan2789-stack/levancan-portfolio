@@ -10,6 +10,23 @@
   let userPaused = false;
   let currentIndex = -1;
   let fadeTimer = null;
+  let volume = Math.max(0, Math.min(100, Number(localStorage.getItem("lvc_bgm_vol") || 36)));
+
+  function setVolume(val) {
+    volume = Math.max(0, Math.min(100, Number(val)));
+    localStorage.setItem("lvc_bgm_vol", String(volume));
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+    if (ytReady && ytPlayer && typeof ytPlayer.setVolume === "function") {
+      ytPlayer.setVolume(volume);
+    }
+    const miniSlider = document.getElementById("miniVolumeSlider");
+    const dropSlider = document.getElementById("bgmVolumeSlider");
+    if (miniSlider && Number(miniSlider.value) !== volume) miniSlider.value = String(volume);
+    if (dropSlider && Number(dropSlider.value) !== volume) dropSlider.value = String(volume);
+  }
 
   function getPlaylist() {
     return typeof CITYPOP_PLAYLIST !== "undefined" && CITYPOP_PLAYLIST.length
@@ -145,7 +162,7 @@
           e.target.setVolume(0);
           if (wantPlay && !userPaused && currentIndex >= 0) {
             e.target.loadVideoById(list[currentIndex].id);
-            fadeVolumeTo(36);
+            fadeVolumeTo(volume);
           }
           renderPlaylist();
           updateUI();
@@ -188,7 +205,7 @@
     const startPlayback = () => {
       if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
         ytPlayer.loadVideoById(list[idx].id);
-        fadeVolumeTo(36);
+        fadeVolumeTo(volume);
         isPlaying = true;
       }
       renderPlaylist();
@@ -227,7 +244,7 @@
     userPaused = false;
     if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
       ytPlayer.playVideo();
-      fadeVolumeTo(36);
+      fadeVolumeTo(volume);
       isPlaying = true;
     }
     updateUI();
@@ -271,7 +288,21 @@
           }
         )
         .join("")}
+      <div class="bgm-volume-row">
+        <span class="bgm-vol-label">VOL</span>
+        <input type="range" class="vinyl-vol-slider" id="bgmVolumeSlider" min="0" max="100" value="${volume}" aria-label="Playlist Volume" />
+        <span class="bgm-vol-val" id="bgmVolVal">${volume}%</span>
+      </div>
     `;
+    const dropSlider = document.getElementById("bgmVolumeSlider");
+    const dropVal = document.getElementById("bgmVolVal");
+    if (dropSlider) {
+      dropSlider.addEventListener("input", (e) => {
+        e.stopPropagation();
+        setVolume(e.target.value);
+        if (dropVal) dropVal.textContent = `${volume}%`;
+      });
+    }
     dropdown.querySelectorAll("[data-track-idx]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -339,6 +370,8 @@
     selectTrack,
     nextTrack,
     prevTrack,
+    setVolume,
+    getVolume: () => volume,
     renderPlaylist,
     getCurrentIndex: () => currentIndex,
     isPlaying: () => isPlaying,
