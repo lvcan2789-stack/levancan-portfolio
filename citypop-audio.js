@@ -6,7 +6,7 @@
   let ytPlayer = null;
   let ytReady = false;
   let isPlaying = false;
-  let wantPlay = true;
+  let wantPlay = false;
   let userPaused = false;
   let currentIndex = Math.floor(Math.random() * getPlaylist().length);
 
@@ -185,6 +185,7 @@
     start,
     stop,
     selectTrack,
+    getCurrentIndex: () => currentIndex,
     isPlaying: () => isPlaying,
     updateUI
   };

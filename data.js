@@ -57,7 +57,13 @@ const I18N = {
     "modal.jobTitle": "Nội dung công việc (Job Scope)",
     "modal.files": "Tài liệu & Video trong Drive",
     "modal.openFolder": "Mở trên Google Drive ↗",
-    "modal.close": "Đóng"
+    "modal.close": "Đóng",
+    "intro.eyebrow": "TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU",
+    "intro.title": "Chọn một giai điệu trước khi bước vào.",
+    "intro.desc": "Chọn 1 trong 5 đĩa than City Pop để nghe thử và mở màn portfolio.",
+    "intro.nowSelected": "ĐANG CHỌN ĐĨA",
+    "intro.enterBtn": "Vào Portfolio ↗",
+    "intro.skipBtn": "Bỏ qua (tắt nhạc)"
   },
   jp: {
     "nav.works": "制作実績",
@@ -99,7 +105,13 @@ const I18N = {
     "modal.jobTitle": "業務内容 (ジョブ詳細)",
     "modal.files": "Drive内の収録ファイル",
     "modal.openFolder": "Google Driveで開く ↗",
-    "modal.close": "閉じる"
+    "modal.close": "閉じる",
+    "intro.eyebrow": "TOKYO FM // アナログ盤セレクト",
+    "intro.title": "お気に入りのレコードを選んで、世界へ。",
+    "intro.desc": "5枚のシティ・ポップ盤から1枚を選ぶと試聴が始まり、本編へ進めます。",
+    "intro.nowSelected": "選択中のレコード",
+    "intro.enterBtn": "ポートフォリオへ進む ↗",
+    "intro.skipBtn": "音なしでスキップ"
   },
   en: {
     "nav.works": "Works",
@@ -141,7 +153,13 @@ const I18N = {
     "modal.jobTitle": "Job Scope & Deliverables",
     "modal.files": "Included Drive Files",
     "modal.openFolder": "Open Drive Folder ↗",
-    "modal.close": "Close"
+    "modal.close": "Close",
+    "intro.eyebrow": "TOKYO FM // VINYL SELECTOR",
+    "intro.title": "Drop the needle on a track to enter.",
+    "intro.desc": "Pick any of the 5 City Pop vinyl records to preview the vibe and enter.",
+    "intro.nowSelected": "SELECTED VINYL",
+    "intro.enterBtn": "Enter Portfolio ↗",
+    "intro.skipBtn": "Skip (Muted)"
   }
 };
 

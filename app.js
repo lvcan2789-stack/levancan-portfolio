@@ -660,6 +660,100 @@
     window.addEventListener("scroll", () => cursor.classList.remove("visible"), { passive: true });
   }
 
+  function initVinylIntro() {
+    const intro = document.getElementById("vinylIntro");
+    const rack = document.getElementById("vinylRack");
+    const deck = document.getElementById("turntableDeck");
+    const disc = document.getElementById("introVinylDisc");
+    const sideEl = document.getElementById("introVinylSide");
+    const titleEl = document.getElementById("introVinylTitle");
+    const statusEl = document.getElementById("introTrackStatus");
+    const enterBtn = document.getElementById("vinylEnterBtn");
+    const skipBtn = document.getElementById("vinylSkipBtn");
+    if (!intro || !rack || typeof CITYPOP_PLAYLIST === "undefined") {
+      document.body.classList.remove("intro-locked");
+      return;
+    }
+
+    let selectedIdx = window.CityPopBGM ? window.CityPopBGM.getCurrentIndex() : 0;
+    let hasPreviewed = false;
+
+    function updateTurntable(idx, spinNow) {
+      const track = CITYPOP_PLAYLIST[idx] || CITYPOP_PLAYLIST[0];
+      const num = String(idx + 1).padStart(2, "0");
+      if (sideEl) sideEl.textContent = `SIDE A • ${num}`;
+      if (titleEl) titleEl.textContent = track.title;
+      if (disc) {
+        disc.dataset.trackTheme = String(idx + 1);
+        disc.classList.remove("is-swapping");
+        void disc.offsetWidth;
+        disc.classList.add("is-swapping");
+      }
+      rack.querySelectorAll(".vinyl-card").forEach((card, cIdx) => {
+        const active = cIdx === idx;
+        card.classList.toggle("active", active);
+        card.setAttribute("aria-checked", active ? "true" : "false");
+      });
+      if (spinNow && deck) {
+        deck.classList.add("is-spinning");
+        if (statusEl) statusEl.textContent = "NOW PLAYING";
+      }
+    }
+
+    rack.innerHTML = CITYPOP_PLAYLIST.map((track, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      return `
+        <button type="button" class="vinyl-card ${idx === selectedIdx ? "active" : ""}" data-vinyl-idx="${idx}" role="radio" aria-checked="${idx === selectedIdx ? "true" : "false"}">
+          <span class="mini-vinyl" aria-hidden="true">
+            <span class="mini-vinyl-label">${num}</span>
+          </span>
+          <span class="vinyl-card-meta">
+            <span class="vinyl-card-num">SIDE A // TRACK ${num}</span>
+            <strong>${track.title}</strong>
+            <small>${track.artist}</small>
+          </span>
+          <span class="vinyl-card-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      `;
+    }).join("");
+
+    updateTurntable(selectedIdx, false);
+
+    rack.querySelectorAll(".vinyl-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedIdx = Number(btn.dataset.vinylIdx);
+        hasPreviewed = true;
+        updateTurntable(selectedIdx, true);
+        if (window.CityPopBGM) {
+          window.CityPopBGM.selectTrack(selectedIdx);
+        }
+      });
+    });
+
+    function closeIntro(withMusic) {
+      if (intro.classList.contains("is-leaving")) return;
+      if (withMusic) {
+        if (!hasPreviewed && window.CityPopBGM) {
+          window.CityPopBGM.selectTrack(selectedIdx);
+        }
+        updateTurntable(selectedIdx, true);
+      } else if (window.CityPopBGM) {
+        window.CityPopBGM.stop();
+      }
+      intro.classList.add("is-leaving");
+      document.body.classList.remove("intro-locked");
+      setTimeout(() => {
+        intro.setAttribute("hidden", "");
+        intro.style.display = "none";
+        observeReveals();
+      }, 560);
+    }
+
+    if (enterBtn) enterBtn.addEventListener("click", () => closeIntro(true));
+    if (skipBtn) skipBtn.addEventListener("click", () => closeIntro(false));
+  }
+
+  initVinylIntro();
   applyLanguage(window.currentLang);
   observeReveals();
 })();

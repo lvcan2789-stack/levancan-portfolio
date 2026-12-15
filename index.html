@@ -9,13 +9,82 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215final" />
+  <link rel="stylesheet" href="styles.css?v=20261215vinyl" />
 </head>
-<body>
+<body class="intro-locked">
   <div class="film-grain" aria-hidden="true"></div>
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
     <span class="cursor-dot"></span>
     <span class="cursor-text">OPEN_CASE</span>
+  </div>
+
+  <!-- 80s VINYL TURNTABLE INTRO OVERLAY -->
+  <div class="vinyl-intro" id="vinylIntro" role="dialog" aria-modal="true" aria-label="Vinyl Track Selector">
+    <div class="vinyl-intro-frame">
+      <span class="vf-corner tl" aria-hidden="true"></span>
+      <span class="vf-corner tr" aria-hidden="true"></span>
+      <span class="vf-corner bl" aria-hidden="true"></span>
+      <span class="vf-corner br" aria-hidden="true"></span>
+
+      <div class="vinyl-intro-topbar">
+        <div class="vinyl-brand">
+          <span class="hanko-seal" aria-hidden="true">完</span>
+          <span class="vinyl-eyebrow" data-i18n="intro.eyebrow">TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU</span>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Intro Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-set-lang="jp">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="vinyl-intro-grid">
+        <div class="turntable-stage">
+          <div class="turntable-deck" id="turntableDeck">
+            <div class="turntable-platter">
+              <div class="vinyl-disc" id="introVinylDisc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-specular"></div>
+                <div class="vinyl-center-label">
+                  <span class="vinyl-side" id="introVinylSide">SIDE A • 01</span>
+                  <span class="vinyl-kanji">完</span>
+                  <strong class="vinyl-label-title" id="introVinylTitle">Tokyo FM - Track 01</strong>
+                </div>
+                <div class="vinyl-spindle"></div>
+              </div>
+            </div>
+            <div class="turntable-tonearm" id="introTonearm" aria-hidden="true">
+              <div class="tonearm-base"></div>
+              <div class="tonearm-rod"></div>
+              <div class="tonearm-head"></div>
+            </div>
+            <div class="turntable-hud">
+              <span class="vf-rec"><i class="vf-dot"></i> 33⅓ RPM</span>
+              <span id="introTrackStatus">STANDBY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vinyl-selector-col">
+          <h2 class="vinyl-intro-title" data-i18n="intro.title">Chọn một giai điệu trước khi bước vào.</h2>
+          <p class="vinyl-intro-desc" data-i18n="intro.desc">
+            Chọn 1 trong 5 đĩa than City Pop để nghe thử và mở màn portfolio.
+          </p>
+
+          <div class="vinyl-rack" id="vinylRack" role="radiogroup" aria-label="5 City Pop Vinyl Tracks"></div>
+
+          <div class="vinyl-intro-actions">
+            <button type="button" class="btn btn-primary vinyl-enter-btn" id="vinylEnterBtn">
+              <span class="play-tri">▶</span>
+              <span data-i18n="intro.enterBtn">Vào Portfolio ↗</span>
+            </button>
+            <button type="button" class="btn btn-ghost vinyl-skip-btn" id="vinylSkipBtn" data-i18n="intro.skipBtn">
+              Bỏ qua (tắt nhạc)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Classic 80s Japanese Editorial Header -->
@@ -312,8 +381,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261215final"></script>
-  <script src="citypop-audio.js?v=20261215final"></script>
-  <script src="app.js?v=20261215final"></script>
+  <script src="data.js?v=20261215vinyl"></script>
+  <script src="citypop-audio.js?v=20261215vinyl"></script>
+  <script src="app.js?v=20261215vinyl"></script>
 </body>
 </html>
