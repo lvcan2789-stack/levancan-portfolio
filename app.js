@@ -834,30 +834,30 @@
 
     const layouts = {
       hero: [
-        { top: "6%", left: "3%", size: 84, shape: 4, rot: -8 },
-        { top: "14%", right: "4%", size: 28, shape: 0, rot: 12 },
-        { top: "48%", left: "2%", size: 24, shape: 1, rot: -15 },
-        { bottom: "18%", right: "3%", size: 78, shape: 2, rot: 6 },
-        { bottom: "8%", left: "42%", size: 32, shape: 3, rot: 18 }
+        { top: "54px", left: "3%", size: 84, shape: 4, rot: -8 },
+        { top: "120px", right: "4%", size: 28, shape: 0, rot: 12 },
+        { top: "360px", left: "2%", size: 24, shape: 1, rot: -15 },
+        { top: "520px", right: "3%", size: 78, shape: 2, rot: 6 },
+        { top: "620px", left: "42%", size: 32, shape: 3, rot: 18 }
       ],
       works: [
-        { top: "3%", right: "3%", size: 88, shape: 5, rot: 10 },
-        { top: "8%", left: "3%", size: 30, shape: 0, rot: -12 },
-        { top: "38%", left: "2%", size: 42, shape: 2, rot: 14 },
-        { top: "54%", right: "2%", size: 26, shape: 1, rot: -10 },
-        { bottom: "10%", left: "4%", size: 76, shape: 4, rot: 8 },
-        { bottom: "4%", right: "5%", size: 34, shape: 3, rot: -16 }
+        { top: "36px", right: "3%", size: 88, shape: 5, rot: 10 },
+        { top: "96px", left: "3%", size: 30, shape: 0, rot: -12 },
+        { top: "340px", left: "2%", size: 42, shape: 2, rot: 14 },
+        { top: "520px", right: "2%", size: 26, shape: 1, rot: -10 },
+        { top: "760px", left: "4%", size: 76, shape: 4, rot: 8 },
+        { top: "920px", right: "5%", size: 34, shape: 3, rot: -16 }
       ],
       about: [
-        { top: "4%", right: "3%", size: 82, shape: 4, rot: 12 },
-        { top: "18%", left: "3%", size: 26, shape: 0, rot: -8 },
-        { top: "52%", right: "2.5%", size: 36, shape: 3, rot: 15 },
-        { bottom: "8%", left: "4%", size: 44, shape: 2, rot: -12 }
+        { top: "48px", right: "3%", size: 82, shape: 4, rot: 12 },
+        { top: "180px", left: "3%", size: 26, shape: 0, rot: -8 },
+        { top: "460px", right: "2.5%", size: 36, shape: 3, rot: 15 },
+        { top: "760px", left: "4%", size: 44, shape: 2, rot: -12 }
       ],
       contact: [
-        { top: "10%", left: "3%", size: 76, shape: 5, rot: -10 },
-        { top: "18%", right: "4%", size: 28, shape: 1, rot: 14 },
-        { bottom: "14%", right: "5%", size: 38, shape: 0, rot: -6 }
+        { top: "32px", left: "3%", size: 76, shape: 5, rot: -10 },
+        { top: "64px", right: "4%", size: 28, shape: 1, rot: 14 },
+        { top: "240px", right: "5%", size: 38, shape: 0, rot: -6 }
       ]
     };
 

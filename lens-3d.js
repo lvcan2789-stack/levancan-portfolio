@@ -11,6 +11,7 @@
   let objectItems = [];
   let sealGroup = null;
   let echoRings = [];
+  let sealSpringVel = 0;
   let labelEls = {};
   let rafId = null;
   let resizeObserver = null;
@@ -439,10 +440,10 @@
         const targetZ = item.baseZ + (isActive ? 0.55 : isHover ? 0.28 : Math.sin(t * 1.4 + item.phase) * 0.05);
         const targetScale = isActive ? 1.3 : isHover ? 1.16 : 1.04;
 
-        // Damped spring physics for elastic bounce on click
-        const force = (targetScale - item.group.scale.x) * 0.22;
-        item.springVel = (item.springVel + force) * 0.72;
-        const nextScale = item.group.scale.x + item.springVel;
+        // Damped spring physics for crisp elastic scale-up / scale-down bounce
+        const force = (targetScale - item.group.scale.x) * 0.34;
+        item.springVel = (item.springVel + force) * 0.84;
+        const nextScale = Math.max(0.7, item.group.scale.x + item.springVel);
 
         item.group.position.z += (targetZ - item.group.position.z) * 0.16;
         item.group.scale.set(nextScale, nextScale, nextScale);
@@ -454,9 +455,11 @@
         item.redMat.emissiveIntensity = isActive ? 1.1 : isHover ? 0.68 : 0.3;
       });
 
-      const sealScale = currentActive === "all" ? 1.14 : hoveredTrack === "all" ? 1.06 : 1;
-      sealGroup.scale.x += (sealScale - sealGroup.scale.x) * 0.18;
-      sealGroup.scale.y = sealGroup.scale.x;
+      const sealScaleTarget = currentActive === "all" ? 1.14 : hoveredTrack === "all" ? 1.06 : 1;
+      const sealForce = (sealScaleTarget - sealGroup.scale.x) * 0.34;
+      sealSpringVel = (sealSpringVel + sealForce) * 0.84;
+      const nextSealScale = Math.max(0.75, sealGroup.scale.x + sealSpringVel);
+      sealGroup.scale.set(nextSealScale, nextSealScale, nextSealScale);
 
       for (let i = echoRings.length - 1; i >= 0; i--) {
         const er = echoRings[i];
@@ -497,13 +500,14 @@
   function setActive(trackId) {
     currentActive = trackId;
     if (trackId === "all") {
+      sealSpringVel = 0.24;
       spawnEcho(0, 0, 0.45, true);
       targetTiltX = 0;
       targetTiltY = 0;
     } else {
       const found = objectItems.find((r) => r.id === trackId);
       if (found) {
-        found.springVel = 0.16;
+        found.springVel = 0.24;
         spawnEcho(found.baseX, found.baseY, found.baseZ + 0.25, false);
         targetTiltY = found.baseX * 0.1;
         targetTiltX = -found.baseY * 0.08;
