@@ -45,7 +45,10 @@
       btn.classList.toggle("active", btn.dataset.setLang === lang);
     });
 
-    if (window.CityPopBGM) window.CityPopBGM.updateUI();
+    if (window.CityPopBGM) {
+      if (typeof window.CityPopBGM.renderPlaylist === "function") window.CityPopBGM.renderPlaylist();
+      window.CityPopBGM.updateUI();
+    }
     if (typeof window.renderVinylRack === "function") window.renderVinylRack(false);
     renderKamonVenn();
     renderTracks();
@@ -675,12 +678,20 @@
       return;
     }
 
-    let selectedIdx = window.CityPopBGM ? window.CityPopBGM.getCurrentIndex() : 0;
+    let selectedIdx = -1;
     let isTransitioning = false;
 
     function updateTurntable(idx, spinNow) {
-      const track = CITYPOP_PLAYLIST[idx] || CITYPOP_PLAYLIST[0];
+      if (idx < 0 || !CITYPOP_PLAYLIST[idx]) {
+        if (sideEl) sideEl.textContent = "SIDE A • --";
+        if (titleEl) titleEl.textContent = t("intro.emptyLabel");
+        if (deck) deck.classList.add("is-empty");
+        if (statusEl) statusEl.textContent = "STANDBY";
+        return;
+      }
+      const track = CITYPOP_PLAYLIST[idx];
       const num = String(idx + 1).padStart(2, "0");
+      if (deck) deck.classList.remove("is-empty");
       if (sideEl) sideEl.textContent = `SIDE A • ${num}`;
       if (titleEl) titleEl.textContent = track.title;
       if (disc) {
@@ -696,7 +707,10 @@
       });
       if (spinNow && deck) {
         deck.classList.add("is-spinning");
-        if (statusEl) statusEl.textContent = "NOW PLAYING";
+        if (statusEl) statusEl.textContent = "NEEDLE DROP...";
+        setTimeout(() => {
+          if (statusEl) statusEl.textContent = "NOW PLAYING";
+        }, 420);
       }
     }
 
@@ -733,9 +747,9 @@
           selectedIdx = Number(btn.dataset.vinylIdx);
           updateTurntable(selectedIdx, true);
           if (window.CityPopBGM) {
-            window.CityPopBGM.selectTrack(selectedIdx);
+            window.CityPopBGM.selectTrack(selectedIdx, { withNeedleSfx: true });
           }
-          setTimeout(() => closeIntro(true), 850);
+          setTimeout(() => closeIntro(true), 1050);
         });
       });
 
@@ -775,7 +789,41 @@
     }
   }
 
+  function initFloatingMiniPlayer() {
+    const mini = document.getElementById("floatingMiniPlayer");
+    const prevBtn = document.getElementById("miniPrevBtn");
+    const playBtn = document.getElementById("miniPlayPauseBtn");
+    const nextBtn = document.getElementById("miniNextBtn");
+    if (!mini) return;
+
+    function updateMiniVisibility() {
+      const locked = document.body.classList.contains("intro-locked");
+      const show = !locked && window.scrollY > 240;
+      mini.classList.toggle("visible", show);
+    }
+
+    window.addEventListener("scroll", updateMiniVisibility, { passive: true });
+    updateMiniVisibility();
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (window.CityPopBGM) window.CityPopBGM.prevTrack();
+      });
+    }
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (window.CityPopBGM) window.CityPopBGM.toggle();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (window.CityPopBGM) window.CityPopBGM.nextTrack();
+      });
+    }
+  }
+
   initVinylIntro();
+  initFloatingMiniPlayer();
   applyLanguage(window.currentLang);
   observeReveals();
 })();

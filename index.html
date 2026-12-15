@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215vinyl4" />
+  <link rel="stylesheet" href="styles.css?v=20261215vinyl5" />
 </head>
 <body class="intro-locked">
   <div class="film-grain" aria-hidden="true"></div>
@@ -29,7 +29,7 @@
       <div class="vinyl-intro-topbar">
         <div class="vinyl-brand">
           <span class="hanko-seal" aria-hidden="true">完</span>
-          <span class="vinyl-eyebrow" data-i18n="intro.eyebrow">TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU</span>
+          <span class="vinyl-eyebrow" data-i18n="intro.eyebrow">TOKYO VINYL // CHỌN ĐĨA THAN MỞ ĐẦU</span>
         </div>
         <div class="lang-switcher" role="group" aria-label="Intro Language Switcher">
           <button type="button" class="lang-btn active" data-set-lang="vi">VI</button>
@@ -46,9 +46,9 @@
                 <div class="vinyl-grooves"></div>
                 <div class="vinyl-specular"></div>
                 <div class="vinyl-center-label">
-                  <span class="vinyl-side" id="introVinylSide">SIDE A • 01</span>
+                  <span class="vinyl-side" id="introVinylSide">SIDE A • --</span>
                   <span class="vinyl-kanji">完</span>
-                  <strong class="vinyl-label-title" id="introVinylTitle">Tokyo FM - Track 01</strong>
+                  <strong class="vinyl-label-title" id="introVinylTitle" data-i18n="intro.emptyLabel">Chọn một đĩa than</strong>
                 </div>
                 <div class="vinyl-spindle"></div>
               </div>
@@ -100,13 +100,13 @@
 
       <div class="header-actions">
         <div class="bgm-control">
-          <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="Toggle TOKYO FM Playlist" title="TOKYO FM Playlist">
+          <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="Toggle TOKYO VINYL Playlist" title="TOKYO VINYL Playlist">
             <span class="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </span>
-            <span class="bgm-label" data-i18n="bgm.off">TOKYO FM</span>
+            <span class="bgm-label" data-i18n="bgm.off">TOKYO VINYL</span>
           </button>
-          <button type="button" class="bgm-list-btn" id="bgmListBtn" aria-label="Open TOKYO FM Tracklist" aria-expanded="false">▾</button>
+          <button type="button" class="bgm-list-btn" id="bgmListBtn" aria-label="Open TOKYO VINYL Tracklist" aria-expanded="false">▾</button>
           <div class="bgm-dropdown" id="bgmDropdown" aria-hidden="true"></div>
         </div>
         <div class="lang-switcher" role="group" aria-label="Language Switcher">
@@ -369,6 +369,22 @@
     </footer>
   </main>
 
+  <!-- FLOATING MINI VINYL PLAYER (ON SCROLL) -->
+  <div class="floating-mini-player" id="floatingMiniPlayer" aria-label="Floating Vinyl Player">
+    <div class="mini-player-disc" aria-hidden="true">
+      <span id="miniPlayerNum">--</span>
+    </div>
+    <div class="mini-player-info">
+      <span class="mini-player-kicker">TOKYO VINYL</span>
+      <strong class="mini-player-title" id="miniPlayerTitle">TOKYO VINYL</strong>
+    </div>
+    <div class="mini-player-controls">
+      <button type="button" class="mini-ctrl-btn" id="miniPrevBtn" aria-label="Previous Track" title="Back">⏮</button>
+      <button type="button" class="mini-ctrl-btn mini-play-btn" id="miniPlayPauseBtn" aria-label="Play" title="Play / Pause">▶</button>
+      <button type="button" class="mini-ctrl-btn" id="miniNextBtn" aria-label="Next Track" title="Next">⏭</button>
+    </div>
+  </div>
+
   <!-- PROJECT DETAIL & VIDEO EMBED MODAL -->
   <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-panel">
@@ -377,8 +393,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261215vinyl4"></script>
-  <script src="citypop-audio.js?v=20261215vinyl4"></script>
-  <script src="app.js?v=20261215vinyl4"></script>
+  <script src="data.js?v=20261215vinyl5"></script>
+  <script src="citypop-audio.js?v=20261215vinyl5"></script>
+  <script src="app.js?v=20261215vinyl5"></script>
 </body>
 </html>

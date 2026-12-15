@@ -3384,3 +3384,153 @@ body.intro-locked {
     justify-content: center;
   }
 }
+
+.turntable-deck.is-empty .vinyl-disc {
+  opacity: 0.72;
+  filter: saturate(0.55);
+}
+
+.turntable-deck.is-empty .vinyl-center-label {
+  background: radial-gradient(circle at 35% 30%, #2a2a2f, #18181c);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   FLOATING MINI VINYL PLAYER (ON SCROLL)
+   ========================================================================== */
+.floating-mini-player {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(14, 14, 16, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+  color: var(--ink-light);
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-mini-player.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.mini-player-disc {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #202025 0 2px, #0b0b0d 2px 4px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vinylSpin 4.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.floating-mini-player.is-playing .mini-player-disc {
+  animation-play-state: running;
+}
+
+.mini-player-disc span {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d93829;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-player-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 148px;
+}
+
+.mini-player-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  line-height: 1.1;
+}
+
+.mini-player-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-ctrl-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.mini-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: scale(1.06);
+}
+
+.mini-play-btn {
+  background: #d93829;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mini-play-btn:hover {
+  background: #e64536;
+}
+
+@media (max-width: 720px) {
+  .floating-mini-player {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+    max-width: calc(100vw - 24px);
+    padding: 8px 10px;
+  }
+
+  .mini-player-info {
+    flex: 1;
+    max-width: none;
+  }
+}

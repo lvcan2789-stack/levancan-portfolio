@@ -11,7 +11,7 @@ const SHOWREEL_CONFIG = {
 const CITYPOP_PLAYLIST = [
   {
     id: "Eqr1OzsH5cQ",
-    title: "Tokyo FM - Track 01",
+    title: "Tokyo Vinyl - Track 01",
     code: "KF-801",
     vibe: {
       vi: "Ánh đèn cao tốc đêm Tokyo",
@@ -21,7 +21,7 @@ const CITYPOP_PLAYLIST = [
   },
   {
     id: "Tj2gpS9xqiY",
-    title: "Tokyo FM - Track 02",
+    title: "Tokyo Vinyl - Track 02",
     code: "KF-802",
     vibe: {
       vi: "Gió biển Shonan cuối hạ",
@@ -31,7 +31,7 @@ const CITYPOP_PLAYLIST = [
   },
   {
     id: "9uSRhU6BNqA",
-    title: "Tokyo FM - Track 03",
+    title: "Tokyo Vinyl - Track 03",
     code: "KF-803",
     vibe: {
       vi: "Cuộn băng cũ & tách cà phê khuya",
@@ -41,7 +41,7 @@ const CITYPOP_PLAYLIST = [
   },
   {
     id: "DUmG1SlR8fs",
-    title: "Tokyo FM - Track 04",
+    title: "Tokyo Vinyl - Track 04",
     code: "KF-804",
     vibe: {
       vi: "Nhịp tim synthpop thập niên 80",
@@ -51,7 +51,7 @@ const CITYPOP_PLAYLIST = [
   },
   {
     id: "3InXHzrIx3Q",
-    title: "Tokyo FM - Track 05",
+    title: "Tokyo Vinyl - Track 05",
     code: "KF-805",
     vibe: {
       vi: "Khoảnh khắc lặng trước bình minh",
@@ -77,8 +77,8 @@ const I18N = {
     "nav.pipeline": "Quy trình",
     "nav.about": "Hồ sơ",
     "nav.contact": "Liên hệ",
-    "bgm.off": "TOKYO FM",
-    "bgm.on": "PLAYING ♫",
+    "bgm.off": "TOKYO VINYL",
+    "bgm.on": "SPINNING ♫",
     "card.comingSoon": "SỚM CẬP NHẬT",
     "hero.nameBadge": "Lê Văn Can",
     "hero.location": "ĐÀ NẴNG, VIỆT NAM",
@@ -113,9 +113,10 @@ const I18N = {
     "modal.files": "Tài liệu & Video trong Drive",
     "modal.openFolder": "Mở trên Google Drive ↗",
     "modal.close": "Đóng",
-    "intro.eyebrow": "TOKYO FM // CHỌN ĐĨA THAN MỞ ĐẦU",
+    "intro.eyebrow": "TOKYO VINYL // CHỌN ĐĨA THAN MỞ ĐẦU",
     "intro.title": "Chọn một giai điệu để bước vào.",
-    "intro.desc": "Chạm vào 1 trong 6 bìa đĩa than bên dưới - nhạc sẽ vang lên và mở màn portfolio.",
+    "intro.desc": "Chạm vào 1 trong 6 bìa đĩa than bên dưới - kim sẽ hạ xuống đĩa và mở màn portfolio.",
+    "intro.emptyLabel": "Chọn một đĩa than",
     "intro.nowSelected": "ĐANG CHỌN ĐĨA",
     "intro.enterBtn": "Vào Portfolio ↗",
     "intro.skipBtn": "Bỏ qua (tắt nhạc) →"
@@ -125,7 +126,7 @@ const I18N = {
     "nav.pipeline": "制作フロー",
     "nav.about": "プロフィール",
     "nav.contact": "お問い合わせ",
-    "bgm.off": "TOKYO FM",
+    "bgm.off": "TOKYO VINYL",
     "bgm.on": "再生中 ♫",
     "card.comingSoon": "近日公開",
     "hero.nameBadge": "レ・ヴァン・カン",
@@ -161,9 +162,10 @@ const I18N = {
     "modal.files": "Drive内の収録ファイル",
     "modal.openFolder": "Google Driveで開く ↗",
     "modal.close": "閉じる",
-    "intro.eyebrow": "TOKYO FM // アナログ盤セレクト",
+    "intro.eyebrow": "TOKYO VINYL // アナログ盤セレクト",
     "intro.title": "一枚のレコードを選んで、世界へ。",
-    "intro.desc": "6枚のジャケットから1枚を選ぶと音楽が流れ、そのまま本編へ進みます。",
+    "intro.desc": "6枚のジャケットから1枚を選ぶと針が落ち、音楽とともに本編へ進みます。",
+    "intro.emptyLabel": "レコードを選択",
     "intro.nowSelected": "選択中のレコード",
     "intro.enterBtn": "ポートフォリオへ進む ↗",
     "intro.skipBtn": "音なしでスキップ →"
@@ -173,8 +175,8 @@ const I18N = {
     "nav.pipeline": "Pipeline",
     "nav.about": "Profile",
     "nav.contact": "Contact",
-    "bgm.off": "TOKYO FM",
-    "bgm.on": "PLAYING ♫",
+    "bgm.off": "TOKYO VINYL",
+    "bgm.on": "SPINNING ♫",
     "card.comingSoon": "COMING SOON",
     "hero.nameBadge": "Lê Văn Can",
     "hero.location": "DA NANG, VIET NAM",
@@ -209,9 +211,10 @@ const I18N = {
     "modal.files": "Included Drive Files",
     "modal.openFolder": "Open Drive Folder ↗",
     "modal.close": "Close",
-    "intro.eyebrow": "TOKYO FM // VINYL SELECTOR",
+    "intro.eyebrow": "TOKYO VINYL // VINYL SELECTOR",
     "intro.title": "Pick a vinyl sleeve to enter.",
     "intro.desc": "Choose any of the 6 City Pop records below to drop the needle and enter.",
+    "intro.emptyLabel": "Pick a Vinyl",
     "intro.nowSelected": "SELECTED VINYL",
     "intro.enterBtn": "Enter Portfolio ↗",
     "intro.skipBtn": "Skip (Muted) →"
