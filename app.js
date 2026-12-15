@@ -61,6 +61,7 @@
   function setTrack(trackId) {
     activeTrack = trackId;
     triggerKamonEcho(trackId);
+    if (window.Kamon3D) window.Kamon3D.setActive(trackId);
     updateKamonActiveState();
     renderTracks();
     renderProjects();
@@ -185,7 +186,8 @@
         </div>
 
         <div class="camera-lens-bay">
-          <svg class="kamon-svg" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Camera Lens Diagram">
+          <div class="kamon-3d-stage" id="kamon3dStage"></div>
+          <svg class="kamon-svg kamon-svg-fallback" viewBox="0 0 600 410" aria-label="Kamon 5-Discipline Camera Lens Diagram">
             <g class="kamon-outer-dial-arc">
               <circle cx="300" cy="195" r="204" fill="none" stroke="#A0A0A0" stroke-width="1" stroke-dasharray="48 16 14 16" stroke-opacity="0.45" />
               <circle cx="300" cy="195" r="198" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="4 10" stroke-opacity="0.35" />
@@ -246,6 +248,24 @@
         }
       });
     });
+
+    const stage3d = document.getElementById("kamon3dStage");
+    const fallbackSvg = kamonWrapEl.querySelector(".kamon-svg-fallback");
+    if (stage3d && window.Kamon3D) {
+      const ok = window.Kamon3D.mount(stage3d, {
+        activeTrack,
+        tracks: TRACKS,
+        lang: window.currentLang,
+        onSelect: setTrack
+      });
+      if (ok && fallbackSvg) {
+        fallbackSvg.style.display = "none";
+      } else if (!ok && stage3d) {
+        stage3d.style.display = "none";
+      }
+    } else if (stage3d) {
+      stage3d.style.display = "none";
+    }
   }
 
   function renderTracks() {
