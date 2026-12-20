@@ -398,6 +398,7 @@ button {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink-muted);
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
@@ -2368,6 +2369,7 @@ button {
   border: 1px solid var(--border-dark);
   background: rgba(255, 255, 255, 0.03);
   color: var(--ink-muted);
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
@@ -3329,9 +3331,18 @@ body.intro-locked {
     padding: 16px 14px 20px;
     max-height: calc(100dvh - 20px);
   }
+  .vinyl-intro-frame .vf-corner {
+    display: none;
+  }
   .vinyl-intro-topbar {
     margin-bottom: 16px;
     padding-bottom: 12px;
+  }
+  .vinyl-brand {
+    min-width: 0;
+  }
+  .vinyl-intro-topbar .lang-switcher {
+    flex-shrink: 0;
   }
   .vinyl-eyebrow {
     font-size: 0.62rem;
